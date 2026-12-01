@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《投资最重要的事》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">霍华德·马克斯（Howard Marks） · The Most Important Thing</div>
+      <h1>《投资最重要的事》共读笔记</h1>
+      <p>全书核心：投资没有单一的“万能公式”，而是由第二层次思维、价格与价值、风险控制、周期与钟摆、逆向与防御等 20 项互为支撑的原则共同构成的思维体系。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 20 章</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 20 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-9-ch1">第 1 章：学习第二层次思维</a>
+        <a class="toc-link" href="#book-9-ch2">第 2 章：理解市场有效性及局限性</a>
+        <a class="toc-link" href="#book-9-ch3">第 3 章：准确估计内在价值</a>
+        <a class="toc-link" href="#book-9-ch4">第 4 章：价格与价值的关系</a>
+        <a class="toc-link" href="#book-9-ch5">第 5 章：理解风险</a>
+        <a class="toc-link" href="#book-9-ch6">第 6 章：识别风险</a>
+        <a class="toc-link" href="#book-9-ch7">第 7 章：控制风险</a>
+        <a class="toc-link" href="#book-9-ch8">第 8 章：关注周期</a>
+        <a class="toc-link" href="#book-9-ch9">第 9 章：钟摆意识</a>
+        <a class="toc-link" href="#book-9-ch10">第 10 章：抵御消极影响</a>
+        <a class="toc-link" href="#book-9-ch11">第 11 章：逆向投资</a>
+        <a class="toc-link" href="#book-9-ch12">第 12 章：寻找便宜货</a>
+        <a class="toc-link" href="#book-9-ch13">第 13 章：耐心等待机会</a>
+        <a class="toc-link" href="#book-9-ch14">第 14 章：认识预测的局限性</a>
+        <a class="toc-link" href="#book-9-ch15">第 15 章：正确认识自身</a>
+        <a class="toc-link" href="#book-9-ch16">第 16 章：重视运气</a>
+        <a class="toc-link" href="#book-9-ch17">第 17 章：多元化投资（防御型投资）</a>
+        <a class="toc-link" href="#book-9-ch18">第 18 章：避免错误</a>
+        <a class="toc-link" href="#book-9-ch19">第 19 章：增值的意义</a>
+        <a class="toc-link" href="#book-9-ch20">第 20 章：合理预期</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-9-ch1" data-id="book-9-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch1" />
+          <label class="chapter-title" for="check-book-9-ch1">第 1 章：学习第二层次思维（Second-Level Thinking）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：为什么“好公司 = 买”往往赚不到超额收益？</h3>
+          <p>
+            霍华德·马克斯开篇便直击要害：投资绝不是简单的线性游戏，因为你的对手是成千上万同样聪明、同样盯着屏幕的机构与个人。
+            他把投资思考分为两个维度：<strong>第一层次思维</strong>简单、肤浅、几乎所有人都会想到；<strong>第二层次思维</strong>则深邃、复杂、迂回，需要同时思考“大众的共识是什么”“大众错在哪里”以及“当前的股价已经反映了多少预期”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：第一层次 vs 第二层次思维矩阵</h3>
+          <ul>
+            <li><strong>第一层次思维（大众共识）</strong>：“这是一家好公司，让我们买进它的股票吧！”或者“经济前景衰退、通胀上升，赶紧清仓！”——这种思考本身可能没错，但它已经被市场定价了，只能带来<strong>平均表现</strong>。</li>
+            <li><strong>第二层次思维（超额收益之源）</strong>：“这是一家好公司，但所有人都认为它是好公司，因此它的估值被推高到了荒谬的水平，一旦增速稍有放缓就会暴跌，所以我应该卖出。”或者“这是一家看起来很糟糕的公司，但大家因为恐慌把它抛售到了清算价值以下，我应该买入。”</li>
+            <li><strong>2×2 胜负矩阵</strong>：要战胜市场，你必须同时满足两个条件——<strong>① 与众不同（偏离共识）</strong>，且 <strong>② 更加正确</strong>。与众不同但错了会输得很惨；正确但随大流只能拿到市场平均收益。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “第一层次思维说：‘这是一家好公司，让我们买进股票吧。’第二层次思维说：‘这是一家好公司，但是人人都认为它是一家好公司，因此它不是一家好公司。股票的估价和定价都过高，让我们卖出股票吧。’”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>下单前多问一句“市场已经定价了吗”</strong>：看到利好新闻或财报大超预期时，先别急着追涨，先检查股价过去半年是不是已经把这份好消息涨完了。</li>
+            <li><strong>承认自己做不到第二层次思维时，拥抱指数</strong>：马克斯直言，真正能持续做到第二层次思维的人寥寥无几。如果你没有足够的时间和信息优势，用低成本宽基指数稳稳拿“市场平均收益”，远比半吊子的主动博弈强。</li>
+            <li><strong>训练“逆向清单”习惯</strong>：每次特别看好某只资产时，强迫自己写出 3 条“市场共识可能过度乐观”的理由，逼迫大脑跳出第一层次直觉。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch2" data-id="book-9-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch2" />
+          <label class="chapter-title" for="check-book-9-ch2">第 2 章：理解市场有效性及局限性（Market Efficiency &amp; Limitations）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念与经典比喻：地上的 10 美元钞票</h3>
+          <p>
+            20 世纪 60 年代芝加哥学派提出“有效市场假说（EMH）”：市场参与者众多且信息透明，所有公开信息都会迅速反映到价格中，因此几乎没有人能持续战胜市场。
+            经典段子里，信奉绝对有效市场的金融教授和学生走在路上，看到地上有一张 10 美元钞票。教授头也不回地说：“那不可能是真的——如果是真的，早就被别人捡走了。”
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：市场“大体有效”，但绝非“永远有效”</h3>
+          <ul>
+            <li><strong>为什么市场在大部分领域高度有效</strong>：在大盘蓝筹股（如苹果、微软）或主流美债领域，成百上千名顶级分析师日夜追踪，信息透明、流动性充沛，普通人很难找到明显定价错误。</li>
+            <li><strong>无效性从何而来</strong>：有效市场假说假设人是“绝对理性”的，但真实投资者受贪婪、恐惧、从众、业绩考核压力驱动；此外，某些冷门领域（如<strong>高收益垃圾债、困境企业债、小盘股、新兴市场</strong>）机构覆盖少、甚至被制度禁止买入，容易出现严重的错误定价。</li>
+            <li><strong>橡树资本的实战启示</strong>：马克斯当年正是放弃拥挤的“漂亮 50”大盘股，转战华尔街主流机构嫌弃的<strong>高收益债券和不良资产</strong>，在“低效市场”里持续捡到了地上的 10 美元钞票。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “理论的极致往往是谬误。没有任何市场是完全有效的，也没有任何市场是完全无效的——关键在于认识到哪里更无效，并在那里投入精力。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>尊重主流市场的有效性</strong>：别幻想靠看几条新闻或 K 线图，就在成交额几百亿的超级龙头股上轻松战胜华尔街量化基金。</li>
+            <li><strong>把精力花在“情绪驱动的阶段性无效”上</strong>：即使在高度有效的宽基市场，极端崩盘（如 2008 年、2020 年 3 月）或极端狂热期也会短时间失效，普通人可以利用这种宏观情绪错杀低吸宽基。</li>
+            <li><strong>别盲目相信“绝对套利”或“稳赚秘籍”</strong>：如果某个机会人尽皆知且门槛极低，它大概率已经被市场消化，甚至本身就是陷阱。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch3" data-id="book-9-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch3" />
+          <label class="chapter-title" for="check-book-9-ch3">第 3 章：准确估计内在价值（Value）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：投资的基石是“买得比价值便宜”</h3>
+          <p>
+            无论市场怎么波动，投资赚钱最可靠、最持久的方式只有一条：<strong>搞清楚资产的内在价值，然后以远低于内在价值的价格买进。</strong>
+            如果不懂内在价值，你买入时就只是在赌“以后会有更傻的人用更高的价格接盘”（博傻理论），一旦市场暴跌，你既不知道该补仓还是该割肉，心态会瞬间崩溃。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：价值投资 vs 成长投资 &amp; 坚定信念的代价</h3>
+          <ul>
+            <li><strong>价值投资与成长投资的本质区别</strong>：价值投资者看重资产<strong>当下已经存在的</strong>有形资产、现金流和盈利能力，追求“以 5 毛钱买 1 块钱的东西”；成长投资者则押注公司<strong>未来</strong>的高速扩张，赌的是尚未兑现的远期盈利，预测难度和容错率要求高得多。</li>
+            <li><strong>仅仅“看对”还不够，你必须“拿得住”</strong>：内在价值不会在你买入第二天就立刻回归。资产可能在被低估 30% 后，继续腰斩变成被低估 60%。</li>
+            <li><strong>面对暴跌时的灵魂拷问</strong>：如果你在 100 元买入、跌到 60 元时开始怀疑人生并割肉，那你之前的估值分析就毫无意义；只有对内在价值有扎实研究，你才敢在 60 元时冷静复核基本面，确认逻辑没坏后<strong>越跌越买</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “仅仅准确估计内在价值是不够的，你还得坚定地持有它。因为在投资世界里，‘过早正确’和‘彻底错误’在短期内看起来几乎一模一样。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>远离你完全无法估值的资产</strong>：看不懂商业模式、没有稳定现金流、纯靠故事和概念炒作的标的，哪怕涨得再猛也不要重仓。</li>
+            <li><strong>用“估值区间”代替“精确数字”</strong>：内在价值不是精确到小数点后两位的公式，而是一个大致区间（如宽基指数的历史市盈率 PE、市净率 PB 百分位），在明显低估区定投就足够有效。</li>
+            <li><strong>下跌是检验“锚”的试金石</strong>：如果一个标的跌 20% 你就慌得想卖，说明你买入它只是因为别人说好或近期在涨，并没有真正理解它的价值。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch4" data-id="book-9-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch4" />
+          <label class="chapter-title" for="check-book-9-ch4">第 4 章：价格与价值的关系（The Relationship Between Price and Value）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典市场案例：“漂亮 50”的惨痛教训</h3>
+          <p>
+            1968 年，霍华德·马克斯刚加入花旗银行投资研究部。当时华尔街最推崇的策略是买入美国最伟大的 50 家公司——<strong>“漂亮 50”（Nifty Fifty）</strong>，包括 IBM、施乐、柯达、宝丽来、麦当劳、默克等。
+            机构们信奉“好公司永远不会太贵”，把它们的市盈率炒到了 <strong>80–90 倍</strong>。结果 1973–1974 年熊市来临，哪怕这些公司业务依然优秀，股价却普遍暴跌 <strong>70%–90%</strong>，整整十年都没能解套！
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：好资产 ≠ 好投资，买得好等于成功了一半</h3>
+          <ul>
+            <li><strong>没有哪项资产好到可以不计价格地买入</strong>：伟大的公司如果买在透支了未来十年成长的天价上，依然是一笔糟糕的投资；反之，一家平庸甚至陷入困境的公司，只要价格跌到远低于清算价值，也能成为绝佳投资。</li>
+            <li><strong>决定短期价格的不是基本面，而是“心理”和“技术面”</strong>：技术面包括被迫平仓的杠杆盘、公募基金遭遇赎回被迫卖出等；心理面则是群体的贪婪与恐惧。这正是价格会剧烈偏离价值的原因。</li>
+            <li><strong>警惕泡沫与杠杆的致命组合</strong>：泡沫的本质是把“某个看起来很美的事实”（如 2000 年互联网将改变世界、2006 年房价永远涨）无限外推，再叠加上高杠杆，最终在价格回归价值时引发雪崩。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资成功的关键不在于‘买好的’，而在于‘买得好’（Not buying good things, but buying things well）。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“好公司”和“好价格”彻底分开评估</strong>：先看标的质地（值不值得买），再看当前价格（现在划不划算），两者缺一不可。</li>
+            <li><strong>听到“这次不一样”“好资产永远不会贵”时立刻警觉</strong>：从漂亮 50 到 2000 年科网泡沫，再到 2021 年核心资产抱团，每一次泡沫顶部都在重复同一句话。</li>
+            <li><strong>把“买入价”当成你最大的安全垫</strong>：你无法控制买入后市场什么时候涨，但你 100% 可以控制自己只在价格合理或低估时扣动扳机。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch5" data-id="book-9-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch5" />
+          <label class="chapter-title" for="check-book-9-ch5">第 5 章：理解风险（Understanding Risk）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、颠覆认知的修正图：高风险 ≠ 必然高收益</h3>
+          <p>
+            金融教科书总画一条向右上倾斜的直线，告诉你“高风险带来高收益”。霍华德·马克斯一针见血地指出这是投资界最危险的误解：<strong>如果高风险资产真的能可靠地带来高收益，那它就不叫高风险了！</strong>
+            在马克斯重绘的经典“风险-收益概率分布图”中，随着风险增加，虽然预期收益的均值略有上移，但<strong>结果的不确定性区间急剧拉宽——不仅上限更高，亏损的下限也更深、归零的概率也更大。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：风险到底是什么？为什么“波动率”不是风险？</h3>
+          <ul>
+            <li><strong>学术界的误区</strong>：现代金融学因为容易量化，把“波动率（Volatility）”等同于风险。但对真实投资者而言，如果一只好资产每年波动 20%，却让你长期翻倍，那不是风险；<strong>真正的风险是“本金永久性亏损的可能性”</strong>。</li>
+            <li><strong>经典比喻：身高 6 英尺的男人淹死在平均 5 英尺深的溪流里</strong>：仅看“平均收益率”或“大概率赚钱”远远不够，你必须关注极端尾部风险——哪怕 95% 的时间都能赚小钱，只要 5% 的极端情况会让你爆仓出局，这个策略就是致命的。</li>
+            <li><strong>风险只能事前评估，无法事后单凭结果衡量</strong>：一个人闯红灯安全过了马路，不代表闯红灯没有风险，只是风险恰好没爆发。投资中也是如此，很多高风险操作在牛市里看起来“稳赚不赔”，直到危机来临才原形毕露。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “千万不要忘记那个身高 6 英尺的人，淹死在平均水深 5 英尺的溪流里的故事。投资中，活过低谷比在平均状态下表现出色更重要。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>永远先问“最坏情况会亏多少”</strong>：看理财产品或投资标的时，先别盯着年化收益宣传，先算极端行情下的最大回撤自己能不能扛得住。</li>
+            <li><strong>别把“没出事”当成“没风险”</strong>：某些高息非标、P2P 或高杠杆策略连续三年兑付正常，不代表它安全，往往只是风险在暗中累积。</li>
+            <li><strong>区分“短期浮亏波动”与“永久性亏损”</strong>：优质宽基指数下跌 20% 属于波动，时间能修复；而买在高估泡沫顶部的垃圾股或加杠杆爆仓，才是不可逆的永久亏损。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch6" data-id="book-9-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch6" />
+          <label class="chapter-title" for="check-book-9-ch6">第 6 章：识别风险（Recognizing Risk）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心悖论：风险最高的时候，往往看起来最安全</h3>
+          <p>
+            投资世界里有一个极其反直觉的规律：<strong>绝大多数风险并不是来自资产本身有多烂，而是来自“买价过高”以及“市场普遍认为没有风险”。</strong>
+            当所有人都在欢呼、风险厌恶情绪彻底消失、资金疯狂涌入把价格推到天上时，风险其实已经达到了顶峰；反之，当市场一片哀嚎、人人谈股色变、价格跌到尘埃里时，反而是风险最低的时候。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：风险的“反常性”与 2007 年次贷危机案例</h3>
+          <ul>
+            <li><strong>2006–2007 年的集体失明</strong>：次贷危机爆发前，美国房价连续多年上涨，华尔街普遍相信“全国房价不可能同时下跌”，于是银行放宽房贷门槛、推出零首付贷款，投资者抢购次级抵押贷款债券（CDO）。正是这种<strong>“觉得绝对安全”的集体信念</strong>，催生了 80 年来最惨烈的金融危机。</li>
+            <li><strong>风险是会“转移和变质”的</strong>：高风险债券如果跌到面值的 3 折，反而可能是极低风险的捡漏机会；而号称“无风险”的优质资产，如果被抢购到透支未来十年收益的价格，就变成了高风险雷区。</li>
+            <li><strong>警惕“低利率环境下的追逐收益”</strong>：当国债和银行存款利率极低时，投资者为了追求昔日的高回报，被迫不断下沉信用资质、买入自己看不懂的高风险资产，风险也在不知不觉中急剧放大。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “风险最大的时刻，恰恰是人们普遍相信‘没有风险’的时候。当每个人都相信某样东西没有风险时，他们通常会把它的价格推高到蕴含巨大风险的程度。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“人人都在谈论赚钱”当成风险警报</strong>：当平时从不理财的亲戚、出租车司机都在推荐某只基金或某类资产时，风险已处于高位，切忌此刻加大仓位。</li>
+            <li><strong>警惕“低风险、高收益”的宣传话术</strong>：金融市场不存在免费午餐，如果某产品收益明显高于同期无风险利率，背后一定藏着你还没看到的信用风险、流动性风险或杠杆风险。</li>
+            <li><strong>定期给持仓做“价格体检”</strong>：同一只优质资产，在 PE 15 倍时是低风险，涨到 PE 50 倍时就变成了高风险，风险水平会随价格动态变化。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch7" data-id="book-9-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch7" />
+          <label class="chapter-title" for="check-book-9-ch7">第 7 章：控制风险（Controlling Risk）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念与经典比喻：优秀建筑师的隐形功劳</h3>
+          <p>
+            霍华德·马克斯用了一个绝妙的比喻：在风和日丽的日子里，你根本看不出哪栋房子建在坚固的地基上、哪栋房子偷工减料；<strong>只有当大地震来临时，才能看出建筑师有没有做好防震设计。</strong>
+            投资中的“风险控制”也是如此——它在牛市里完全看不见，甚至显得“碍事”（因为你没加杠杆、没追热点，涨得比别人慢）；只有当熊市崩盘时，它才能救你一命。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：控制风险 ≠ 回避风险</h3>
+          <ul>
+            <li><strong>风险控制 vs 风险规避</strong>：完全回避风险（把钱全放床底下或只买活期）等于主动放弃了回报，最终会被通胀慢慢吞噬。<strong>真正的风险控制，是在承担合理风险的同时，确保你获得了足够的“风险补偿”（足够便宜的价格与安全边际）</strong>。</li>
+            <li><strong>真正杰出的投资者，靠的是“风险调整后收益”</strong>：两个人同样在一年内赚了 15%，A 靠满仓高杠杆赌博赚到，B 靠低估分散配置稳健赚到——在马克斯眼中，B 的水平甩出 A 十条街。</li>
+            <li><strong>牛市里看不出风控的价值，却最需要坚持风控</strong>：在繁荣期，坚持风控的投资者往往会被嘲笑“太保守、跟不上时代”。但真正的长跑冠军，靠的不是牛市里冲得最猛，而是熊市里回撤远小于别人。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “杰出的投资者之所以杰出，是因为他们拥有与创造收益的能力同样出色的风险控制能力。风险控制是看不见的，却是一切长期成功的基石。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“安全边际”作为第一道防线</strong>：不要在估值高位满仓梭哈，通过分批建仓、低估多买高估少买，把买入成本控制在安全区内。</li>
+            <li><strong>牛市里别眼红激进派的短期暴利</strong>：别人加杠杆押中妖股翻倍，你只看到他的收益，看不到他承担的爆仓风险；守住自己的风控纪律，才不会在退潮时裸泳。</li>
+            <li><strong>建立个人止损与仓位上限规则</strong>：比如单一资产绝不超过总仓位 20%、绝不借钱炒股、永远保留应急现金，把风险控制写成铁律。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch8" data-id="book-9-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch8" />
+          <label class="chapter-title" for="check-book-9-ch8">第 8 章：关注周期（Being Attentive to Cycles）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心法则：万事万物皆有周期，几乎没有东西会永远直线运行</h3>
+          <p>
+            霍华德·马克斯说，他在投资生涯中坚信两条最牢不可破的法则：
+            <strong>法则一：大多数事物都是周期性的。</strong>
+            <strong>法则二：当别人忘记法则一时，某些最大的盈亏机会就会到来。</strong>
+            经济有扩张与衰退，企业盈利有高潮与低谷，而对投资者影响最剧烈的，是<strong>信贷周期（Credit Cycle）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么信贷周期是市场最猛烈的放大器？</h3>
+          <ul>
+            <li><strong>信贷窗口的“大开”与“猛关”</strong>：经济繁荣时，银行和放贷机构信心爆棚、害怕错过放贷生意，于是不断降低门槛、压低利率，连资质极差的企业也能轻松借到钱——这直接助推了过度扩张和资产泡沫。</li>
+            <li><strong>物极必反的崩塌机制</strong>：当过度投资导致产能过剩、第一批坏账出现时，放贷机构瞬间从极度贪婪转为极度恐惧，“信贷窗口啪地一声关上”，连优质企业都借不到钱，违约潮爆发，资产价格被砸出深坑。</li>
+            <li><strong>人性才是周期永不消失的根源</strong>：如果机器在经营经济，周期或许会平缓；但只要参与市场的是有贪婪、恐惧、健忘和自负的人类，周期就永远会反复上演，哪怕“这次的技术和故事听起来完全不一样”。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在投资世界里，最危险的五个字莫过于‘这次不一样’（This time it's different）。忽视周期、把当前趋势线性外推到永远，是投资者犯下大错的最常见原因。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>拒绝“线性外推”思维</strong>：涨了三年不代表明年还会继续大涨，跌了两年也不代表永远不会见底；越是涨跌到极致，均值回归的拉力就越强。</li>
+            <li><strong>观察身边的“信贷松紧温度”</strong>：当银行拼命推销低息消费贷、企业发债极度容易、融资炒股盛行时，往往处于周期顶部；当人人缺钱、融资极其困难时，往往离周期底部不远。</li>
+            <li><strong>把周期当成朋友，而不是敌人</strong>：不必精准预测周期拐点的具体日期，只要在周期高位逐步收敛、在周期低谷敢于播种，就能顺着周期赚大钱。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch9" data-id="book-9-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch9" />
+          <label class="chapter-title" for="check-book-9-ch9">第 9 章：钟摆意识（Awareness of the Pendulum）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书最经典的比喻：情绪钟摆的永恒摆动</h3>
+          <p>
+            证券市场的情绪波动，就像一个巨大的<strong>钟摆（Pendulum）</strong>，在两个极端之间永不停歇地摆动：
+            从<strong>极度兴奋到极度沮丧</strong>，从<strong>极度贪婪到极度恐惧</strong>，从<strong>只看机会不看风险到只看风险不看机会</strong>，从<strong>估值过高到估值过低</strong>。
+            更耐人寻味的是：钟摆在最合理、最平衡的“中点”停留的时间极其短暂，大部分时间都在朝着某个极端摆动，或者正从极端折返！
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：牛市三阶段与熊市三阶段</h3>
+          <ul>
+            <li><strong>牛市三阶段（钟摆荡向极度乐观）</strong>：① 第一阶段：只有少数极富洞察力的人相信情况会好转；② 第二阶段：大多数投资者意识到基本面确实在改善；③ 第三阶段：所有人坚信情况会永远好下去——此时风险最大。</li>
+            <li><strong>熊市三阶段（钟摆荡向极度悲观）</strong>：① 第一阶段：少数人意识到前景其实没那么乐观；② 第二阶段：大多数人承认情况正在恶化；③ 第三阶段：所有人坚信世界末日来了、情况只会越来越糟——此时最便宜的筹码诞生。</li>
+            <li><strong>钟摆的物理铁律</strong>：钟摆绝不会永远停在极端位置，荡得越高，积累的反向势能就越大，回摆的速度也往往比荡上去时更迅猛（正如“牛市慢涨、熊市暴跌”）。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资者情绪的钟摆，很少停留在中点。它几乎总是在走向某个极端，或者正从极端返回——而这正是价值投资者最可靠的获利源泉。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学会给市场情绪“定位”</strong>：不需要猜钟摆下一秒会不会再多荡一点，只要判断出它现在是偏向“极度贪婪”还是“极度恐惧”，就能定下大方向。</li>
+            <li><strong>在牛市第三阶段克制，在熊市第三阶段勇敢</strong>：当新闻头条全是“万点不是梦”时逐步止盈；当朋友圈彻底没人聊股票、甚至都在发誓销户时，开始加倍定投。</li>
+            <li><strong>用“再平衡”自动顺应钟摆</strong>：设定好股债比例（如 60/40），股市大涨超比例就卖出一部分转入债券，股市大跌低比例就卖债券补仓股票，让纪律帮你自动高抛低吸。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch10" data-id="book-9-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch10" />
+          <label class="chapter-title" for="check-book-9-ch10">第 10 章：抵御消极影响（Combating Negative Influences）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：投资最大的敌人不是市场，而是人性弱点</h3>
+          <p>
+            为什么那么多高智商的博士、基金经理依然会在泡沫顶部追高、在崩盘底部割肉？霍华德·马克斯指出，因为投资决策往往不是由冷冰冰的计算驱动，而是被<strong>七大心理魔鬼</strong>暗中劫持：贪婪、恐惧、容易放弃逻辑、从众心理、嫉妒、自负，以及最终的“妥协（在最不该放弃的时候投降）”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：两大最具破坏力的情绪陷阱</h3>
+          <ul>
+            <li><strong>嫉妒 + 从众（FOMO 错失恐惧症）</strong>：芒格说过：“推动世界前进的不是贪婪，而是嫉妒。”看到不如自己的人靠买泡沫股发大财，比自己亏钱还让人难受。1999 年互联网泡沫顶部，无数原本清醒的价值投资者就是因为受不了客户施压和同行暴富的刺激，在最后一刻放弃原则冲进科技股，结果正好接在最高点。</li>
+            <li><strong>妥协（Capitulation）</strong>：熊市漫长下跌后，投资者历经“套牢—装死—绝望”，最终在底部彻底崩溃割肉，心想“卖掉就解脱了”。这恰恰是市场即将见底的信号。</li>
+            <li><strong>如何抵御消极影响</strong>：马克斯给出了一套防御组合拳——<strong>① 对内在价值有强烈认知；② 价格偏离价值时坚持做该做的事；③ 熟知历史周期；④ 理解市场心理的极端性；⑤ 牢记“好得不像真的东西，通常就不是真的”；⑥ 愿意在短期内显得特立独行甚至犯错；⑦ 与志同道合的理性伙伴交流。</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “渴望更多、害怕错过、喜欢与他人比较、从众心理以及对确定性的痴迷——这些人性弱点几乎是普遍存在的，正是它们让大多数人在高点买入、在低点卖出。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>物理隔离噪音源</strong>：在市场狂热或暴跌期，少刷晒收益的朋友圈、财经短视频和情绪化股吧，减少诱发嫉妒和恐慌的外部刺激。</li>
+            <li><strong>提前写好“冷静期交易协议”</strong>：在心态平和时写下买卖标准，市场剧烈波动时严格按清单执行，绝不做临时冲动决策。</li>
+            <li><strong>警惕“这次大家都赚了，就我没上车”的念头</strong>：每当你产生强烈的踏空焦虑时，立刻提醒自己：别人账面上的浮盈还没落袋，泡沫里最后冲进去的人往往要为整场派对买单。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch11" data-id="book-9-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch11" />
+          <label class="chapter-title" for="check-book-9-ch11">第 11 章：逆向投资（Contrarianism）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：做逆向投资者很孤独，但这是赚大钱的必经之路</h3>
+          <p>
+            霍华德·马克斯一针见血地指出：<strong>在市场最容易赚钱的时刻，往往也是你心理上最不舒服的时刻。</strong>
+            当所有人都喜欢某只资产并蜂拥买入时，它的价格一定很贵；只有当大家嫌弃它、躲避它、甚至恐慌甩卖它时，真正的便宜货才会出现。因此，卓越的投资者在市场极端时刻必然是<strong>逆向者（Contrarian）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：逆向投资的 3 个关键真相与“接飞刀”的艺术</h3>
+          <ul>
+            <li><strong>绝不是“为了反对而反对”</strong>：大部分时间里，市场共识其实是大致正确的（趋势确实在延续）。只有在市场情绪走到<strong>明显极端</strong>、价格严重脱离内在价值时，逆向投资才具有极高胜率。盲目逢高做空或盲目抄底垃圾股，只会成为市场的炮灰。</li>
+            <li><strong>逆向投资的痛苦在于“没人会为你鼓掌”</strong>：买在崩盘中段时，短期大概率还会继续下跌，周围人会觉得你疯了；卖在牛市狂热期时，市场可能还会再涨 30%，大家会嘲笑你踏空。</li>
+            <li><strong>橡树资本如何“接飞刀”</strong>：华尔街常说“别徒手接下落的飞刀”，但马克斯反问——<strong>如果飞刀已经稳稳插在地上、所有尘埃落定，那人人都会来抢，价格早就涨回去了！</strong>橡树资本在 2008 年雷曼破产后的至暗时刻，正是顶着漫天恐慌，依靠对资产清算价值的扎实测算，分批接下了别人恐慌抛售的优质折价债券。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “杰出投资的精髓在于：在别人沮丧地抛售时买进，在别人兴奋地买进时抛售。这需要最大的勇气，但它也能带来最大的收益。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>只在“极端估值 + 基本面没死”的宽基或优质资产上做逆向</strong>：普通人不要去抄底濒临退市的问题个股，但可以在沪深 300、标普 500 等永续宽基大跌、无人问津时大胆逆向加仓。</li>
+            <li><strong>用“分批接飞刀”化解抄底恐惧</strong>：没人能精准抄在最低点。把抄底资金分成 5–10 份，每跌一个台阶买一份，既能拉低成本，又能稳住心态。</li>
+            <li><strong>把“下单时的不舒服感”当成正向信号</strong>：如果一笔买入让你觉得全网都在点赞、心里无比踏实，反而要小心；如果估值极低、但你买的时候手心微微出汗，那往往更接近好买点。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch12" data-id="book-9-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch12" />
+          <label class="chapter-title" for="check-book-9-ch12">第 12 章：寻找便宜货（Finding Bargains）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：构建组合的本质不是“找最好的”，而是“找最便宜的”</h3>
+          <p>
+            霍华德·马克斯把投资组合构建比作逛超市挑商品：<strong>你的目标不是把货架上最昂贵、最光鲜的奢侈品全买回家，而是找到“价值远高于标价”的打折好货（Bargains）。</strong>
+            在有效市场中，便宜货不会凭空掉在地上，它们一定藏在别人<strong>不愿看、不敢看、或者不能买</strong>的角落里。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：真正的便宜货具备哪 4 个典型特征？</h3>
+          <ul>
+            <li><strong>1. 鲜为人知或一知半解</strong>：没有华尔街大投行写研报吹捧、没有财经媒体天天报道，关注度极低。</li>
+            <li><strong>2. 表面上看起来有问题或有瑕疵</strong>：比如遭遇了短期利空、行业低谷、财报暂时难看，让第一层次思维的投资者避之不及。</li>
+            <li><strong>3. 具有争议性、不合时宜或令人恐慌</strong>：比如 2008 年危机中的困境债，或者被市场贴上“夕阳行业”标签但现金流极其充沛的高股息资产。</li>
+            <li><strong>4. 遭遇机构“强制抛售（Forced Selling）”</strong>：例如某只债券评级从投资级降为垃圾级，规定只能买投资级债券的机构必须不计成本地卖出；或者熊市里基民疯狂赎回，基金经理被迫把手里最优质、流动性最好的股票低价甩卖——<strong>这往往是市场上最纯粹的“带血筹码”。</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资界最廉价的资产，往往是那些在人们眼中‘有问题’、‘有瑕疵’、甚至‘人人避之不及’的东西。客观缺陷与悲观情绪的叠加，才会制造出真正的便宜货。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把注意力从“热门排行榜”移到“冷门低估区”</strong>：App 首页推送的近一年涨幅冠军基金，大概率已经很贵；反而是连续两三年无人问津、估值处于历史 10% 分位以下的优质指数，更容易藏着便宜货。</li>
+            <li><strong>学会分辨“便宜货”与“价值陷阱”</strong>：便宜货是“价格跌过头但内在价值依然稳固”；价值陷阱是“基本面永久恶化、价值本身在不断归零”。前者看宽基和强护城河龙头，后者要坚决避开。</li>
+            <li><strong>关注市场流动性危机时的“错杀”</strong>：当恐慌蔓延导致泥沙俱下、好资产和坏资产一起暴跌时，往往是捡便宜货的黄金窗口。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch13" data-id="book-9-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch13" />
+          <label class="chapter-title" for="check-book-9-ch13">第 13 章：耐心等待机会（Patient Opportunism）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典比喻：没有“三振出局”的棒球击球手</h3>
+          <p>
+            霍华德·马克斯借用了巴菲特最爱的棒球比喻：职业棒球手面对飞来的球，如果不挥棒三次就会被判三振出局，因此被迫去打坏球；<strong>但投资世界里没有裁判喊三振出局！</strong>
+            市场每天都会向你投出成千上万个价格，你可以站在本垒板前看上一百个、一千个球，一直等到那个<strong>又大又慢、正好飞进你最佳击球区的“甜球”</strong>出现时，再全力挥棒。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：市场给你什么，你才能拿什么</h3>
+          <ul>
+            <li><strong>不要试图“强行创造”市场上不存在的回报</strong>：当市场整体估值高企、无风险利率极低时，如果你非要强迫自己今年必须赚 15%，结果只能是去买高估的资产或加杠杆，最终亏掉本金。</li>
+            <li><strong>“等待机会到来”远胜于“四处追逐机会”</strong>：主动追逐机会的投资者，很容易买在别人精心包装的卖点上；而保持耐心、手握现金等待恐慌卖家主动上门的人，能拿到最丰厚的折扣。</li>
+            <li><strong>低收益环境下的正确姿势</strong>：当市场上到处都是昂贵的资产、找不到便宜货时，<strong>什么都不做、持有现金或短期国债等待</strong>，本身就是极具含金量的主动决策。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “等待投资机会的到来，而不是去追逐投资机会，你会做得更好。在缺乏好机会的时候，耐心本身就是一种极高的投资能力。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>克服“手痒病”，接受账户里暂时躺着现金</strong>：现金不是浪费，而是你在市场大打折时随时可以扣动扳机的“期权”。</li>
+            <li><strong>别给自己设定死板的“年度必赚目标”</strong>：市场不会按你的日历发钱，可能平淡三年、第四年一次赚完五年的钱；强求每年高收益只会逼你频繁犯错。</li>
+            <li><strong>平时多做研究清单，暴跌时直接按单扫货</strong>：机会来临时往往转瞬即逝，只有平时研究透彻、留足耐心和子弹的人，才能在“甜球”飞来时果断挥棒。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch14" data-id="book-9-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch14" />
+          <label class="chapter-title" for="check-book-9-ch14">第 14 章：认识预测的局限性（Knowing What You Don't Know）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：“可知派”与“不可知派”</h3>
+          <p>
+            霍华德·马克斯把投资者分为两类：<strong>“我知道派”</strong>坚信自己能预测宏观经济走势、通胀率、美联储加息次数和明年大盘点位，并以此押下重注；<strong>“我不知道派”</strong>则谦卑地承认宏观未来本质上不可预测，把全部精力放在了解当前资产的基本面、估值和风险上。
+            马克斯明确表态：<strong>橡树资本坚定地属于“我不知道派”。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么宏观预测几乎总是无用甚至有害？</h3>
+          <ul>
+            <li><strong>预测“常态延续”很容易，但毫无价值</strong>：预测明年经济和今年差不多，准确率很高，但市场早就定价了，赚不到钱；而真正能赚大钱的是预测<strong>剧烈拐点</strong>，偏偏拐点几乎没人能持续猜中。</li>
+            <li><strong>“预测的诅咒”</strong>：偶尔蒙对一次大崩盘的预言家，会被媒体捧上神坛，但他之后往往因为过度自信而在接下来十年里不断错判、亏光口碑和本金。正如马克·吐温所说：<strong>“让你陷入麻烦的，不是你不知道的事，而是你自以为确切知道、其实却并非如此的事。”</strong></li>
+            <li><strong>看不清未来，怎么投资？</strong>：答案是<strong>“应对而非预测”</strong>——放弃猜明天涨跌，转而确保你的组合在“经济繁荣、温和通胀、滞胀、衰退”等各种可能情景下都能活下来，并只在价格足够便宜时买入。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “预测的价值微乎其微。把赌注押在对未来的精准预测上，是投资中最大的风险来源之一；承认自己不知道，才是智慧和安全的起点。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>别再把财经大 V 和宏观专家的“年度预测”当交易依据</strong>：把它们当成拓宽视野的资讯可以，但绝不要根据“某专家预测下半年大跌”就一键清仓。</li>
+            <li><strong>把精力从“预测不可知的宏观”转向“研究可知的当下”</strong>：你不知道明年 GDP 涨多少，但你完全知道当下这只指数的 PE 是 10 倍还是 30 倍、你的仓位是不是太重。</li>
+            <li><strong>用“全天候思维”做资产配置</strong>：通过股、债、现金的合理搭配，让你的组合不依赖单一宏观预测就能稳健前行。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch15" data-id="book-9-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch15" />
+          <label class="chapter-title" for="check-book-9-ch15">第 15 章：正确认识自身（Having a Sense for Where We Stand）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典工具：用“市场体温计”测量我们身处周期的何处</h3>
+          <p>
+            既然上一章说“我们永远无法知道未来要去向哪里”，那投资岂不是只能盲人摸象？霍华德·马克斯给出了核心解法：<strong>我们虽然不知道要去哪儿，但我们完全可以搞清楚“我们现在正身处何处”！</strong>
+            就像医生不用算命预测病人明年会不会发烧，只要拿一根<strong>体温计</strong>量一下现在的体温，就知道该降温还是该保暖。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：霍华德·马克斯的“市场周期评估指南”</h3>
+          <ul>
+            <li><strong>过热 / 顶部特征（右侧警报区，应转向防御）</strong>：经济一片繁荣、媒体充斥好消息、投资者乐观贪婪、信贷极度宽松（垃圾债和低质 IPO 被疯抢）、资产市盈率处于历史高位、人人害怕踏空、杠杆率飙升。</li>
+            <li><strong>过冷 / 底部特征（左侧机会区，应转向进攻）</strong>：经济衰退悲观、坏消息霸屏、投资者恐惧沮丧、信贷枯竭（连好公司都借不到钱）、资产估值跌到历史冰点、人人只想着保本、资金疯狂逃离股市。</li>
+            <li><strong>实战案例：橡树资本在 2007 vs 2008 的神级切换</strong>：2007 年初，马克斯并没有精准预测雷曼会在哪一天倒闭，但他通过“体温计”看到市场杠杆疯狂、风险溢价消失、垃圾债条款极度松弛，于是果断清仓变现、募资囤积现金；等到 2008 年底市场彻底冰封、人人恐慌抛售时，橡树资本迅速把上百亿美元现金投入市场，成就了投资史上最经典的逆袭。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “我们也许永远不知道自己将要去向何方，但我们最好搞清楚自己此刻正身处何处。测量市场温度，并根据温度调整进攻与防御的姿态，是投资者能做的最有价值的事。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>每季度给自己做一次“市场体温体检”</strong>：从估值百分位、新基金发行热度、身边人聊股票的频率三个维度打分，判断当前偏冷、正常还是偏热。</li>
+            <li><strong>根据温度动态调节“攻防比例”</strong>：市场偏冷时提高权益仓位（偏进攻），市场过热时逐步兑现部分收益、增加债券与现金比例（偏防御）。</li>
+            <li><strong>拒绝“非满仓即空仓”的极端操作</strong>：根据市场位置做渐进式的仓位微调（如在 30%–80% 权益仓位之间摆动），既不错过长期复利，又能有效规避泡沫腰斩。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch16" data-id="book-9-ch16">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch16" />
+          <label class="chapter-title" for="check-book-9-ch16">第 16 章：重视运气（Appreciating the Role of Luck）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：引入塔勒布的“随机性”与“另类历史”</h3>
+          <p>
+            霍华德·马克斯高度推崇纳西姆·塔勒布的《随机漫步的傻瓜》，提醒所有投资者：短期投资结果中，<strong>运气（随机性）的权重远比大多数人愿意承认的要大。</strong>
+            如果让 1 万只猴子随机扔飞镖选股，单靠概率就会有几只猴子连续 10 年跑赢大盘，被财经媒体封为“股神”——但这绝不意味着它们真的懂投资。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：把“决策质量”和“短期结果”彻底分开</h3>
+          <ul>
+            <li><strong>不要用单次结果反推决策好坏</strong>：一次鲁莽的满仓加杠杆赌博恰好遇上突发利好暴涨，那是<strong>坏决策 + 好运气</strong>，绝不值得复制；反之，一次逻辑严密、安全边际充足的价值投资遭遇百年一遇的黑天鹅短期浮亏，那是<strong>好决策 + 坏运气</strong>，不应因此否定正确的方法。</li>
+            <li><strong>“另类历史（Alternative Histories）”思维</strong>：历史只上演了一个版本，但在事前，未来存在无数种可能发生的平行版本。真正的高手会思考：“虽然这次我赚了钱，但如果当时另一个完全可能发生的坏情景出现了，我会不会爆仓？”</li>
+            <li><strong>保持敬畏与谦卑</strong>：因为随机性无处不在，哪怕你的研究再透彻，也永远可能出错——这正是你必须<strong>分散投资、留足安全边际、避免致命杠杆</strong>的根本原因。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在短期内，好的决策可能带来坏的结果，坏的决策也可能带来好的结果。从长期来看，只有坚持正确的决策流程，才能让概率站在你这一边。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>复盘时重点检查“决策过程”，而非只看“赚了还是亏了”</strong>：问自己买入逻辑是否扎实、估值是否合理、仓位是否合规，防止把牛市里的运气误当成自己的实力。</li>
+            <li><strong>警惕“短期业绩冠军魔咒”</strong>：某只基金去年暴涨 100%，往往是因为风格恰好踩中了风口或重仓押注了单一赛道（高波动 + 好运气），切忌盲目追高买入。</li>
+            <li><strong>用“长期 + 分散”稀释运气的影响</strong>：单次投资看运气，拉长到 10 年以上、分散到优质资产组合中，运气会相互抵消，真正起作用的是你的纪律和复利。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch17" data-id="book-9-ch17">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch17" />
+          <label class="chapter-title" for="check-book-9-ch17">第 17 章：多元化投资 / 防御型投资（Investing Defensively）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典比喻：职业网球（赢家游戏）vs 业余网球（输家游戏）</h3>
+          <p>
+            霍华德·马克斯引用查尔斯·埃利斯的名著《输家游戏》，揭示了投资胜负的底层真相：
+            职业网球是<strong>“赢家游戏”</strong>，选手靠刁钻的制胜球（Ace 球）主动得分；而业余网球是<strong>“输家游戏”</strong>，决定胜负的不是谁打出多少精彩好球，而是<strong>谁犯的非受迫性失误（下网、出界）更少！</strong>
+            在马克斯看来，投资在绝大多数时候更像是一场<strong>“输家游戏”</strong>——避免惨重亏损，比拼命追求全垒打重要得多。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：防御型投资的数学威力与三大支柱</h3>
+          <ul>
+            <li><strong>亏损的残酷数学不对称性</strong>：如果你亏了 50%，需要再涨 <strong>100%</strong> 才能回本；而如果你在熊市里只跌了 15%，只需涨 17.6% 就能创出新高。<strong>保住本金不出现大坑，本身就能让复利遥遥领先。</strong></li>
+            <li><strong>防御型投资的三大核心动作</strong>：① <strong>排除致败因素</strong>（彻底研究基本面，拒绝垃圾资产与高杠杆）；② <strong>适度多元化分散</strong>（不把所有鸡蛋放在同一个脆弱的篮子里，防范单一黑天鹅）；③ <strong>坚持安全边际</strong>（永远为“事情比预想更糟”留出缓冲垫，绝不把所有假设都建立在最乐观的情景上）。</li>
+            <li><strong>橡树资本的座右铭</strong>：<strong>“如果我们避免了输家，赢家就会照顾好自己（If we avoid the losers, the winners will take care of themselves）。”</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “进攻赢得掌声，防守赢得冠军。在投资中，极少有人的长期成功是靠偶尔的孤注一掷换来的，真正伟大的长期记录几乎都建立在‘避免致命亏损’的防御哲学之上。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先做“防亏组合”，再想“暴富机会”</strong>：构建投资组合时，先用宽基指数、债券、现金搭好抗跌底座，再决定是否拿极小比例（如 5%–10%）去博取高弹性机会。</li>
+            <li><strong>牢记“敬畏最坏情况”</strong>：做任何财务决定（买房、加仓、投资新领域）时，先做压力测试——如果收入减半且资产跌 30%，我还能从容生活吗？</li>
+            <li><strong>利用分散化享受“金融界唯一的免费午餐”</strong>：跨行业、跨资产类别（股/债/现金）、甚至跨市场（如 A 股 + 美股/全球宽基）配置，能在不显著牺牲收益的前提下大幅降低组合回撤。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch18" data-id="book-9-ch18">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch18" />
+          <label class="chapter-title" for="check-book-9-ch18">第 18 章：避免错误（Avoiding Pitfalls）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：投资中哪两类致命错误最常毁掉投资者？</h3>
+          <p>
+            顺着上一章“输家游戏”的逻辑，霍华德·马克斯系统盘点了投资历史上反复出现的重大陷阱。他把错误归结为两大根源：<strong>① 分析与思维错误</strong>（算错数据、忽视周期、缺乏想象力）；<strong>② 心理与情绪错误</strong>（贪婪、恐惧、从众、在低谷绝望投降）。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：2008 年次贷危机暴露的 5 大经典陷阱</h3>
+          <ul>
+            <li><strong>1. 想象力不足（Failure of Imagination）</strong>：无法想象超出过去 10 年历史经验的极端事件会发生（比如认为全美房价不可能同时下跌、认为百年投行雷曼兄弟不可能倒闭）。</li>
+            <li><strong>2. 忽视资产之间的“相关性突变”</strong>：平时看起来互不相关的资产（不同地区的房产、不同行业的股票和债券），在极端流动性危机爆发时相关性会瞬间飙升至 <strong>1.0</strong>——所有资产一起暴跌，导致虚假的分散化瞬间失效。</li>
+            <li><strong>3. 过度使用杠杆</strong>：杠杆不会把坏投资变成好投资，它只会放大波动，并在市场最黑暗的谷底<strong>剥夺你熬过低谷的生存权</strong>（强行平仓），把原本只是“短期浮亏”变成“永久清零”。</li>
+            <li><strong>4. 误把“资本充裕的顺境”当成常态</strong>：借新还旧在信贷宽松时轻而易举，一旦信贷冻结便瞬间资金链断裂。</li>
+            <li><strong>5. 情绪上的不作为与过度作为</strong>：该恐惧时贪婪（高位重仓追涨），该贪婪时恐惧（低位恐慌割肉）。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “仅仅知道该如何避开陷阱，往往就足以让你跑赢 80% 的市场参与者。你不需要做任何惊天动地的神操作，只要不犯致命的大错，时间就会站在你这边。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>建立个人的“绝对禁区清单”</strong>：比如绝不碰杠杆和配资、绝不买自己看不懂的高息理财、绝不用短期刚需用钱（如首付、学费）去炒股。</li>
+            <li><strong>警惕“相关性飙升”陷阱</strong>：买 5 只名字不同但重仓股全是同一批新能源或白酒的基金，不叫分散投资；真正的分散是配置低相关性资产（如股市 + 国债 + 现金）。</li>
+            <li><strong>每次犯错后写“错误复盘日志”</strong>：交了学费不可怕，可怕的是在同一个坑里反复跌倒；把每次冲动追高或恐慌割肉记下来，就是最值钱的防错手册。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch19" data-id="book-9-ch19">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch19" />
+          <label class="chapter-title" for="check-book-9-ch19">第 19 章：增值的意义（Adding Value）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：什么才叫真正的“投资技能（Alpha）”？</h3>
+          <p>
+            怎么判断一个基金经理或投资者是真的有本事（创造了超额价值 Alpha），还是仅仅靠承担了更高风险（高 Beta）撞了大运？
+            霍华德·马克斯给出了一个极其犀利的衡量标准：<strong>真正的“增值”，体现为业绩表现的“不对称性（Asymmetry）”——在市场上涨时跟得上甚至略胜一筹，但在市场下跌时跌得远比大盘少！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：进攻型 vs 防御型投资者的业绩画像</h3>
+          <ul>
+            <li><strong>没有技能的高风险赌徒（高 Beta，零 Alpha）</strong>：大盘涨 20% 时他涨 35%，大盘跌 20% 时他跌 35%。看起来牛市很威风，拉长整个牛熊周期，其实根本没有创造任何真正的增值，反而让投资者承受了巨大的心理折磨。</li>
+            <li><strong>没有技能的死保守派（低 Beta，零 Alpha）</strong>：大盘涨 20% 时他只涨 10%，大盘跌 20% 时他也跌 10%，同样只是按比例缩放了市场波动。</li>
+            <li><strong>真正具备“增值能力”的顶级高手（正不对称性）</strong>：
+              <ul>
+                <li><em>进取型高手</em>：牛市大盘涨 20% 时他涨 30%，熊市大盘跌 20% 时他只跌 20%（不比大盘跌得多）。</li>
+                <li><em>防御型高手（橡树资本风格）</em>：牛市大盘涨 20% 时他能稳稳跟上拿 18%–20%，但熊市大盘暴跌 30% 时他只跌 10%——跨越一轮完整牛熊后，复利净值遥遥领先！</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “只有当你的投资表现呈现出‘不对称性’——上涨的参与度高于下跌的参与度——这才是真正意义上的投资技能与增值。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>选主动基金或评估自己时，一定要跨越完整牛熊周期</strong>：只看牛市涨幅毫无意义，必须把“熊市最大回撤”和“牛市涨幅”放在一起对比，看它有没有真正的不对称优势。</li>
+            <li><strong>警惕那些“牛市涨得猛、熊市跌得更惨”的高波动产品</strong>：它们往往只是加了高 Beta 或押注单一风口，并非真正的投资能力。</li>
+            <li><strong>普通人也能靠纪律制造“不对称性”</strong>：通过“低估时加大定投、高估时分批止盈再平衡”，你在市场底部筹码多、顶部筹码少，长期自然就能跑出优于大盘的回撤控制与复合收益。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-9-ch20" data-id="book-9-ch20">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-9-ch20" />
+          <label class="chapter-title" for="check-book-9-ch20">第 20 章：合理预期（Pulling It All Together）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书收官：没有单一的“最重要”，20 条原则是一个有机整体</h3>
+          <p>
+            在最后一章，霍华德·马克斯把前 19 章串成了一张完整的投资思维地图，并给出一个极其务实的忠告：<strong>建立合理的收益预期。</strong>
+            投资中最危险的心态之一，就是带着不切实际的高收益幻想进入市场（比如幻想年化 30%、三年翻十倍）——过高的预期会逼着你放弃安全边际、追逐高估泡沫、加杠杆豪赌，最终把你送进万劫不复的深渊。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：把《投资最重要的事》浓缩为 6 步行动总纲</h3>
+          <ul>
+            <li><strong>1. 以第二层次思维审视市场</strong>：永远多想一层“价格已经反映了多少预期”。</li>
+            <li><strong>2. 锚定内在价值与安全边际</strong>：买得好（好价格）远比买好的（好故事）更重要。</li>
+            <li><strong>3. 把风险控制刻在骨子里</strong>：真正的风险是本金永久亏损，牛市里更要坚守风控。</li>
+            <li><strong>4. 敬畏周期与情绪钟摆</strong>：放弃预测未来，用“市场体温计”判断当前冷暖并调整攻防姿态。</li>
+            <li><strong>5. 在他人恐慌时保持逆向与耐心</strong>：手握现金等待便宜货，像没有三振出局的击球手一样等待甜球。</li>
+            <li><strong>6. 坚持防御型投资与合理预期</strong>：把避免致命错误放在首位，承认运气的存在，稳健复利穿越牛熊。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “以低风险获取中等但持续的长期回报，再加上在极端熊市中稳健的防御表现，经过复利的长期发酵，最终将把你推向所有投资者的最前列。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书读完后的 3 条落地行动清单</h3>
+          <ul>
+            <li><strong>给自己的年化预期“降降温”</strong>：把长期合理年化收益预期锚定在 7%–12% 的理性区间，你会立刻发现自己不再焦虑、不再眼红热点，避开了 90% 的投资陷阱。</li>
+            <li><strong>建立一张“投资决策检查表”</strong>：每次大额买入前对照核对：① 价格低于价值吗？② 当前市场情绪偏冷还是偏热？③ 最坏情况我会亏多少？④ 哪怕短期再跌 30% 我拿得住吗？</li>
+            <li><strong>知行合一，持续复盘</strong>：巴菲特曾说《投资最重要的事》是他“读了两遍的书”——把这份笔记收藏起来，每当市场极度狂热或极度恐慌时回来重读一遍，就能瞬间找回冷静与定力。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–20 章，共 20 章） · 《投资最重要的事》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 章`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

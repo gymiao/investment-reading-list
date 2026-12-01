@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《漫步华尔街》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">伯顿·马尔基尔（Burton G. Malkiel） · A Random Walk Down Wall Street</div>
+      <h1>《漫步华尔街》共读笔记</h1>
+      <p>全书核心：股市短期走势近似“随机漫步”，绝大多数主动选股与择时都跑不赢市场；普通人最稳健的致富之路，是做好生命周期资产配置，长期持有低成本宽基指数基金。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 15 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书四大部分，共 15 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-3-ch1">第 1 章：磐石与空中楼阁</a>
+        <a class="toc-link" href="#book-3-ch2">第 2 章：大众疯狂</a>
+        <a class="toc-link" href="#book-3-ch3">第 3 章：60–90 年代的投机泡沫</a>
+        <a class="toc-link" href="#book-3-ch4">第 4 章：互联网、楼市与加密/Meme 股</a>
+        <a class="toc-link" href="#book-3-ch5">第 5 章：技术分析与基本面分析</a>
+        <a class="toc-link" href="#book-3-ch6">第 6 章：技术分析与随机漫步</a>
+        <a class="toc-link" href="#book-3-ch7">第 7 章：基本面分析与有效市场</a>
+        <a class="toc-link" href="#book-3-ch8">第 8 章：现代投资组合理论</a>
+        <a class="toc-link" href="#book-3-ch9">第 9 章：CAPM 与风险收益</a>
+        <a class="toc-link" href="#book-3-ch10">第 10 章：行为金融学</a>
+        <a class="toc-link" href="#book-3-ch11">第 11 章：Smart Beta 与风险平价</a>
+        <a class="toc-link" href="#book-3-ch12">第 12 章：随机漫步者健身手册</a>
+        <a class="toc-link" href="#book-3-ch13">第 13 章：理解与预测股债收益</a>
+        <a class="toc-link" href="#book-3-ch14">第 14 章：生命周期投资指南</a>
+        <a class="toc-link" href="#book-3-ch15">第 15 章：三步漫步华尔街</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第一部分：股票及其价值 -->
+      <article class="chapter-card" id="book-3-ch1" data-id="book-3-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch1" />
+          <label class="chapter-title" for="check-book-3-ch1">第 1 章：磐石与空中楼阁（第一部分：股票及其价值）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念与经典比喻：什么是“随机漫步”？</h3>
+          <p>
+            所谓<strong>随机漫步（Random Walk）</strong>，是指未来的变动方向无法从过去的轨迹中预测。套用到股市上，就是<strong>股价的短期波动是随机的、不可预测的</strong>。作者伯顿·马尔基尔抛出了全书最著名、也最让华尔街专业人士抓狂的论断：<strong>“一只蒙上眼睛的猴子向报纸的财经版面掷飞镖，挑出来的投资组合，其表现可能和专家精心挑选的一样好。”</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：华尔街永不停歇的两大估值阵营</h3>
+          <ul>
+            <li><strong>1. 稳固基础理论（Firm-Foundation Theory）</strong>：
+              <ul>
+                <li><strong>核心逻辑</strong>：每只股票都有一个被称为<strong>“内在价值”</strong>的稳固基石，可以通过仔细分析公司当前的盈利、股息与未来现金流折现来估算。当市场价格低于内在价值时买入，高于内在价值时卖出。</li>
+                <li><strong>代表人物</strong>：约翰·伯尔·威廉姆斯（提出股息折现模型）、本杰明·格雷厄姆与大卫·多德（《证券分析》）、沃伦·巴菲特。</li>
+                <li><strong>局限性</strong>：内在价值的计算高度依赖对未来增长率、折现率和持续时间的假设，而未来本身极难精准预测。</li>
+              </ul>
+            </li>
+            <li><strong>2. 空中楼阁理论（Castle-in-the-Air Theory）</strong>：
+              <ul>
+                <li><strong>核心逻辑</strong>：由经济学家约翰·梅纳德·凯恩斯（John Maynard Keynes）提出。他认为投资者花精力算内在价值纯属徒劳，股市更像一场<strong>“报纸选美比赛”</strong>——你不是要选出自己觉得最美的人，而是要猜<strong>“大多数评委觉得谁最美”</strong>，甚至要猜“大多数评委认为大多数评委觉得谁最美”。</li>
+                <li><strong>“博傻理论”（Greater Fool Theory）</strong>：只要你相信明天有“更傻的人”愿意出更高价接盘，你今天就可以用离谱的价格买入。</li>
+                <li><strong>局限性</strong>：一旦市场情绪反转、找不到下一个接盘侠，空中楼阁会在瞬间崩塌。</li>
+              </ul>
+            </li>
+            <li><strong>投资 vs 投机</strong>：作者给出清晰界定——<strong>投资</strong>是购买能产生合理预期收益（股息、利息、长期盈利增长）的资产；<strong>投机</strong>则是赌几天或几个月内有人会用更高价买走你的筹码。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “一只蒙上眼睛的猴子向报纸的财经版面掷飞镖，挑出来的投资组合，其表现可能和专家精心挑选的一样好。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先分清自己是在“投资”还是在“博傻”</strong>：买一只股票前问自己，如果明天股市关门 5 年，我还愿意持有这家公司吗？如果不愿意，你其实是在建空中楼阁。</li>
+            <li><strong>警惕“这次不一样”的迷魂汤</strong>：稳固基础与空中楼阁共同塑造了股价——长期看前者（盈利与现金流），短期看后者（情绪与叙事）。</li>
+            <li><strong>放弃预测明天涨跌的执念</strong>：既然短期走势接近随机漫步，就把精力从“盯盘猜涨跌”转移到“长期配置与降低成本”上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch2" data-id="book-3-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch2" />
+          <label class="chapter-title" for="check-book-3-ch2">第 2 章：大众疯狂（郁金香、南海泡沫与 1929 大崩盘）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：为什么聪明人也会在泡沫中集体失智？</h3>
+          <p>
+            贪婪一旦失去理性约束，就会在人类历史上反复上演惊人相似的金融灾难。本章通过三场载入史册的“空中楼阁”超级泡沫，揭示了<strong>市场情绪如何把毫无基本面支撑的资产推向天价，又如何在瞬间吞噬无数家庭的财富</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：三大经典历史泡沫实录</h3>
+          <ul>
+            <li><strong>1. 荷兰郁金香球茎狂热（1634–1637）</strong>：
+              <ul>
+                <li>起初只是植物病毒让郁金香花瓣长出奇特条纹，显得稀有美观。但很快，买卖郁金香演变成全民狂欢，衍生出类似现代期货的“看涨期权”合约，甚至只需少量定金就能撬动巨额交易。</li>
+                <li>顶峰时，一颗名贵郁金香球茎的价格相当于<strong>阿姆斯特丹运河边一栋豪华宅邸</strong>，或普通工人十几年的工资。1637 年 2 月，市场突然醒悟、买盘枯竭，价格在几周内暴跌 90% 以上，留下遍地违约与破产。</li>
+              </ul>
+            </li>
+            <li><strong>2. 英国南海泡沫（1720）</strong>：
+              <ul>
+                <li>南海公司获得了英国政府授予的南美贸易垄断权，但实际上连几艘像样的商船都没有。公司高管通过贿赂政要、大肆放贷给买股票的人、不断画饼，把股价从年初的 <strong>128 英镑</strong>一路炒到同年 7 月的 <strong>1000 英镑以上</strong>。</li>
+                <li>狂热催生了无数荒唐的“跟风公司”，最著名的一家招股书甚至公然写着：<strong>“本公司从事一项极具前景的业务，但目前无人知晓是什么业务”</strong>——结果几小时内就被抢购一空。</li>
+                <li>连科学巨匠<strong>艾萨克·牛顿</strong>也没逃过：他先赚了 7000 英镑离场，看到身边人继续暴富忍不住在高位重仓杀回，最终惨亏 <strong>2 万英镑</strong>（相当于今天数百万美元），留下千古哀叹：“我能算准天体的运行，却算不准人类的疯狂。”</li>
+              </ul>
+            </li>
+            <li><strong>3. 1929 年华尔街大崩盘与大萧条</strong>：
+              <ul>
+                <li>1920 年代美国经济繁荣，华尔街兴起“保证金交易”（仅需 10% 本金即可借钱炒股，高达 10 倍杠杆）和大量高杠杆投资信托。经济学家欧文·费雪在崩盘前夕仍断言股价已达到“永久的高原”。</li>
+                <li>1929 年 10 月“黑色星期二”爆发，道琼斯工业平均指数从 1929 年高点 <strong>381 点</strong>一路跌至 1932 年的 <strong>41 点</strong>，跌幅高达 <strong>89%</strong>，直到 1954 年（整整 25 年后）才重回 1929 年高点。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “我可以计算天体的运行轨迹，却无法计算人类的疯狂。” —— 艾萨克·牛顿在南海泡沫惨败后的感叹
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>警惕“身边人人都在暴富”的信号</strong>：就像牛顿忍受不了看着朋友赚钱而高位杀回，<strong>错失恐惧症（FOMO）</strong>是泡沫末期最致命的毒药。</li>
+            <li><strong>绝不碰高杠杆借钱炒股</strong>：1929 年的惨剧证明，没有杠杆只是漫长套牢，加上杠杆则是瞬间清零、永久出局。</li>
+            <li><strong>看懂资产底层到底赚什么钱</strong>：如果一个标的只靠“后面有人高价接盘”来支撑，而本身不产生现金流或盈利，它和郁金香球茎没有本质区别。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch3" data-id="book-3-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch3" />
+          <label class="chapter-title" for="check-book-3-ch3">第 3 章：20 世纪 60–90 年代的投机泡沫（从电子股到“漂亮 50”与日本泡沫）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：机构投资者同样会陷入集体狂热</h3>
+          <p>
+            很多人以为泡沫只是散户无知导致的，专业机构不会上当。马尔基尔用 20 世纪下半叶的几场大泡沫狠狠打脸了这一幻想——<strong>从概念改名潮、并购财技到追捧顶级蓝筹“漂亮 50”，华尔街精英们一次次亲手吹大泡沫，又在崩盘时争先恐后地踩踏出逃。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：四场极具代表性的现代泡沫</h3>
+          <ul>
+            <li><strong>1. 1960 年代初的“电子股热潮”（Tronics Boom）</strong>：只要公司名字里加上“tron”或“onics”（哪怕主营业务是做鞋带或音响零件），股价就会立刻翻倍。例如一家名叫“美国音乐公司”的企业改名后立刻受捧，泡沫破灭后无数伪科技股暴跌 80%–90%。</li>
+            <li><strong>2. 1960 年代末的“联合企业并购戏法”（Conglomerate Boom）</strong>：高市盈率公司不断用高估股票去收购低市盈率的传统企业（如造船、肉类加工），虽然没有创造任何真实协同效益，但通过会计合并让每股收益（EPS）神奇暴涨，骗得市场给它更高估值。一旦停止收购，魔术立刻穿帮，股价腰斩再腰斩。</li>
+            <li><strong>3. 1970 年代初的“漂亮 50”（Nifty Fifty）——蓝筹股也会有泡沫</strong>：
+              <ul>
+                <li>这一次机构学“聪明”了，不再买垃圾小票，而是集体抱团买进 50 家全美最伟大、最稳健的成长巨头（如施乐、柯达、宝丽来、麦当劳、IBM、雅芳）。</li>
+                <li>华尔街喊出<strong>“一次性决策股（One-Decision Stocks）”</strong>的口号：好公司无论多贵都可以买，买了就永远不用卖！结果这些蓝筹股的市盈率被推高到 <strong>60 倍、80 倍甚至 90 倍</strong>（当时标普 500 平均不到 20 倍）。</li>
+                <li>1973–1974 年熊市来临，漂亮 50 惨遭屠杀，宝丽来暴跌 91%、雅芳暴跌 86%，很多伟大公司花了一二十年才解套。这证明：<strong>再伟大的公司，买入价格太贵也是糟糕的投资。</strong></li>
+              </ul>
+            </li>
+            <li><strong>4. 1980 年代末的日本股市与楼市泡沫</strong>：1989 年底日经 225 指数飙至 <strong>38915 点</strong>，市盈率高达 60 倍以上；东京皇宫脚下的土地估价竟然超过了整个美国加利福尼亚州！泡沫破裂后，日本股市陷入长达 <strong>30 多年</strong>的漫长低谷（直到 2024 年才重返 1989 年高点）。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “上帝创造时间，是为了防止所有事情同时发生；而华尔街创造泡沫，似乎是为了向每一代人重复证明：没有任何一棵树能长到天上去。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>好公司 ≠ 好价格</strong>：“漂亮 50”的最大教训是，哪怕是行业绝对龙头，当市场以 70–80 倍市盈率透支了未来十几年的成长时，安全边际就已经荡然无存。</li>
+            <li><strong>别轻信“机构抱团”就是安全垫</strong>：基金经理同样面临短期排名考核和羊群压力，往往是泡沫中最后一批疯狂追高的买手。</li>
+            <li><strong>警惕单一国家/单一行业集中风险</strong>：日本“失去的三十年”提醒我们，全球化分散配置能有效防止整个国家资产长期停滞的风险。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch4" data-id="book-3-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch4" />
+          <label class="chapter-title" for="check-book-3-ch4">第 4 章：21 世纪初的超级泡沫：互联网、楼市与加密/Meme 股</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：技术日新月异，但人性的剧本从未改写</h3>
+          <p>
+            进入 21 世纪，信息传播比 17 世纪快了亿万倍，但泡沫不但没有消失，反而来得更猛烈。从 2000 年的互联网大泡沫、2008 年的次贷危机，到 2020–2021 年社交媒体点燃的加密货币与 Meme 股狂潮，<strong>每一次人们都高喊“新范式降临，旧估值已死”，每一次结局都是地心引力重新生效。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：21 世纪三大泡沫复盘</h3>
+          <ul>
+            <li><strong>1. 1999–2000 年互联网泡沫（Dot-Com Bubble）</strong>：
+              <ul>
+                <li>只要公司名字加上 “.com”，股价平均几天就能暴涨。传统市盈率被嘲笑为“恐龙指标”，华尔街发明了荒诞的“市梦率”、“每眼球估值（Price per Eyeball）”。</li>
+                <li>亏损累累的宠物电商 Pets.com 上市仅 9 个月就倒闭；哪怕是真正改变世界的顶级硬件霸主思科（Cisco），也在泡沫顶峰后暴跌超 <strong>80%</strong>，纳斯达克综合指数从 5048 点狂泻 <strong>78%</strong>，足足用了 <strong>15 年</strong>才重回前高。</li>
+                <li><strong>深刻启示</strong>：互联网确实彻底改变了人类世界，但<strong>技术革命的宏大前景，并不等于你以天价买入早期概念股就能赚钱</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>2. 2007–2008 年美国房地产与次贷危机</strong>：
+              <ul>
+                <li>低利率 + 宽松房贷标准（甚至出现“无收入、无工作、无资产”的 NINJA 贷款）+ 华尔街把次级房贷打包成看似安全、实则暗藏剧毒的次贷衍生品（MBS/CDO），且评级机构大开绿灯给出 AAA 评级。</li>
+                <li>房价停止上涨后，违约潮引爆雷曼兄弟破产，演变为二战后最严重的全球金融海啸。</li>
+              </ul>
+            </li>
+            <li><strong>3. 2020–2021 年加密货币、NFT 与 Meme 股狂潮</strong>：
+              <ul>
+                <li>疫情期间的财政刺激、零佣金交易软件（如 Robinhood）与社交平台（Reddit/WSB 论坛）叠加，催生了游戏驿站（GameStop）、AMC 院线等基本面岌岌可危的 Meme 股短期暴涨数十倍的奇观，散户喊出“钻石手（Diamond Hands）”和“冲向月球（To the Moon）”。</li>
+                <li>与此同时，比特币、狗狗币（最初只是个玩笑）与天价 JPEG 头像 NFT 市值一度冲上数万亿美元，随后在加息周期与交易所暴雷（如 FTX）中惨烈腰斩甚至归零。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “新技术确实会改变世界，但无论哪一次技术革命，市场最终都必须回到最朴素的算术题：它未来能给股东带来多少实实在在的现金流？”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看懂“产业成功”与“投资赚钱”的区别</strong>：新能源、互联网、AI 都可能改变世界，但如果在估值泡沫顶峰追高，依然可能套牢十年。</li>
+            <li><strong>远离“游戏化”的社交炒股氛围</strong>：零门槛交易界面、弹幕喊单和暴富截图都在刺激多巴胺分泌，把严肃的财富积累变成成瘾的赌场游戏。</li>
+            <li><strong>若实在忍不住想参与热点，严格限定“娱乐仓位”</strong>：最多拿出总资产的 5% 以内当作门票，绝不动摇长期核心配置。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第二部分：专业人士如何参与城里最刺激的游戏 -->
+      <article class="chapter-card" id="book-3-ch5" data-id="book-3-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch5" />
+          <label class="chapter-title" for="check-book-3-ch5">第 5 章：技术分析与基本面分析（第二部分：专业人士的游戏）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：华尔街预测股价的两大流派</h3>
+          <p>
+            第一部分讲了“空中楼阁”与“稳固基础”两种哲学，第二部分则直接走进华尔街实战，检验由此衍生出的两大分析方法：<strong>技术分析（Technical Analysis）</strong>与<strong>基本面分析（Fundamental Analysis）</strong>到底能不能帮投资者稳定跑赢市场？
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：两大流派的方法论与先天软肋</h3>
+          <ul>
+            <li><strong>1. 技术分析：空中楼阁的图表派</strong>
+              <ul>
+                <li><strong>核心信仰</strong>：市场行为包容消化一切信息；历史会重演；价格沿趋势运动。技术派（图表派）不关心公司卖芯片还是卖汉堡，只盯着 K 线图、成交量、头肩顶、双底、支撑位与阻力位，试图捕捉市场情绪的拐点。</li>
+                <li><strong>为何看似有理？</strong>支持者认为信息传播有延迟、人群心理有惯性，如果真有“聪明钱”提前买入，会在图表上留下蛛丝马迹。</li>
+              </ul>
+            </li>
+            <li><strong>2. 基本面分析：稳固基础的财务派</strong>
+              <ul>
+                <li><strong>核心信仰</strong>：通过研究宏观经济、行业格局、财务报表和管理层，估算公司股票的内在价值。</li>
+                <li><strong>决定股票内在价值的 4 个基本变量</strong>：
+                  <ul>
+                    <li>① <strong>预期增长率</strong>：增长越快、持续时间越长，合理市盈率越高；</li>
+                    <li>② <strong>预期股息支付率</strong>：其他条件相同时，分红越多越值钱；</li>
+                    <li>③ <strong>风险程度</strong>：业绩越稳定、风险越低，估值越高；</li>
+                    <li>④ <strong>市场利率水平</strong>：无风险利率越低，股票相对债券越具吸引力，估值中枢越高。</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><strong>基本面分析的 3 大致命难题</strong>：
+              <ul>
+                <li><strong>信息和预测可能出错</strong>：哪怕是顶级经济学家，也常常预测错明年的 GDP 和行业周期；</li>
+                <li><strong>估值本身极度敏感</strong>：把未来 10 年增长率预期从 15% 微调到 12%，算出来的“内在价值”可能瞬间缩水一半；</li>
+                <li><strong>市场未必会及时“纠错”</strong>：就算你算准了某只股票被低估，市场可能让你苦等五年都不涨，反而先跌 30% 把你洗出去。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票估值模型在纸面上精确得像物理学公式，但只要你往里面填入的未来增长率偏差几个百分点，算出来的‘稳固基础’就会瞬间变成流沙。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 2 条落地启发</h3>
+          <ul>
+            <li><strong>理解估值的四个底层抓手</strong>：即便不自己选股，记住“增长、分红、风险、利率”这四个变量，也能帮你一眼看穿市场上各种涨跌背后的大逻辑（比如为什么加息周期高估值成长股往往大跌）。</li>
+            <li><strong>对“精准目标价”保持怀疑</strong>：研报里精确到小数点后两位的“目标价”，本质上是建立在一连串脆弱假设上的估算，绝不是确定无疑的预言。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch6" data-id="book-3-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch6" />
+          <label class="chapter-title" for="check-book-3-ch6">第 6 章：技术分析与随机漫步理论（实证检验）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典实验：用“抛硬币”画出让专家激动不已的 K 线图</h3>
+          <p>
+            马尔基尔在普林斯顿大学课堂上做过一个流传极广的实验：他让学生从 50 美元起步，每天抛一次硬币——正面涨 0.5 美元，反面跌 0.5 美元，连续抛完画成一张“模拟股价走势图”。结果这张<strong>纯随机生成的图表</strong>里，赫然出现了完美的“头肩顶”、“三重底”和“突破趋势线”！马尔基尔把它拿给一位资深技术分析大师看，对方看后激动地喊道：“这只股票马上要暴涨，你必须立刻买入！”——当被告知这是抛硬币画出来的时，大师气得拂袖而去。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：技术分析为何经不起科学与实证的检验？</h3>
+          <ul>
+            <li><strong>1. 严酷的历史数据回测</strong>：学者们用计算机对过去近百年的股价数据测试了几乎所有主流技术策略——包括<strong>过滤法则（涨 X% 买、跌 X% 卖）、道氏理论、移动平均线交叉、相对强弱指标（RSI）、量价背离、奇异指标（如裙摆长度、超级碗胜负）</strong>。</li>
+            <li><strong>2. 铁板钉钉的实证结论</strong>：在扣除交易佣金、买卖价差和税费之后，<strong>没有任何一种公开的技术分析系统能够长期稳定地跑赢最简单的“买入并持有”（Buy and Hold）策略</strong>。短期股价的连续涨跌相关性几乎为零，市场没有“记忆”。</li>
+            <li><strong>3. 技术分析的“自我毁灭悖论”</strong>：退一万步讲，就算真的存在某个百试百灵的图表规律（比如“每周一必跌、每周五必涨”），只要被投资者发现，所有人就会提前在周日抢跑卖出、周四抢跑买入，这个规律会在极短时间内被套利抹平、彻底失效。</li>
+            <li><strong>4. 为什么技术分析依然大行其道？</strong>作者一针见血地指出：<strong>技术分析能让券商赚取高额交易佣金</strong>，同时满足了散户“渴望掌控未来、寻找确定性图案”的心理需求（心理学称之为空想性错视）。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在扣除交易成本后，技术分析帮投资者赚到的唯一确定的钱，就是进了券商口袋里的佣金。技术分析就像金融界的占星术，唯一的区别是占星术至少不会让你频繁交手续费。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>彻底戒掉“看 K 线做短线”的习惯</strong>：你在图形里看到的“必涨形态”，大概率只是人类大脑强行从随机噪音中脑补出来的幻觉。</li>
+            <li><strong>降低换手率就是直接提升收益率</strong>：频繁高抛低吸不仅很难踩准点位，还会用手续费、印花税和滑点不断侵蚀你的本金。</li>
+            <li><strong>记住“买入并持有”是极难被打败的基准</strong>：与其花大量时间学画趋势线，不如把时间用来提升主业收入和坚持定投。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch7" data-id="book-3-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch7" />
+          <label class="chapter-title" for="check-book-3-ch7">第 7 章：基本面分析有多出色？有效市场假说（EMH）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：既然技术分析不行，那基本面高手能稳赢吗？</h3>
+          <p>
+            相比技术派，基本面分析师个个名校毕业、手握顶级数据库、还能亲自调研上市公司高管。按理说，他们应该轻松跑赢大盘才对。但马尔基尔摆出的实证研究结果同样令人震惊：<strong>绝大多数华尔街专业基本面分析师和主动型基金经理，长期表现依然输给毫无感情的大盘指数。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：专业机构的 3 个扎心真相与有效市场假说</h3>
+          <ul>
+            <li><strong>1. 证券分析师的盈利预测并不准</strong>：大量学术追踪发现，华尔街分析师对上市公司未来 5 年盈利增长率的预测，准确度<strong>甚至不如最简单的机械外推，也远不如抛硬币</strong>。因为公司经营受技术变革、宏观冲击、管理层变动等不可预测的随机事件影响极大。</li>
+            <li><strong>2. 华尔街的利益冲突与“买入偏差”</strong>：卖方分析师所在的投行往往需要承销上市公司的股票或债券业务，为了不得罪金主客户，研报里充斥着“买入”和“增持”，极少出现“卖出”评级（在 2000 年互联网崩盘前，科技股的“买入”与“卖出”评级比例高达惊人的 100:1）。</li>
+            <li><strong>3. 主动型基金的长期惨败实证（SPIVA 等长期数据）</strong>：
+              <ul>
+                <li>拉长到 <strong>10 年、15 年乃至 20 年</strong>维度，大约有 <strong>80%–90% 的主动管理型股票基金跑输标普 500 等基准指数</strong>；</li>
+                <li>即使某只基金过去 5 年排名前十，它在未来 5 年继续排名前十的概率也接近随机——<strong>过去的明星基金经理极易在下一个周期“均值回归”甚至垫底</strong>；</li>
+                <li>还要警惕<strong>幸存者偏差（Survivorship Bias）</strong>：大量业绩奇差的主动基金被悄悄清盘或合并，从历史数据库里消失了，剩下的平均业绩看起来比真实情况好看得多。</li>
+              </ul>
+            </li>
+            <li><strong>4. 有效市场假说（Efficient-Market Hypothesis, EMH）的三层含义</strong>：
+              <ul>
+                <li><strong>弱式有效</strong>：历史价格与成交量信息已完全反映在当前股价中（→ 技术分析无效）；</li>
+                <li><strong>半强式有效</strong>：所有公开信息（财报、新闻、研报、宏观数据）已迅速反映在股价中（→ 靠公开资料做基本面选股极难持续获取超额收益）；</li>
+                <li><strong>强式有效</strong>：连内幕信息都已反映在股价中（现实中并非绝对成立，但普通人既没有也不应碰内幕交易）。</li>
+              </ul>
+            </li>
+            <li><strong>为什么市场会高度有效？</strong>并不是因为每个人都理性，而是因为成千上万绝顶聪明的专业机构在疯狂竞争、毫秒级消化信息，<strong>正是他们拼命寻找定价错误的努力，反过来把所有明显的“便宜货”瞬间消灭了</strong>——这就像地上不会长期躺着一张没人捡的 100 美元钞票。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “市场并非在每一刻都绝对完美，但它足够有效——有效到绝大多数试图通过选股和择时战胜市场的人，在扣除高昂管理费和交易成本后，最终都沦为了输家。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>不要追买去年的“冠军基金”</strong>：历史短期高排名往往是押中单一风口加运气的产物，高位接盘冠军基是散户最常见的亏损姿势。</li>
+            <li><strong>看透主动管理的高昂费率</strong>：主动基金每年 1%–2% 的管理费叠加高频交易摩擦成本，就像背着沙袋赛跑，长期复利下必然大幅拖累收益。</li>
+            <li><strong>接受“打不过就加入”的智慧</strong>：既然极难挑出未来 20 年能持续跑赢市场的那 10% 基金经理，直接买下整个市场（宽基指数基金），就能稳稳跑赢 80%–90% 的专业对手。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第三部分：新的投资技术 -->
+      <article class="chapter-card" id="book-3-ch8" data-id="book-3-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch8" />
+          <label class="chapter-title" for="check-book-3-ch8">第 8 章：新款漫步鞋：现代投资组合理论（第三部分：新的投资技术）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：投资界唯一的“免费午餐”——分散化</h3>
+          <p>
+            1952 年，年轻学者哈里·马科维茨（Harry Markowitz）创立了<strong>现代投资组合理论（Modern Portfolio Theory, MPT）</strong>，并因此斩获诺贝尔经济学奖。他用严谨的数学证明了一个颠覆直觉的事实：<strong>把高风险资产巧妙地组合在一起，竟然可以在不降低预期收益的前提下，大幅降低整个投资组合的风险！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：冰激凌店与雨伞厂的魔法</h3>
+          <ul>
+            <li><strong>1. 风险的科学定义</strong>：在现代金融学里，风险通常用收益率的<strong>方差（Variance）或标准差（Standard Deviation）</strong>来衡量——也就是收益波动的离散程度。波动越大，结果偏离预期的不确定性就越高。</li>
+            <li><strong>2. 经典案例：小岛上的“海滨度假村”与“雨伞制造商”</strong>
+              <ul>
+                <li>假设一座小岛上只有两家公司：度假村晴天赚 50%、雨天亏 25%；雨伞厂雨天赚 50%、晴天亏 25%。晴天和雨天概率各 50%。</li>
+                <li>如果你只买其中任何一家，预期平均收益率是 <strong>12.5%</strong>，但每年都要承受暴赚 50% 或暴亏 25% 的剧烈过山车风险。</li>
+                <li>但如果你<strong>各买 50%</strong> 呢？无论明天是晴天还是雨天，一家赚 50%、另一家亏 25%，你的组合收益率<strong>永远稳稳锁定在 12.5%——风险竟然神奇地降到了 0！</strong></li>
+              </ul>
+            </li>
+            <li><strong>3. 分散化的精髓在于“低相关性（Correlation）”</strong>：
+              <ul>
+                <li>如果你同时买了 10 家不同品牌的汽车公司股票，这不叫真正的分散化——因为行业景气度高度正相关，一荣俱荣、一损俱损。</li>
+                <li>真正的分散化，是把<strong>相关性低甚至负相关</strong>的资产放在一起：比如股票 + 债券、国内资产 + 国际市场（发达国家与新兴市场）、大盘股 + 房地产信托（REITs）。</li>
+              </ul>
+            </li>
+            <li><strong>4. 究竟需要持有多少只股票？</strong>统计表明，当组合中跨行业分散持有 <strong>50 只左右</strong>股票时，个股特有的非系统性风险基本已被消除殆尽；而在今天，买一只低成本全市场指数基金，瞬间就能以极低成本持有成百上千家公司。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “分散化是金融世界里唯一真正的免费午餐。关键不在于你持有多少只股票，而在于它们彼此之间是否同涨同跌。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>检查自己的持仓是不是“伪分散”</strong>：如果买了 5 只基金，但重仓股全都是同一批科技股或白酒股，你其实依然把鸡蛋放在同一个篮子里。</li>
+            <li><strong>跨资产、跨地域配置才是真护城河</strong>：用“权益（股票指数）+ 固收（国债/债券指数）+ 全球市场分散”构建组合，能显著平滑净值回撤，让你在熊市也能拿得住。</li>
+            <li><strong>不要把“风险低”等同于“收益差”</strong>：通过低相关性资产组合，你完全可以在承受更小心理煎熬的同时，拿到更稳健的长期复利。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch9" data-id="book-3-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch9" />
+          <label class="chapter-title" for="check-book-3-ch9">第 9 章：承担风险以获取回报：CAPM 与多因子模型</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：并非所有风险都会给你回报！</h3>
+          <p>
+            既然分散化可以消除大量风险，那么市场究竟会为哪一种风险支付更高的收益溢价？威廉·夏普（William Sharpe）等学者在马科维茨基础上提出了<strong>资本资产定价模型（CAPM）</strong>，把风险一分为二，彻底改写了现代资产定价的逻辑。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：系统性风险、贝塔（Beta）与超越 CAPM 的演进</h3>
+          <ul>
+            <li><strong>1. 风险的二分法</strong>：
+              <ul>
+                <li><strong>非系统性风险（个股风险）</strong>：某家公司突然高管丑闻、工厂失火、产品失败、竞争对手颠覆。这种风险<strong>可以通过分散化免费消除</strong>，因此<strong>市场绝不会为你承担个股风险提供额外的预期回报</strong>！</li>
+                <li><strong>系统性风险（市场风险）</strong>：经济衰退、通胀飙升、央行加息、地缘危机等影响整个大盘的因素。这种风险<strong>无法通过买更多股票来消除</strong>，因此市场只会为承担系统性风险提供风险溢价。</li>
+              </ul>
+            </li>
+            <li><strong>2. 贝塔系数（Beta, β）</strong>：
+              <ul>
+                <li>用来衡量一只股票或组合对整个大盘波动的敏感度。整个市场的 β = 1；β = 1.5 意味着大盘涨跌 10% 时，它平均涨跌 15%；β = 0.5 则波动只有大盘的一半。</li>
+                <li>CAPM 认为：<strong>长期预期收益率只与 β 成正比</strong>，想获得比市场更高的长期回报，唯一方法就是承担更高的系统性风险（β）。</li>
+              </ul>
+            </li>
+            <li><strong>3. CAPM 的局限与多因子模型（Fama-French 三因子与 APT）</strong>：
+              <ul>
+                <li>后来的实证研究（尤金·法玛与肯尼斯·弗伦奇）发现，单靠 β 一个指标并不足以完全解释历史股票收益的差异——在长期数据中，<strong>小盘股（规模因子）</strong>和<strong>低市净率/低估值股（价值因子）</strong>往往跑赢单一 β 模型的预测。</li>
+                <li>由此诞生了<strong>法玛-弗伦奇三因子模型（市场、规模、价值）</strong>以及<strong>套利定价理论（APT）</strong>，将宏观通胀、利率期限结构、信用利差等多重系统性风险纳入考量。</li>
+                <li>但马尔基尔特别提醒：这些因子溢价并不是“无风险超额收益”，而是对应着某种更隐蔽的风险（例如小盘股和价值股在经济危机时更容易陷入财务困境），且因子可能连续 5–10 年失效。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “市场是一个极其精明的雇主：凡是可以通过分散化轻松消除的风险，它一分钱加班费都不会付给你。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>千万别靠“重仓押注单只股票”来博高收益</strong>：单押个股是在免费承担巨大的非系统性风险，一旦踩雷就是永久性本金损失，性价比极低。</li>
+            <li><strong>看懂自己赚的是“阿尔法（α）”还是“贝塔（β）”</strong>：很多牛市里翻倍的基金或大 V，其实只是买了高 β（高波动）的进攻型资产，一旦熊市来临跌得比谁都惨，绝非真正的选股神力。</li>
+            <li><strong>想提高长期收益，靠的是提高权益资产长期占比，而不是乱赌个股</strong>：在自己能承受的回撤范围内，通过宽基指数稳健承担市场系统性风险（β），才是正道。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch10" data-id="book-3-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch10" />
+          <label class="chapter-title" for="check-book-3-ch10">第 10 章：行为金融学（我们最大的敌人其实是自己）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：人不是精密计算的机器，而是情绪驱动的动物</h3>
+          <p>
+            传统金融学假设投资者都是绝对理性的“经济人”，但以丹尼尔·卡尼曼（Daniel Kahneman）、阿莫斯·特沃斯基和理查德·塞勒（Richard Thaler）为代表的<strong>行为金融学（Behavioral Finance）</strong>用大量心理学实验证明：<strong>人类大脑的认知偏差与情绪弱点，会系统性地导致我们在投资中做出高买低卖的愚蠢决定。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：最伤钱包的 5 大行为金融学偏差</h3>
+          <ul>
+            <li><strong>1. 过度自信（Overconfidence）</strong>：绝大多数人都认为自己的驾驶技术和选股眼光高于平均水平。经济学家特伦斯·奥丁（Terrance Odean）追踪了数万个散户账户，发现<strong>交易越频繁的投资者，长期收益率越低</strong>；而且由于男性普遍比女性更过度自信，男性的年均换手率比女性高 45%，结果年化净收益反而落后女性约 1 个百分点。</li>
+            <li><strong>2. 判断偏差与控制错觉（Biased Judgments）</strong>：人们习惯把最近几年的短期趋势无限外推（代表性启发），看到连续涨了 3 年的板块就以为会一直涨；同时容易陷入“事后诸葛亮偏差”，误以为自己早就看透了规律。</li>
+            <li><strong>3. 羊群效应（Herding）</strong>：心理学家阿希的“线段长度实验”证明，即便答案明显错误，只要周围人都选错，很多人也会违背直觉从众。在股市里，大家一起亏钱心理压力小得多，因此散户和机构都会在狂热时扎堆追高、在恐慌时集体割肉。</li>
+            <li><strong>4. 损失厌恶与处置效应（Loss Aversion &amp; Disposition Effect）</strong>：
+              <ul>
+                <li>卡尼曼的前景理论指出：<strong>亏损 1 万元带来的痛苦，大约是赚到 1 万元带来快乐的 2 倍以上</strong>。</li>
+                <li>这直接引发了灾难性的<strong>“处置效应”</strong>：投资者极其害怕把账面浮亏变成“真实亏损”，于是<strong>早早卖掉正在上涨的优质盈利股（落袋为安），却死死抱住不断下跌的垃圾亏损股（祈祷回本再卖）</strong>——相当于“拔掉鲜花，浇灌杂草”。</li>
+              </ul>
+            </li>
+            <li><strong>5. 心理账户与锚定效应</strong>：把同样是钱的资金贴上不同标签（比如把股市赚的钱当成“赌场的筹码”肆意挥霍），或者死盯某只股票曾经的历史最高价作为锚点，却忽略了公司基本面早已彻底恶化。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、马尔基尔的冷静补充：既然市场非理性，为什么还是很难战胜它？</h3>
+          <p>
+            马尔基尔指出，承认市场存在非理性泡沫和情绪错杀，并不意味着普通人就能轻松利用它赚快钱。因为<strong>套利存在现实限制（Limits to Arbitrage）</strong>：市场保持非理性的时间，往往比你保持偿付能力的时间更长；许多看似“行为异象”的规律，一旦被写进论文公开，很快就会消失。<strong>行为金融学最大的价值，不是教你去收割别人，而是教你管住自己别犯蠢。</strong>
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “行为金融学给我们上的最重要一课是：避免愚蠢的行为，远比寻找绝顶聪明的策略更容易帮你赚到钱。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“自动化规则”对抗情绪</strong>：设置发薪日自动定投和固定周期再平衡，减少临场拍脑袋做决定的次数。</li>
+            <li><strong>定期审视持仓时，故意忘掉“买入成本价”</strong>：问自己：“如果今天我手里全是现金，我还会用现价买进这只股票/基金吗？”如果不买，就果断卖出，彻底破除处置效应。</li>
+            <li><strong>少看盘、少交易</strong>：把看行情软件的频率从每天十次降到每月一次，你看到的噪音越少，触发损失厌恶和冲动操作的概率就越低。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch11" data-id="book-3-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch11" />
+          <label class="chapter-title" for="check-book-3-ch11">第 11 章：“聪明贝塔”（Smart Beta）与风险平价真的有效吗？</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：华尔街推销的新包装——“比指数更聪明的指数”</h3>
+          <p>
+            随着传统宽基指数基金风靡全球，主动管理行业节节败退。于是华尔街推出了一系列听起来极具诱惑力的新概念：<strong>Smart Beta（聪明贝塔 / 因子投资）</strong>与<strong>风险平价（Risk Parity）</strong>，宣称既保留了指数化透明的优点，又能稳稳战胜传统的市值加权指数。马尔基尔在本章对它们进行了彻底的“祛魅”检验。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：Smart Beta 与风险平价的真相与隐患</h3>
+          <ul>
+            <li><strong>1. 什么是 Smart Beta？</strong>
+              <ul>
+                <li>传统宽基指数（如标普 500、沪深 300）采用<strong>市值加权</strong>（公司市值越大，权重越高）。批评者认为这会在泡沫期自动买进更多高估股票。</li>
+                <li>Smart Beta 则改用其他规则加权，常见包括：<strong>价值因子</strong>（低市盈率/市净率）、<strong>小盘因子</strong>（偏好小公司）、<strong>动量因子</strong>（买过去涨得好的）、<strong>低波动因子</strong>、<strong>红利/基本面加权</strong>以及<strong>等权重指数</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>2. 马尔基尔的 4 条犀利反驳</strong>：
+              <ul>
+                <li><strong>① 它不是免费午餐，本质是承担了额外风险</strong>：价值股和小盘股长期略高的历史回报，是对它们在经济衰退时破产风险更高、流动性更差的风险补偿。</li>
+                <li><strong>② 漫长到令人崩溃的失效期</strong>：几乎所有单因子策略都曾出现过长达 <strong>5–10 年</strong>持续跑输大盘的惨淡周期（例如 2010–2020 年价值因子大幅跑输成长股与标普 500），绝大多数投资者根本熬不到反转就会在底部割肉。</li>
+                <li><strong>③ 更高的费率、换手率与税负</strong>：市值加权指数天然无需频繁调仓（涨了权重自动变大，跌了自动变小）；而 Smart Beta 需要定期再平衡剔除不符合因子的股票，管理费往往是普通宽基 ETF 的 3–10 倍，且产生大量交易成本。</li>
+                <li><strong>④ 数据挖掘与“过度拟合”陷阱</strong>：许多 Smart Beta 指数在发行前的“历史回测”里美如画，但真正上市发行后的实盘表现却往往归于平庸。</li>
+              </ul>
+            </li>
+            <li><strong>3. 风险平价（Risk Parity）的本质与风险</strong>：
+              <ul>
+                <li>以桥水“全天候策略”为代表，核心思想是：传统的 60/40 股债组合虽然资金比例接近，但股票波动大，实际上贡献了组合 90% 以上的风险。因此风险平价<strong>大幅增配低波动的债券，再对债券部分加杠杆</strong>，让股、债、商品各自贡献相等的风险。</li>
+                <li><strong>隐患所在</strong>：风险平价极度依赖“利率长期下行、股债负相关”的环境。一旦遭遇 <strong>2022 年那样的高通胀 + 暴力加息（股债双杀）</strong>，加了杠杆的债券反而会带来惨重亏损！</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “所谓‘聪明贝塔’（Smart Beta），往往只是以更高的费率重新包装的传统因子倾斜；而市值加权宽基指数虽然听起来‘笨拙’，却拥有最低的成本、最低的换手率和最好的长期普适性。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把传统市值加权宽基指数作为绝对核心</strong>：它不需要你赌哪个风格（价值还是成长、大盘还是小盘）会赢，自动以极低费率拥抱整个市场的赢家。</li>
+            <li><strong>看懂 Smart Beta 产品宣传里的“回测滤镜”</strong>：任何策略在历史数据上调参都能调出惊艳曲线，买之前一定要看它的费率、换手率和实盘最差连续跑输年限。</li>
+            <li><strong>警惕披着“稳健/全天候”外衣的杠杆策略</strong>：在利率周期反转时，任何加杠杆的债券或复杂量化策略都可能暴露出意想不到的脆弱性。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第四部分：随机漫步者的实务指南 -->
+      <article class="chapter-card" id="book-3-ch12" data-id="book-3-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch12" />
+          <label class="chapter-title" for="check-book-3-ch12">第 12 章：随机漫步者的健身手册（第四部分：实务指南）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：在买第一股股票之前，先把家庭财务地基打牢</h3>
+          <p>
+            很多新手一上来就问“买什么代码能翻倍”，但马尔基尔强调：<strong>真正成功的理财是一套完整的系统工程</strong>。就像跑马拉松前必须先做体能训练一样，在正式进入股市漫步之前，你需要按顺序完成 6 项基础财务“热身”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：普通人的 6 步财务健身清单</h3>
+          <ul>
+            <li><strong>1. 强制储蓄与消灭高息消费债</strong>：投资的第一桶金永远来自储蓄。同时，<strong>还清年化 15%–20% 的信用卡循环债或高息消费贷，是全世界最稳健、无风险、免税的“超级高收益投资”</strong>。</li>
+            <li><strong>2. 留足应急储备金（Emergency Reserve）</strong>：把至少 <strong>3–6 个月</strong>的家庭基本生活费放在高流动性、零风险的现金管理工具（如货币市场基金、活期理财、短期国债）中，确保失业或急病时绝不被迫在股市低点割肉。</li>
+            <li><strong>3. 买对保险，避开“储蓄型/分红型”高费率陷阱</strong>：保险的本质是转移家庭无法承受的灾难性风险（重病、早逝、意外）。马尔基尔强烈建议购买纯粹的<strong>定期寿险（Term Life）</strong>和基础医疗/意外险，把省下来的高额保费差额自己拿去买低成本指数基金——<strong>“买定期险，把差价拿去投资”（Buy term and invest the difference）</strong>。</li>
+            <li><strong>4. 善用国家给予的税收优惠账户</strong>：美国投资者应优先用满 401(k)、IRA、Roth IRA 和 529 教育账户；对应到国内投资者，则应充分关注企业年金、个人养老金账户的税收递延政策与费率优惠，合法节税就是确定性的复利增益。</li>
+            <li><strong>5. 理性看待自住房产</strong>：自住房兼具消费品与抗通胀资产双重属性，长期看拥有一套量力而行的自住房通常优于长期租房，但切忌把房子当成高杠杆投机筹码。</li>
+            <li><strong>6. 永远把“降低金融摩擦成本”刻在脑子里</strong>：高昂的申购费、赎回费、销售服务费和理财顾问佣金，会像白蚁一样在几十年里悄悄啃光你一半以上的复利成果。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在金融世界里，你无法控制明天市场是涨是跌，但你能 100% 控制的，是你的储蓄率、你的税务规划、你的保险杠杆，以及你付给金融中介的每一分费用。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“还高息债 → 备应急金 → 配纯保障保险 → 投指数基金”的顺序建构防线</strong>：顺序对了，财务系统就稳如泰山。</li>
+            <li><strong>坚持“保险归保险，理财归理财”</strong>：凡是推销员把保障和投资收益揉成一团、算不清真实年化收益率的复杂保单，大概率隐藏着极高的销售佣金。</li>
+            <li><strong>定期给闲置现金找个“抗通胀的小窝”</strong>：应急金不要傻傻躺在几乎零利息的活期储蓄卡里，放在货币基金或短期国债工具里既安全又能跑赢活期。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch13" data-id="book-3-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch13" />
+          <label class="chapter-title" for="check-book-3-ch13">第 13 章：衡量金融竞赛的障碍：理解与预测股债长期收益</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：别靠感觉猜收益，用最朴素的算术建立合理预期</h3>
+          <p>
+            短期股市像喝醉酒的人随机漫步，但<strong>拉长到 10 年、20 年维度，股票和债券的长期收益率其实高度遵循简单透明的经济算术</strong>。看懂这两条公式，你就再也不会被“年化 30% 稳赚”的骗局忽悠，也不会在熊市底部绝望离场。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：决定股债长期回报的底层公式</h3>
+          <ul>
+            <li><strong>1. 股票长期收益率的 3 大驱动引擎</strong>：
+              <ul>
+                <li><strong>长期股票总回报 ≈ 初始股息率 + 长期盈利增长率 + 市盈率（P/E）估值变化</strong></li>
+                <li>前两项（股息 + 盈利增长）代表<strong>基本面回报</strong>：历史上美股长期股息率约 2%–4%，名义盈利增长率长期大致贴合名义 GDP 增速（约 5%–6%），两者相加构成了股市 8%–10% 长期名义复利的坚实底盘。</li>
+                <li>第三项（估值变化）代表<strong>市场情绪波动</strong>：短期内市盈率可能从 10 倍翻到 30 倍（暴涨），也可能从 30 倍跌回 15 倍（暴跌）；但拉长到 20–30 年，估值均值回归的影响会被大幅摊薄，最终还是由股息与盈利增长主导。</li>
+              </ul>
+            </li>
+            <li><strong>2. 债券长期收益率的极简铁律</strong>：
+              <ul>
+                <li>如果你买进一只优质债券并持有到期，你的长期年化名义回报率，几乎就精确等于你<strong>买入那一刻的到期收益率（YTM）</strong>。</li>
+                <li>在低利率时代（比如国债到期收益率只有 2%），绝不要指望债券基金还能复制过去利率大幅下行周期里 7%–8% 的资本利得。</li>
+              </ul>
+            </li>
+            <li><strong>3. 回顾美股百年的“四个时代”</strong>：
+              <ul>
+                <li><strong>舒适时代（1946–1968）</strong>：战后繁荣、低通胀，股市稳健大涨；</li>
+                <li><strong>焦虑时代（1969–1981）</strong>：滞胀与高利率双重夹击，名义涨幅几乎被通胀吃光；</li>
+                <li><strong>狂热时代（1982–1999）</strong>：通胀回落、利率大降、估值飙升，迎来史上最猛超级大牛市（年化近 18%）；</li>
+                <li><strong>新常态与现实回归（2000 至今）</strong>：经历互联网泡沫与 2008 危机洗礼后，提醒投资者必须用更务实、适度的收益预期（而非狂热期的 18%）来做长期财务规划。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票的长期回报从来不是凭空变出来的魔术，而是初始股息率、企业盈利增长率与估值变迁三者相加的诚实算术。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“理性预期”替代“暴富幻想”</strong>：把长期权益投资的合理名义年化预期锚定在 7%–10% 区间，心态会瞬间平稳许多，也能自然免疫市面上各种年化 20% 以上的资金盘骗局。</li>
+            <li><strong>在低估值时期多一点勇气，在高估值时期多一份克制</strong>：当大盘初始股息率高、市盈率处于历史低位时，未来 10 年获得高回报的概率大增；反之亦然。</li>
+            <li><strong>永远关注“扣除通胀后的真实回报”</strong>：名义上赚 3% 但通胀也是 3%，你的真实购买力原地踏步；长期看，股权资产（股票指数）是普通人战胜通胀最可靠的工具。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch14" data-id="book-3-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch14" />
+          <label class="chapter-title" for="check-book-3-ch14">第 14 章：生命周期投资指南（不同年龄怎么配资产？）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：没有放之四海而皆准的组合，只有匹配你人生阶段的配置</h3>
+          <p>
+            一个 25 岁刚工作的单身年轻人，和一个 65 岁刚退休、靠积蓄养老的长辈，面对股市暴跌 40% 时的承受能力天差地别。马尔基尔在本章系统总结了<strong>决定资产配置的 5 大黄金原则</strong>，并给出了清晰可照搬的<strong>全生命周期资产配置路线图</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：生命周期配置的 5 大核心原则</h3>
+          <ul>
+            <li><strong>原则 1：风险与收益相伴相生</strong>：想跑赢通胀实现财富跃升，必须承担适度的权益波动。</li>
+            <li><strong>原则 2：投资期限越长，股票的真实风险越低</strong>：历史数据表明，只持有美股 1 年，收益率可能在 +50% 到 -40% 之间剧烈摇摆；但如果拉长到 <strong>20–25 年</strong>，股票组合不仅正收益概率极高，而且年化收益的离散度会大幅收窄。</li>
+            <li><strong>原则 3：定期定额投资（Dollar-Cost Averaging, DCA）</strong>：每月发工资固定投入相同金额买指数基金——市场贵时自动买得少，市场跌时自动买得多，既能拉低平均持仓成本，又能彻底戒掉“等最低点再买”的择时心魔。</li>
+            <li><strong>原则 4：坚持年度再平衡（Rebalancing）</strong>：假如你的目标配置是 70% 股票 + 30% 债券。一年后股市大涨，比例变成 80% / 20%，这时就<strong>卖出一部分涨高的股票、买入落后的债券</strong>，恢复到 70/30。再平衡能强制你机械执行<strong>“高抛低吸”</strong>，既控制风险又往往能增厚收益。</li>
+            <li><strong>原则 5：区分“风险承受能力”与“风险态度”</strong>：承受能力看年龄、收入稳定性和存款厚度；风险态度看心理底线（“睡觉安稳点”——如果某个配置让你夜夜失眠，哪怕你只有 25 岁，也必须降低股票比例）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典生命周期资产配置参考比例（马尔基尔建议框架）</h3>
+          <ul>
+            <li><strong>20 多岁（财富起步期）</strong>：<strong>约 70% 股票 + 15% 债券 + 10% 房地产信托（REITs）+ 5% 现金</strong>。时间是你最大的筹码，精力充沛、未来几十年的工资收入本身就像一只巨大的“安全债券”，应大胆拥抱权益资产复利。</li>
+            <li><strong>30–40 岁（家庭成长期）</strong>：<strong>约 65% 股票 + 20% 债券 + 10% REITs + 5% 现金</strong>。逐步增加债券压舱石，兼顾子女教育与房贷压力，保持稳健进取。</li>
+            <li><strong>50 多岁（退休准备期）</strong>：<strong>约 55% 股票 + 27.5% 债券 + 12.5% REITs + 5% 现金</strong>。开始降低组合整体波动，防止退休前夕遭遇突发大熊市打乱养老计划。</li>
+            <li><strong>60 岁末及退休期（资产支取期）</strong>：<strong>约 40% 股票 + 35% 债券 + 15% REITs + 10% 现金</strong>。即便退休后也<strong>不要清仓股票</strong>！现代人退休后往往还有 20–30 年寿命，保留一定比例股票和红利资产，是抵御漫长晚年通胀的必需品。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “年轻人最大的资产不是银行卡里那点存款，而是未来三四十年的劳动赚钱能力。别在最该承受波动积累复利的年纪，把钱全锁死在低收益的保守资产里。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>现在就按自己的年龄和心态，定下一个股债目标比例</strong>：比如 70/30 或 60/40，写进自己的投资备忘录里。</li>
+            <li><strong>给手机设一个“每年一次再平衡提醒”</strong>（例如每年元旦或生日）：只在那一天机械调整回目标比例，平时不管涨跌只管定投。</li>
+            <li><strong>股市大跌时别停掉定投</strong>：定投最赚钱的筹码，恰恰是在市场一片哀嚎、人人恐慌的熊市底部攒出来的廉价份额。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-3-ch15" data-id="book-3-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-3-ch15" />
+          <label class="chapter-title" for="check-book-3-ch15">第 15 章：三步漫步华尔街（普通人的指数投资实战）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：把整本书的理论，落地为三种可立即执行的实操方案</h3>
+          <p>
+            读完了泡沫史、戳破了技术与基本面神话、学懂了现代组合理论与生命周期配置，最后一章马尔基尔直接交出了一份“傻瓜级实操说明书”——<strong>无论你是只想躺平省心的上班族，还是热爱研究公司的选股发烧友，都能在这里找到最适合自己的漫步姿势。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：漫步华尔街的 3 条实战路径</h3>
+          <ul>
+            <li><strong>第一步（最推荐给 95% 普通人）：省心漫步法——全面拥抱低成本宽基指数基金</strong>
+              <ul>
+                <li><strong>核心做法</strong>：用极低费率（年费 0.03%–0.15%）的宽基指数基金/ETF 构建全市场组合——覆盖<strong>本土全市场股票指数</strong>（如全美股市指数 / 沪深 300 + 中证 500）、<strong>国际发达与新兴市场股票指数</strong>、<strong>广义债券指数</strong>以及少量 <strong>REITs 指数</strong>。</li>
+                <li><strong>为什么这招所向披靡？</strong>你不需要懂财报、不需要盯盘、不需要猜风格、不需要赌经理人，仅凭<strong>“极低费率 + 极度分散 + 极低换手 + 税务高效”</strong>四大优势，长期就能稳稳击败 80%–90% 的专业主动基金。</li>
+              </ul>
+            </li>
+            <li><strong>第二步（适合有强烈兴趣的进阶玩家）：DIY 漫步法——如果非要自己选个股，必须守住 4 条铁律</strong>
+              <ul>
+                <li><strong>铁律 1</strong>：只买那些盈利增长预期能<strong>连续 5 年以上超过市场平均水平</strong>的公司；</li>
+                <li><strong>铁律 2</strong>：绝不为任何一只股票支付高于其“稳固基础价值”的离谱价格（寻找合理市盈率与高成长兼具的标的）；</li>
+                <li><strong>铁律 3</strong>：寻找拥有<strong>“能激发大众想象力的好故事”</strong>的股票——但前提是必须建立在扎实的基本面之上（把稳固基础和空中楼阁结合起来）；</li>
+                <li><strong>铁律 4</strong>：<strong>尽量减少交易</strong>，让盈利的优质股票充分奔跑，果断止损基本面恶化的亏损股（顺便在有资本利得税的市场里进行税务亏损收割）。</li>
+                <li><em>马尔基尔的忠告</em>：即便你热衷选股，也应该把<strong>绝大部分资金（如 80%–90%）放在指数基金核心仓</strong>里，只拿 10%–20% 的“探索仓”自己玩选股。</li>
+              </ul>
+            </li>
+            <li><strong>第三步（适合想委托他人的投资者）：替代漫步法——如何避开基金挑选的坑</strong>
+              <ul>
+                <li>如果你仍想买主动型基金或请专业理财顾问，记住唯一经得起大数据检验的挑选铁律：<strong>过去的星级评分和历史收益无法预测未来，唯有“低费率”和“低换手率”是预测未来相对表现最可靠的指标！</strong></li>
+                <li>避开一切收取高额前端/后端申购费和隐藏佣金的基金产品。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “核心投资组合交给低成本的宽基指数基金，用时间、分散化和铁一般的纪律去漫步华尔街——这是普通投资者能找到的最简单、最优雅、也最有可能赢得人生财务自由的道路。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书读完后的 3 条终极行动清单</h3>
+          <ul>
+            <li><strong>搭建“核心 + 卫星”的极简组合</strong>：80%–100% 核心资金配置全球/本土宽基指数 ETF 与债券指数，按年龄定好股债比；若想满足选股兴趣，最多留 10% 卫星仓位，绝不越界。</li>
+            <li><strong>立刻做一次“持仓费率体检”</strong>：翻开你现有的基金账户，把年综合费率超过 1% 且长期跑输宽基指数的高费率主动产品，逐步替换成极低费率的宽基指数基金。</li>
+            <li><strong>把注意力还给生活与工作</strong>：建立好自动定投和年度再平衡机制后，关掉行情软件，把宝贵的精力投入到提升事业收入、锻炼身体和陪伴家人上——<strong>让复利在后台默默为你工作，才是《漫步华尔街》的最高境界。</strong></li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（四大部分，第 1–15 章，共 15 节） · 《漫步华尔街》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

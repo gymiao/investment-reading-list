@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《聪明的投资者》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">本杰明·格雷厄姆（Benjamin Graham） · The Intelligent Investor</div>
+      <h1>《聪明的投资者》共读笔记</h1>
+      <p>全书核心：价值投资的奠基圣经，巴菲特盛赞“有史以来最伟大的投资著作”。用理性、纪律、“市场先生”与“安全边际”构筑穿越牛熊的投资护城河。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 20 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 20 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-7-ch1">第 1 章：投资与投机</a>
+        <a class="toc-link" href="#book-7-ch2">第 2 章：投资者与通货膨胀</a>
+        <a class="toc-link" href="#book-7-ch3">第 3 章：一个世纪的股市历史</a>
+        <a class="toc-link" href="#book-7-ch4">第 4 章：防御型投资组合策略</a>
+        <a class="toc-link" href="#book-7-ch5">第 5 章：防御型投资者与普通股</a>
+        <a class="toc-link" href="#book-7-ch6">第 6 章：积极型策略（负面方法）</a>
+        <a class="toc-link" href="#book-7-ch7">第 7 章：积极型策略（正面方法）</a>
+        <a class="toc-link" href="#book-7-ch8">第 8 章：投资者与市场波动 ★</a>
+        <a class="toc-link" href="#book-7-ch9">第 9 章：基金投资</a>
+        <a class="toc-link" href="#book-7-ch10">第 10 章：投资者与投资顾问</a>
+        <a class="toc-link" href="#book-7-ch11">第 11 章：普通投资者证券分析</a>
+        <a class="toc-link" href="#book-7-ch12">第 12 章：对每股收益的思考</a>
+        <a class="toc-link" href="#book-7-ch13">第 13 章：对四家上市公司的比较</a>
+        <a class="toc-link" href="#book-7-ch14">第 14 章：防御型投资者的选股</a>
+        <a class="toc-link" href="#book-7-ch15">第 15 章：积极型投资者的选股</a>
+        <a class="toc-link" href="#book-7-ch16">第 16 章：可转换证券及认股权证</a>
+        <a class="toc-link" href="#book-7-ch17">第 17 章：四个极具启发性的案例</a>
+        <a class="toc-link" href="#book-7-ch18">第 18 章：对八组公司的比较</a>
+        <a class="toc-link" href="#book-7-ch19">第 19 章：股东与管理层：股息政策</a>
+        <a class="toc-link" href="#book-7-ch20">第 20 章：核心思想“安全边际” ★</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-7-ch1" data-id="book-7-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch1" />
+          <label class="chapter-title" for="check-book-7-ch1">第 1 章：投资与投机——聪明投资者的预期收益</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：什么是真正的“投资”？</h3>
+          <p>
+            格雷厄姆在开篇就给出了金融史上最著名的定义：<strong>“投资操作是以深入分析为基础，确保本金的安全，并获得适当的回报；不满足这些要求的操作就是投机。”</strong>
+            这里的“聪明（Intelligent）”并不是指高智商或懂高深数学，而是指<strong>耐心、纪律、克制情绪以及对商业常识的尊重</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：两类投资者与三大投机雷区</h3>
+          <ul>
+            <li><strong>防御型投资者（Defensive Investor）</strong>：精力有限、不想花大量时间研究财报，核心诉求是避免重大失误、省心省力。他们适合通过简单的股债均衡配置 + 定期定额（美元成本平均法）获得市场平均回报。</li>
+            <li><strong>积极型投资者（Enterprising Investor）</strong>：愿意投入大量时间与精力，像经营一门严肃生意一样去研究公司与估值，以期获得高于市场平均水平的收益。但格雷厄姆泼了一盆冷水：<strong>多数试图跑赢市场的积极投资者，最终业绩反而不如防御型投资者</strong>。</li>
+            <li><strong>投机的三种典型危险形态</strong>：
+              <ul>
+                <li>以为自己在“投资”，实际上是在盲目“投机”；</li>
+                <li>缺乏足够知识与技能，却把投机当成严肃的致富主业；</li>
+                <li>投入超出自己承受能力的资金去投机（例如加杠杆或压上全部身家）。</li>
+              </ul>
+            </li>
+            <li><strong>关于“预期收益”的清醒认知</strong>：投资者不能期望靠买几只热门股就一夜暴富；即使投入了额外努力，超额收益也不是必然的。如果你真想满足一下投机冲动，格雷厄姆建议<strong>单独划出一个不超过总资产 10% 的“娱乐账户”</strong>，严禁和主投资账户混为一谈。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资操作是以深入分析为基础，确保本金的安全，并获得适当的回报；不满足这些要求的操作就是投机。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>先做自我定位，再谈策略</strong>：诚实评估自己每周能投入多少小时研究财报。如果少于 5–10 小时，老老实实当防御型投资者，用宽基指数与债券组合就能击败绝大多数人。</li>
+            <li><strong>每一笔买入前过三道安检</strong>：有没有基于基本面的分析？最坏情况下本金是否安全？预期回报是否合理？缺一不可，否则就承认自己是在投机。</li>
+            <li><strong>严格隔离“投资仓”与“投机仓”</strong>：若忍不住想追热点或买题材股，把上限锁死在可投资资产的 10% 以内，且永不往里追加本金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch2" data-id="book-7-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch2" />
+          <label class="chapter-title" for="check-book-7-ch2">第 2 章：投资者与通货膨胀</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：通胀是隐形的财富腐蚀剂</h3>
+          <p>
+            格雷厄姆用 1915–1970 年美国 55 年的物价与利率数据提醒投资者：<strong>只看账面上的“名义本金安全”是不够的，真正重要的是“购买力安全”</strong>。
+            通货膨胀会悄悄吞噬纯现金和长期固定利率债券的真实价值，因此投资者绝不能把所有钱都锁死在存款或固定收益债券里。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：打破“股票必然抗通胀”的迷思</h3>
+          <ul>
+            <li><strong>为什么股票长期能跑赢通胀，但短期并非完美盾牌？</strong>从几十年长周期看，企业盈利和股息随名义经济增长而上升，股票确实大幅跑赢通胀。但格雷厄姆指出，<strong>在恶性通胀或通胀急剧飙升的短期阶段，股市往往表现很差</strong>——因为通胀推高利率、挤压企业利润率并拉低市盈率。</li>
+            <li><strong>公用事业股的经典反例</strong>：在通胀高企、利率大涨时期，受价格管制的公用事业公司一方面融资成本暴涨，另一方面电费/气费涨价审批滞后，利润被两头挤压，股价反而惨跌。</li>
+            <li><strong>黄金与其他替代品的局限</strong>：格雷厄姆直言，单纯囤积黄金、艺术品或缺乏现金流的实物，长期并不产生复利，且存储与交易成本高，并非普通人抗通胀的最优解（现代衍生工具中，抗通胀债券 TIPS 是很好的补充）。</li>
+            <li><strong>最现实的对策</strong>：承认我们<strong>无法精准预测未来通胀率</strong>，因此最好的防御不是押注单一资产，而是<strong>同时持有债券与普通股</strong>，让组合在通胀与通缩两种极端环境下都能存活。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资者必须意识到，无论股票在过去对抗通胀的表现多么出色，它都绝不是在任何价位、任何时期都能自动对冲通胀的万能护身符。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>用“实际收益率”衡量理财结果</strong>：把投资收益率减去当年通胀率，才是你真实增加的购买力；避免把大量长期闲钱永久趴在活期或极低息存款里。</li>
+            <li><strong>不要为了抗通胀而在高位盲目追买股票</strong>：买贵了的股票不仅抗不了通胀，还会让你同时承受估值回撤和购买力缩水的双重打击。</li>
+            <li><strong>通过多元化资产应对未知通胀</strong>：配置宽基权益资产（长期分享名义盈利增长）+ 稳健固收/通胀挂钩资产，放弃猜测明年 CPI 是涨是跌。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch3" data-id="book-7-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch3" />
+          <label class="chapter-title" for="check-book-7-ch3">第 3 章：一个世纪的股市历史——1972 年初的股价水平</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：以史为鉴，警惕牛市末期的“这次不一样”</h3>
+          <p>
+            格雷厄姆回顾了 1871–1971 年整整一百年的美股历史（道琼斯与标普指数的走势、市盈率与股息率演变）。他展示了一个震撼的规律：<strong>股市长期在剧烈的周期波动中螺旋上升，但每一次超级大牛市之后，市场估值都会脱离盈利基本面，紧接着便是漫长而痛苦的均值回归。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：1949–1968 超级牛市与历史周期的教训</h3>
+          <ul>
+            <li><strong>1949–1968 年的二十年奇迹</strong>：战后美股从极低估值起飞，涨幅惊人，让一代投资者产生了“股票只涨不跌、越涨越安全”的错觉。格雷厄姆在 1972 年冷静地敲响警钟：当时道指市盈率已偏高，而高等级债券收益率竟大幅高于股票股息率，这意味着未来股票的预期回报已大不如前。</li>
+            <li><strong>历史很快验证了格雷厄姆的远见</strong>：就在本书第四版出版后的 1973–1974 年，美股爆发了战后最惨烈的熊市之一，标普 500 暴跌近一半，“漂亮 50”高估值神话彻底破灭。</li>
+            <li><strong>如何理性预估未来长期股市回报？</strong>格雷厄姆（及后来的博格）强调，股票长期回报最终由三部分决定：<strong>初始股息率 + 盈利长期增长率 + 估值（市盈率）的变化</strong>。当市场整体估值已经透支了未来十年增长时，盲目外推过去 5 年的高涨幅极其危险。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在华尔街，最昂贵的五个字就是：‘这一次不一样。’历史虽然不会机械重复，但人类在狂热与恐慌中的行为模式却惊人地相似。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>逆向修正你的收益预期</strong>：大盘连续大涨三年后，未来的预期年化回报其实是<strong>下降</strong>的；大盘连续大跌三年后，未来的预期回报反而是<strong>上升</strong>的。</li>
+            <li><strong>关注“股债性价比”</strong>：对比宽基指数的盈利收益率（1/PE）与无风险国债收益率，当股票吸引力明显高于债券时加大权益比重，反之则保持克制。</li>
+            <li><strong>把视野拉长到 10 年以上</strong>：读懂百年股市史能帮你脱敏——任何 20%–50% 的回撤在历史上都屡见不鲜，绝非世界末日。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch4" data-id="book-7-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch4" />
+          <label class="chapter-title" for="check-book-7-ch4">第 4 章：防御型投资者的投资组合策略</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：经典的“股债动态平衡”法则（25%–75% 区间）</h3>
+          <p>
+            格雷厄姆为防御型投资者制定了一套流传至今的资产配置基石：<strong>将资金分配在高等级债券与优质普通股之间，股票比例永远不应低于 25%，也永远不应高于 75%；相应地，债券比例保持在 25% 至 75% 之间。</strong>
+            对于绝大多数普通人，最简单、最省心的起点就是 <strong>50% 股票 + 50% 债券</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：债券怎么选？为什么不该按“风险承受力”乱加仓？</h3>
+          <ul>
+            <li><strong>50/50 再平衡的精妙之处</strong>：当股市大涨导致股票占比升至 55%–60% 时，卖出部分股票买入债券，恢复 50/50；当股市暴跌导致股票占比跌至 40%–45% 时，卖出部分债券补仓股票。这套机械纪律让你<strong>自动做到“高抛低吸”</strong>，彻底绕开情绪干扰。</li>
+            <li><strong>颠覆常规的“收益与努力”观</strong>：传统金融学说“风险越高、收益越高”，但格雷厄姆指出：<strong>投资者的预期收益不应取决于他愿意承担多大的风险，而应取决于他愿意投入多少智慧与精力。</strong>防御型投资者追求稳健省心，因此只应获取合理收益，绝不要为了多赚 1%–2% 的利息去买劣质高息垃圾债。</li>
+            <li><strong>债券选择的底线</strong>：
+              <ul>
+                <li>优先选择国债、高等级免税市政债或高信用等级公司债（避免为了蝇头小利去碰信用违约风险高的劣质债券）；</li>
+                <li>避免盲目购买普通优先股——在格雷厄姆看来，优先股兼具“债券的收益上限”和“股票的下跌风险”，对个人投资者并不划算；</li>
+                <li>债券久期不宜过长，以防利率飙升导致债券净值大幅下跌。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资者的收益目标，不应由他愿意承担多大的风险决定，而应由他愿意且能够投入的智慧与努力程度决定。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>用 50/50 或 60/40 作为你的“默认锚”</strong>：设定好目标股债比例，每半年或每年做一次机械再平衡，省心且天然逆人性。</li>
+            <li><strong>固收仓位只求“安全”，不求“刺激”</strong>：债券和现金部分的作用是压舱石与熊市弹药库，远离高息理财骗局、低评级信用债和复杂结构化产品。</li>
+            <li><strong>绝对不要在牛市里把股票比例推到 100%</strong>：保留至少 25% 的债券/现金防线，能让你在崩盘时心态平稳并有钱抄底。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch5" data-id="book-7-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch5" />
+          <label class="chapter-title" for="check-book-7-ch5">第 5 章：防御型投资者与普通股</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：防御型投资者挑选普通股的 4 条铁律</h3>
+          <p>
+            防御型投资者虽然不想整天钻研财报，但为了抵御通胀并分享经济增长，投资组合中必须包含普通股。格雷厄姆给出了四条极其清晰、可执行的选股原则：
+          </p>
+          <ul>
+            <li><strong>1. 适当但不过度的分散化</strong>：持有 <strong>10 到 30 只</strong>不同行业的优质公司股票，既能消除个股黑天鹅风险，又不至于过度分散而无法跟踪。</li>
+            <li><strong>2. 每一家公司都应规模庞大、知名度高且财务稳健</strong>：行业龙头、资产负债表健康（保守的资本结构），经得起经济衰退的冲击。</li>
+            <li><strong>3. 长期连续支付股息的记录</strong>：至少连续 <strong>20 年</strong>不间断派发股息，这是公司真实盈利能力和对股东诚信的硬核证明。</li>
+            <li><strong>4. 对买入价格设定严格的市盈率上限</strong>：价格不超过过去 7 年平均每股收益的 <strong>25 倍</strong>，且不超过过去 12 个月每股收益的 <strong>20 倍</strong>——直接把泡沫期的高估值成长股挡在门外。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：成长股陷阱与“美元成本平均法”</h3>
+          <ul>
+            <li><strong>为什么防御型投资者要远离热门“成长股”？</strong>成长股本身没问题，问题在于<strong>它的股价往往已经提前透支了未来 5–10 年的完美增长</strong>。一旦增速稍有放缓，估值就会遭遇剧烈“戴维斯双杀”。格雷厄姆直言：高估值成长股太具投机性，不适合防御型投资者。</li>
+            <li><strong>美元成本平均法（定投）的威力</strong>：每个月或每个季度投入<strong>固定金额</strong>买入股票（或宽基指数基金）。价格高时买到的份额少，价格低时买到的份额多，自动拉低平均持仓成本。只要市场长期向上、你能在熊市咬牙坚持不中断，几乎注定获胜。</li>
+            <li><strong>风险与投资者的个人处境</strong>：格雷厄姆指出，金融界的所谓“风险”不能只看年龄或收入（比如以为年轻就必须全仓激进、年老就必须全仓保守），更取决于你的<strong>知识储备、性格定力以及对波动的真实耐受力</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “显而易见的业务增长前景，并不一定能转化为投资者显而易见的丰厚利润——因为市场早已把这种增长预期打进了高昂的股价之中。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>用宽基指数基金一键实现格雷厄姆的防御标准</strong>：在现代市场，定投沪深 300 / 标普 500 等低费率宽基指数，天然满足“分散化 + 大型龙头 + 持续分红”的防御要求。</li>
+            <li><strong>开启自动定投，放弃择时焦虑</strong>：把发薪日后的固定日期设为定投日，把“什么时候买”变成一个不需要动脑的机械习惯。</li>
+            <li><strong>对“人人皆知的好赛道高估值股”保持敬畏</strong>：好公司不等于好价格，市盈率高得离谱时，宁可错过也不要高位接盘。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch6" data-id="book-7-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch6" />
+          <label class="chapter-title" for="check-book-7-ch6">第 6 章：积极型投资者的证券组合策略——负面方法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：想赢，先学会“什么绝对不要买”</h3>
+          <p>
+            在谈积极型投资者“该做什么”之前，格雷厄姆先用整整一章列出<strong>“负面清单”</strong>——告诉想追求超额收益的投资者，市场上有哪些看似诱人、实则胜率极低的陷阱必须坚决避开。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：积极型投资者必须绕开的 4 大雷区</h3>
+          <ul>
+            <li><strong>1. 二流债券与劣质优先股</strong>：在经济繁荣期，垃圾债和低等级优先股按面值发行，息票率只比高等级债券高 1%–2%，但只要衰退一来，价格就会像股票一样腰斩甚至违约。<strong>格雷厄姆铁律：除非以大幅折价（例如面值的 70% 以下）买入，否则绝不碰二流债券与优先股。</strong></li>
+            <li><strong>2. 外国政府债券</strong>：历史反复证明，跨国主权债务一旦遇上政治动荡、战争或汇率崩盘，普通个人投资者毫无追索权，风险与回报严重不匹配。</li>
+            <li><strong>3. 新股发行（IPO）——尤其是牛市里的热门新股</strong>：
+              <ul>
+                <li>IPO 永远由精明的承销商和原股东挑选在<strong>“对卖方最有利、市场最狂热”</strong>的时机上市，定价往往极度乐观；</li>
+                <li>华尔街销售人员为了高额承销佣金会拼命吹捧，但数据表明，牛市里发行的新股在上市一两年后，绝大多数都会跌破发行价。</li>
+              </ul>
+            </li>
+            <li><strong>4. 盲目追逐近期暴涨的二三线热门股</strong>：当一家公司过去一两年利润暴增、股价翻倍，此时蜂拥而入的散户往往接的是最后一棒。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “新股发行（IPO）绝大多数是在对卖方最有利、而非对买方最有利的市场环境下推出的。聪明的投资者应对所有华尔街推销的新股保持高度警惕。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>建立自己的“投资黑名单”</strong>：把高溢价 IPO 炒新、低评级高息债、看不懂的海外高息产品、跟风追热点直接划入禁区，光是少踩坑就能跑赢 80% 的人。</li>
+            <li><strong>买任何产品前先问“谁在极力推销它？”</strong>：佣金越高、销售话术越动听的金融产品，通常对买方越不利。</li>
+            <li><strong>牢记“好东西只在打折时才安全”</strong>：二流资产只有在市场极度恐慌、价格跌到白菜价时才具备博弈价值，顺风顺水时绝不按原价接盘。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch7" data-id="book-7-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch7" />
+          <label class="chapter-title" for="check-book-7-ch7">第 7 章：积极型投资者的证券组合策略——正面方法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：积极型投资者获取超额收益的 4 条正道</h3>
+          <p>
+            排除掉负面的雷区之后，积极型投资者到底应该把精力花在哪里？格雷厄姆首先否定了“低买高卖的短线波段交易”和“追逐人尽皆知的高估值成长股”，随后给出了 <strong>3 类真正具有统计胜率优势的选股领域</strong>（加上套利/特殊情况，共 4 个方向）：
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：被市场冷落的金矿在哪里？</h3>
+          <ul>
+            <li><strong>方向 1：相对不受欢迎的大型公司（落难蓝筹股）</strong>
+              <ul>
+                <li>市场习惯把“暂时的坏消息”无限放大，导致一些根基雄厚的大公司（如道琼斯成分股中市盈率最低的那批）遭遇过度抛售；</li>
+                <li>大公司拥有雄厚的资金实力、品牌和人才去熬过寒冬，一旦业绩恢复，往往带来<strong>“盈利修复 + 估值修复”</strong>的双击回报。</li>
+              </ul>
+            </li>
+            <li><strong>方向 2：购买廉价证券（“烟蒂股” / 深度价值股）</strong>
+              <ul>
+                <li>格雷厄姆定义了最硬核的廉价标准：<strong>价格低于其内在价值至少 50%</strong>；或者更极端的<strong>“净流动资产价值法（NCAV / Net-Net）”</strong>——公司总市值甚至低于<strong>（流动资产 − 总负债 − 优先股）</strong>，相当于固定资产、厂房和品牌全都是白送的！</li>
+                <li>格雷厄姆坦言，分散买入一篮子这类深度折价股，历史上长期取得了极其惊人的回报，因为下跌空间几乎被清算价值封死了。</li>
+              </ul>
+            </li>
+            <li><strong>方向 3：特殊情况（Special Situations / 风险套利）</strong>：包括企业并购重组、资产分拆、破产清算、要约收购等事件驱动型机会。这类机会与大盘涨跌相关性低，但高度依赖专业法律与财务知识，且需要分散组合以防个别交易流产。</li>
+            <li><strong>为什么不推荐普通积极投资者去买“明星成长股”？</strong>因为第一，好公司往往价格昂贵；第二，预测一家公司未来十年的高增长极易出错，一旦看错，高估值带来的亏损是毁灭性的。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “华尔街的常见毛病是：对暂时的盈利下滑反应过度，把一家偶尔受挫的伟大公司，当成行将就木的平庸企业来贱卖。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>从“落难蓝筹”里找第一批研究标的</strong>：当一家行业龙头因为短期利空、行业周期低谷或一次性事件而股价腰斩、市盈率跌至历史低位时，先别急着跟风骂它，去翻翻财报看它的核心护城河是否还在。</li>
+            <li><strong>深度价值投资必须“分散化”</strong>：低估值股票里难免混杂着真正衰退的“价值陷阱”，绝不能把重仓押在单一一只便宜股上，而是用组合（10–20 只）赚取概率的钱。</li>
+            <li><strong>放弃“精准择时”的幻想</strong>：把研究 K 线和猜明天涨跌的时间，省下来研究公司的资产负债表与估值安全垫。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch8" data-id="book-7-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch8" />
+          <label class="chapter-title" for="check-book-7-ch8">第 8 章：投资者与市场波动 ★（全书核心：市场先生寓言）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书最伟大的寓言：“市场先生（Mr. Market）”</h3>
+          <p>
+            巴菲特曾说：<strong>“《聪明的投资者》全书真正需要刻进骨子里的，就是第 8 章和第 20 章。”</strong>
+            在这一章，格雷厄姆创造出了投资史上最经典、最形象的比喻——<strong>市场先生</strong>：
+          </p>
+          <p>
+            想象你和一位名叫“市场先生”的合伙人共同拥有一家私营企业，你的股份值 1000 美元。市场先生非常热心，<strong>每天都会准时敲门，报出一个价格</strong>，要么向你买下你的股份，要么把他的股份卖给你。
+            但他有一个致命毛病——<strong>他患有严重的躁郁症（情绪极度不稳定）</strong>：
+          </p>
+          <ul>
+            <li><strong>狂躁兴奋时</strong>：他眼里只看到光明前景，生怕你抢走他的股份，于是报出一个<strong>高得离谱的天价</strong>；</li>
+            <li><strong>抑郁恐慌时</strong>：他觉得世界明天就要毁灭，急着脱手，于是报出一个<strong>低得荒谬的跳楼价</strong>；</li>
+            <li><strong>他最大的优点</strong>：<strong>如果你今天完全不理他，他绝不会生气！</strong>明天他还会准时回来，重新给你报一个新价格。</li>
+          </ul>
+          <p>
+            面对这样一位合伙人，聪明的做法是什么？<strong>千万不要被他的情绪传染，也不要让他来告诉你你的公司到底值多少钱！</strong>你应该自己算清楚企业的内在价值：只有当他发疯报出极低价时，你才高兴地从他手里买进；只有当他狂热报出极高价时，你才卖给他；其余绝大多数时间，<strong>你只需关上门，专心看企业的经营与股息，完全无视他的报价。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：择时（Timing）vs 估价（Pricing）</h3>
+          <ul>
+            <li><strong>为什么“预测市场走势（择时）”注定失败？</strong>格雷厄姆明确区分了两种企图利用市场波动的方式：
+              <ul>
+                <li><strong>择时（Timing）</strong>：试图预测股市下一步是涨是跌，在涨前买、跌前卖。格雷厄姆指出，无数华尔街大师和道氏理论都证明，长期精准择时几乎是不可能的，而且会让人沦为整天盯着屏幕的投机者。</li>
+                <li><strong>估价（Pricing）</strong>：不去猜明天大盘怎么走，只判断<strong>“眼前的股价，相对于企业的内在价值，是明显便宜还是明显贵了”</strong>。便宜就买，贵就卖，不贵不便宜就拿着。</li>
+              </ul>
+            </li>
+            <li><strong>牛熊周期的心理学真相</strong>：牛市通常具备四大特征——历史高价、高市盈率、相对于债券而言极低的股息率、大量保证金杠杆投机与劣质新股泛滥。散户之所以总亏钱，就是因为在暴涨中把“市场先生的狂热”当成了“基本面确认”，在暴跌中把“市场先生的恐慌”当成了“永久性亏损”。</li>
+            <li><strong>像拥有一家非上市公司一样看待股票</strong>：假设你买了一家街角盈利稳定的咖啡馆，没人每天早上给你报一个收购价，你反而能安心经营十年；为什么换成上市公司的股票，每天屏幕上跳动的红绿数字反而让你坐立不安？<strong>股价波动本身不是风险，在低点恐慌割肉或在高点买贵，才是真正的风险。</strong></li>
+            <li><strong>关于债券价格波动的补充</strong>：即使是高等级债券，其市场价格也会随利率升降而波动（利率涨则债价跌），但只要持有到期且无违约风险，账面波动并不会影响最终还本付息。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “市场先生是你的仆人，而不是你的向导。如果你把他的情绪当成你的判断依据，你就注定会陷入灾难。真正的投资者，只在价格明显低于价值时利用他的愚蠢，其余时间则完全无视他。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>每天看盘前先默念“市场先生又来报价了”</strong>：把 App 里的实时行情当成一位情绪失控的邻居在门口喊价——价格不合算，直接关掉软件去工作和生活，绝不跟着他喜怒无常。</li>
+            <li><strong>放弃“择时逃顶抄底”，全面转向“估值锚定”</strong>：买入任何资产前，先写下它的合理估值区间；只要企业基本面没坏，股价越跌，意味着市场先生给的折扣越大，越不该恐慌卖出。</li>
+            <li><strong>用“如果股市明天停市五年”做心理测试</strong>：买一只股票前问自己——“如果买入后交易所关闭五年、没有任何报价，我是否依然愿意作为股东长期持有这家公司？”如果答案是否定的，说明你只是在博弈市场先生的下一个报价，果断放弃。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch9" data-id="book-7-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch9" />
+          <label class="chapter-title" for="check-book-7-ch9">第 9 章：基金投资</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：基金的真正价值与“高费率陷阱”</h3>
+          <p>
+            格雷厄姆肯定了投资基金（共同基金）对普通防御型投资者的历史意义：它帮助小资金实现了分散化，并阻止了许多散户自己瞎买垃圾股。但他同时用详实的数据泼了一盆冷水：<strong>从长期整体来看，主动管理型基金扣除申购费与管理费后，平均表现并没有跑赢大盘指数。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：明星基金魔咒、封闭式基金与费率杀手</h3>
+          <ul>
+            <li><strong>为什么去年的“冠军基金”往往是今年的坑？</strong>格雷厄姆统计发现，过去几年业绩遥遥领跑的“明星绩效基金（Performance Funds）”，往往靠集中押注高风险热门小盘股或短线激进操作胜出。一旦市场风格切换、或者暴涨引来海量散户申购导致规模膨胀，它们的业绩便会迅速均值回归甚至垫底。</li>
+            <li><strong>申购费（销售佣金）与管理费的复利吞噬</strong>：当时许多前端收费基金一买进去就要扣掉 8%–9% 的销售费，还没开始赚钱就先亏一大截。格雷厄姆强烈推荐<strong>免佣基金（No-load Funds）</strong>与低费率产品。</li>
+            <li><strong>封闭式基金的折价套利机会</strong>：与开放式基金按净值申赎不同，封闭式基金在二级市场交易，常常出现<strong>10%–20% 甚至更高的折价</strong>。格雷厄姆指出，在大幅折价时买入管理良好、费率低的封闭式基金，相当于打折买一篮子优质股票，天然多了一层安全垫。</li>
+            <li><strong>平衡型基金的定位</strong>：对于极度怕麻烦的投资者，一只股债平衡的低费率基金可以一站式解决配置问题，但同样要警惕过高的管理费。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “选一只能够持续跑赢大盘的优秀主动基金，并不比自己挑选一只能够跑赢大盘的优秀股票更容易。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>不要按“近一年涨幅排行榜”买基金</strong>：过去一年翻倍的冠军基金，大概率是重仓押中单一风口的结果，追高买入极易成为接盘侠。</li>
+            <li><strong>把“低费率”作为选基金的第一硬指标</strong>：优先选择管理费和托管费极低的宽基指数基金（ETF 或联接基金），省下来的每一分费率都是 100% 确定的长期复利。</li>
+            <li><strong>如果买主动基金，重点看长期熊市回撤与换手率</strong>：避开频繁换手、风格漂移、动辄大举营销发行百亿爆款的产品，寻找经理自己跟投、理念稳定、费率合理的基金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch10" data-id="book-7-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch10" />
+          <label class="chapter-title" for="check-book-7-ch10">第 10 章：投资者与投资顾问</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：警惕利益冲突，对自己的钱负最终责任</h3>
+          <p>
+            投资不同于看病或打官司——医生和律师通常只赚专业服务费，而金融行业里绝大多数“免费顾问”（券商客户经理、银行理财经理、财经大 V）的收入来源，恰恰是<strong>你的交易佣金或产品销售提成</strong>。格雷厄姆一针见血地指出：<strong>在华尔街，你不能把狼请来帮你看羊群。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：逐一解剖市场上的各类咨询渠道</h3>
+          <ul>
+            <li><strong>1. 证券经纪商与投行（券商）</strong>：本质是靠成交量和承销新股赚钱。哪怕他们很诚实，其商业模式也天然鼓励你频繁交易、追逐热点或认购高溢价新股。防御型投资者应明确告诉经纪人：<strong>“我只按格雷厄姆标准买稳健证券，不要向我推销任何短线题材。”</strong></li>
+            <li><strong>2. 投资顾问公司与专业理财经纪</strong>：真正按固定咨询费或资产比例收费、不吃产品回扣的独立顾问更有价值，但他们的核心作用不是帮你“精准抓涨停”，而是帮你<strong>制定资产配置、控制税务与成本、在市场恐慌时拉住你不犯傻</strong>。</li>
+            <li><strong>3. 财经资讯服务与预测通讯</strong>：格雷厄姆直言，那些宣称能预测大盘短期涨跌的付费研报和通讯，长期几乎毫无价值——<strong>如果作者真能精准预测市场，他早就自己借钱发大财了，何必卖几十美元一份的订阅？</strong></li>
+            <li><strong>4. 银行信托与亲友建议</strong>：银行往往过于保守但相对稳妥；而来自亲戚朋友的“内幕消息”，则是普通人亏钱最快、也最伤感情的来源。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果一个人把自己的投资决策完全交给别人，却不具备甄别建议好坏的基本常识，那么他迟早会为自己的盲从付出惨重代价。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>听任何理财建议前，先问“他靠什么赚钱？”</strong>：如果对方的提成来自卖给你某款产品或让你多交易，就把他的话当成广告推销，而不是客观诊断。</li>
+            <li><strong>把免费研报当“信息源”，绝不当“交易指令”</strong>：可以看研报了解行业格局和财务数据，但买入与卖出的逻辑必须经过自己的独立核实。</li>
+            <li><strong>对“保证稳赚”“内幕消息”零容忍</strong>：任何拍胸脯保证高收益低风险的人，要么是无知，要么是骗子，直接拉黑。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="chapter-card" id="book-7-ch11" data-id="book-7-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch11" />
+          <label class="chapter-title" for="check-book-7-ch11">第 11 章：普通投资者证券分析——一般方法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：普通人不需要复杂模型，只需抓住估值核心</h3>
+          <p>
+            证券分析听起来高深莫测，但在格雷厄姆看来，普通投资者并不需要精通华尔街繁琐的现金流折现（DCF）大表，只需要掌握<strong>债券安全性检验</strong>与<strong>普通股估值的基本锚</strong>，就能过滤掉市场上 90% 的垃圾与泡沫。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：债券看“覆盖倍数”，股票看“五要素 + 简易公式”</h3>
+          <ul>
+            <li><strong>债券分析的核心指标——利息保障倍数（Earnings Coverage）</strong>：买公司债最重要的问题不是票面利率有多高，而是“公司过去 7 年的税前利润，能否轻松覆盖所有固定利息支出？”格雷厄姆给出硬性底线：<strong>工业企业税前利润至少为总利息的 7 倍（或税后 5 倍），公用事业至少 4 倍</strong>，且必须看连续多年平均值和最差年份的表现。</li>
+            <li><strong>普通股估值的五大基本决定因素</strong>：
+              <ul>
+                <li>1. 公司的长期业务前景（护城河与行业空间）；</li>
+                <li>2. 管理层的诚实度与能力；</li>
+                <li>3. 财务实力与资本结构（负债率、流动比率）；</li>
+                <li>4. 长期稳定的股息派发记录；</li>
+                <li>5. 当期股息率与合理的估值水平。</li>
+              </ul>
+            </li>
+            <li><strong>格雷厄姆著名的“成长股简易估值公式”</strong>：
+              <p><code>内在价值 = 当期正常每股收益 × (8.5 + 2 × 预期年均盈利增长率)</code></p>
+              格雷厄姆特意强调：这个公式绝不是用来给出“精确到小数点”的目标价，而是用来<strong>反推市场隐含的疯狂预期</strong>！例如，如果一只股票市盈率高达 50 倍，反推回去需要未来 7–10 年保持每年超过 20% 的超高增速——现实中极少有公司能做到，这就能帮你一眼戳穿高估值泡沫。
+            </li>
+            <li><strong>两阶段估值法的现实教训</strong>：越依赖“对未来 10 年高增速的乐观预测”，你的估值误差就越大；因此分析时宁可给增长预期打折，也不要把希望寄托在完美未来上。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “证券分析并不是一门精确的科学。我们不需要精确知道一个人的体重是 200 磅还是 210 磅，就能一眼看出他已经明显超重了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>学会用“倒推法”检验高市盈率股票</strong>：看到 40 倍、60 倍市盈率的热门股，先用格雷厄姆公式倒推它需要多高的复合增速才能回本，瞬间就能清醒大半。</li>
+            <li><strong>看财报先看“最差年份”，再看“最好年份”</strong>：一家公司在经济衰退期的盈利底线，比它在行业景气顶峰的暴利更能体现真实抗风险能力。</li>
+            <li><strong>把定性判断与定量数据结合</strong>：没有数据支撑的“好故事”是画饼，不顾商业逻辑的“纯低估值”可能是陷阱，二者互相印证才可靠。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch12" data-id="book-7-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch12" />
+          <label class="chapter-title" for="check-book-7-ch12">第 12 章：对每股收益的思考</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：不要迷信单一季度的“每股收益（EPS）”</h3>
+          <p>
+            华尔街最痴迷的数字就是“本季度每股收益（EPS）是否超出预期 1 美分”。格雷厄姆对此给出两条振聋发聩的忠告：<strong>第一，千万不要把单一年度（更别说单一季度）的盈利当真；第二，如果你真的要看短期盈利，请务必仔细检查财务报表附注里的会计猫腻！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：美铝（ALCOA）经典案例与 4 大财务粉饰陷阱</h3>
+          <ul>
+            <li><strong>原书经典案例——美国铝业（ALCOA，1970 年）</strong>：当年美铝的每股收益按不同口径竟然能报出好几个截然不同的数字——扣除一次性特殊损失前的常规 EPS、扣除关停工厂和资产减值后的净 EPS，以及考虑可转债/期权完全稀释后的 EPS，差距极大。如果不看附注，散户很容易被表面亮眼的“主营利润”误导。</li>
+            <li><strong>管理层操纵 EPS 的常见“财务魔术”</strong>：
+              <ul>
+                <li><strong>1. 滥用“非经常性损益（一次性费用）”</strong>：把原本正常的经营亏损包装成“一次性重组费用”剔除在核心盈利之外，制造出主营业务稳健增长的假象；</li>
+                <li><strong>2. 忽视完全稀释股本（Fully Diluted EPS）</strong>：大量可转债、认股权证和员工股票期权一旦行权，会严重摊薄老股东的每股收益，必须按“完全稀释后”的数据估值；</li>
+                <li><strong>3. 更改折旧方法与存货计价方式</strong>：比如把加速折旧改为直线折旧，或者在通胀期改变存货计价，不用多卖一件货就能凭空“变”出更高的账面利润；</li>
+                <li><strong>4. 研发费用资本化与税收抵免</strong>：把本该当年计入成本的研发开支推迟到未来摊销，短期粉饰利润表。</li>
+              </ul>
+            </li>
+            <li><strong>格雷厄姆的破解之道——看“7–10 年平均盈利”</strong>：平滑掉经济周期的高峰与低谷，同时把那些反复出现的“一次性亏损”老老实实加回成本里，才能看到企业真正的赚钱底色。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “第一，不要把单一年度的每股收益当回事；第二，如果不得不关注短期盈利，一定要警惕财报中隐藏的各种会计陷阱。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>养成查“5–10 年历史盈利 + 扣非净利润”的习惯</strong>：永远不要只凭最近一两个季度的业绩暴增就冲动买入周期股或成长股。</li>
+            <li><strong>对比“净利润”与“经营性现金流净额”</strong>：如果一家公司账面 EPS 年年漂亮，但经营现金流长期为负、应收账款与存货暴涨，说明利润很可能是“纸面富贵”。</li>
+            <li><strong>警惕“年年都有一次性亏损”的公司</strong>：偶尔一次意外情有可原，隔三岔五计提“一次性商誉减值/重组损失”的公司，往往是管理层在掩盖经营失误。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch13" data-id="book-7-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch13" />
+          <label class="chapter-title" for="check-book-7-ch13">第 13 章：对四家上市公司的比较</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：实战演练——用财务数据一眼分辨“好价格”与“大泡沫”</h3>
+          <p>
+            为了演示基本面分析如何落地，格雷厄姆随手从纽交所字母表里挑了 4 家名字相近、但质地与估值天差地别的公司进行横向大比拼：<strong>艾尔创（ELTRA）、爱默生电气（Emerson Electric）、埃默里空运（Emery Air Freight）和埃默里工业（Emery Industries）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：四家公司的估值荒诞剧</h3>
+          <ul>
+            <li><strong>1. 艾尔创（ELTRA）——典型的被冷落价值股</strong>：业务传统但盈利稳健、财务极其健康（高流动比率、低负债）、市盈率不到 <strong>10 倍</strong>、股息率可观，股价几乎等于每股净资产。市场嫌它不够性感，却完全符合防御型与价值型投资者的严格标准。</li>
+            <li><strong>2. 爱默生电气（Emerson Electric）——昂贵的优质成长龙头</strong>：盈利能力极强、ROE 高、增长记录完美，但市场给了它高达 <strong>33 倍以上</strong>的市盈率，总市值远超净资产数倍。格雷厄姆指出：这是一家非常优秀的公司，但如此高昂的股价已经没有安全边际——买它更像是在赌未来十年的高增长不会有任何闪失。</li>
+            <li><strong>3. 埃默里空运（Emery Air Freight）——极端的市梦率泡沫</strong>：盈利增长迅猛，但市盈率高达惊人的 <strong>45 倍以上</strong>，市值是净资产的近 20 倍！虽然公司当时确实很红火，但任何一点行业增速放缓都会让投资者惨遭腰斩。</li>
+            <li><strong>4. 埃默里工业（Emery Industries）——平庸却高估的夹心饼</strong>：增长速度其实并不算特别亮眼，财务稳定性也不如艾尔创，却因为沾了“化工成长”概念享受了较高的市盈率，性价比极低。</li>
+          </ul>
+          <p>
+            <strong>对比结论</strong>：格雷厄姆用这四家公司的真实财报（盈利能力、稳定性、成长性、财务状况、股息、股价历史 6 个维度）证明了一个朴素真理——<strong>投资不是选美大赛（挑最耀眼的公司），而是赔率大赛（挑相对于内在价值最便宜的公司）。</strong>
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “股票市场常常给一家增速略快的公司开出比同行高出三四倍的估值溢价，却完全忽视了：高估值本身就是投资者最大的风险来源。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>买任何个股前，强制做一次“同行三家对比表”</strong>：把目标公司和同行业另外两家竞争对手并排列出 PE、PB、ROE、负债率、股息率和 5 年盈利增速，优劣和贵贱立刻一目了然。</li>
+            <li><strong>区分“伟大公司”与“伟大股票”</strong>：像爱默生电气这样的好公司，应该放进“自选观察池”，耐心等到熊市或黑天鹅打折时再出手，而不是在 35 倍市盈率时硬追。</li>
+            <li><strong>多关注“乏味但稳健”的现金牛</strong>：像艾尔创这样听起来毫无性感故事、但资产扎实、低估值高分红的公司，长期复利往往远超市场预期。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch14" data-id="book-7-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch14" />
+          <label class="chapter-title" for="check-book-7-ch14">第 14 章：防御型投资者的股票选择（著名的 7 条量化标准）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：格雷厄姆最硬核的“防御型选股 7 条黄金准则”</h3>
+          <p>
+            在这一章，格雷厄姆把第 5 章的原则进一步量化为一套极其严苛、可直接照搬筛选股票的 <strong>7 条硬性标准</strong>，旨在把所有小盘投机股、财务脆弱股和泡沫高估股一网打尽：
+          </p>
+          <ul>
+            <li><strong>1. 适当的企业规模</strong>：排除小公司（当时标准为工业企业年销售额不低于 1 亿美元，公用事业总资产不低于 5000 万美元；按现代通胀折算，即选择各行业的大型成熟龙头企业）。</li>
+            <li><strong>2. 足够强劲的财务状况</strong>：工业企业的<strong>流动比率（流动资产 / 流动负债）至少达到 2 倍</strong>，且<strong>长期债务不超过净流动资产（营运资本）</strong>；公用事业债务不超过股东权益的 2 倍。</li>
+            <li><strong>3. 盈利的稳定性</strong>：过去 <strong>10 年</strong>内，每一年都有正的普通股盈利（绝不允许出现亏损年份）。</li>
+            <li><strong>4. 股息记录</strong>：至少连续 <strong>20 年</strong>不间断地支付现金股息。</li>
+            <li><strong>5. 盈利增长</strong>：过去 10 年内，每股收益至少累计增长 <strong>1/3（约 33%）</strong>（以期初 3 年平均与期末 3 年平均对比，以平滑波动）。</li>
+            <li><strong>6. 适度的市盈率（PE）</strong>：当前股价不超过过去 3 年平均每股收益的 <strong>15 倍</strong>。</li>
+            <li><strong>7. 适度的市净率（PB）与著名的“22.5 乘积法则”</strong>：当前股价不超过最新每股净资产的 <strong>1.5 倍</strong>。格雷厄姆给出一个弹性替代规则——如果市盈率低于 15 倍，市净率可以适当放宽，但<strong>“市盈率 × 市净率（PE × PB）绝不能超过 22.5”</strong>（例如 9 倍 PE 配 2.5 倍 PB 也可以接受）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：这套标准在今天还管用吗？</h3>
+          <ul>
+            <li><strong>极高的安全边际滤网</strong>：在 1971 年的道琼斯 30 只成分股里，真正同时满足这 7 条标准的其实只有不到一半；在今天的市场中，满足全部 7 条的更是凤毛麟角（多集中于成熟消费、金融、公用事业与大型制造龙头）。</li>
+            <li><strong>现代视角的微调</strong>：现代科技与轻资产商业模式（如软件、互联网平台）净资产较轻，硬套 PB ≤ 1.5 会把许多优质企业排除在外；但<strong>“大型龙头 + 低负债高现金流 + 十年稳定盈利 + 拒绝高市盈率泡沫”</strong>的底层逻辑，跨越半个世纪依然是防御型投资者永不失效的护身符。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “按照这七条标准筛选出的投资组合，或许无法让你在牛市里一夜暴富，但它几乎能保证你在市场崩溃时全身而退，并长期稳健增值。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>把“PE × PB ≤ 22.5”设为你的传统行业估值红线</strong>：买银行、制造、能源、传统消费等成熟企业时，用这个乘积公式一测，立刻知道有没有买贵。</li>
+            <li><strong>用“连续 10 年盈利 + 流动比率 &gt; 2”排雷</strong>：哪怕你只做简单筛选，仅凭这两条财务健康指标，就能避开 90% 的财务造假股与退市垃圾股。</li>
+            <li><strong>如果觉得自己筛选太麻烦，用红利低波/价值宽基指数替代</strong>：这类策略指数本质上就是格雷厄姆防御型 7 条标准的现代化、自动化指数版本。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch15" data-id="book-7-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch15" />
+          <label class="chapter-title" for="check-book-7-ch15">第 15 章：积极型投资者的股票选择</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：放宽规模限制，但绝不放宽“低估”与“安全”</h3>
+          <p>
+            与防御型投资者不同，积极型投资者愿意花时间翻阅海量财报，因此可以涉足中小盘公司或暂时受挫的企业，去寻找被华尔街分析师忽视的“便宜货”。格雷厄姆为积极型投资者定制了一套<strong>更看重“低估值深度”的 5 条定量标准</strong>：
+          </p>
+          <ul>
+            <li><strong>1. 财务状况稳健</strong>：流动资产至少是流动负债的 <strong>1.5 倍</strong>，且工业企业的债务不超过净流动资产的 110%。</li>
+            <li><strong>2. 盈利稳定</strong>：过去 <strong>5 年</strong>内没有出现过亏损（比防御型的 10 年放宽了一半）。</li>
+            <li><strong>3. 股息记录</strong>：目前正在支付一定的现金股息（不要求长达 20 年）。</li>
+            <li><strong>4. 盈利增长</strong>：当年的盈利高于 5 年前的盈利水平。</li>
+            <li><strong>5. 极具吸引力的低价格</strong>：股价低于<strong>有形每股净资产的 120%</strong>，且市盈率处于较低水平（例如低于 9–10 倍）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：著名的“烟蒂股（Net-Net）”策略与二次筛选</h3>
+          <ul>
+            <li><strong>终极廉价股——净流动资产折价股（NCAV）</strong>：格雷厄姆分享了自己基金（格雷厄姆-纽曼公司）几十年来最赚钱的独门绝技——寻找那些<strong>股价低于每股净流动资产（流动资产 − 全部负债）的 2/3</strong> 的公司。虽然这类公司在牛市极少见，但在每次大熊市底部都会批量涌现。</li>
+            <li><strong>为什么“一篮子买入”比“精挑一只”更重要？</strong>格雷厄姆强调，积极型选股同样是概率游戏。他建议按上述定量标准筛选出 20–30 只廉价股打包持有，只要整体组合便宜到离谱，哪怕其中一两家经营失败，其余公司的价值回归也足以带来远超大盘的丰厚收益。</li>
+            <li><strong>警惕“机械量化公式”的局限</strong>：格雷厄姆在书中也诚实检讨，没有任何一套死板的公式能永远自动印钞——当市场上所有人都在用同一套公开公式时，超额收益会被摊薄，因此积极型投资者仍需结合商业常识，排查掉行业已彻底消亡的“夕阳价值陷阱”。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “选股就像在打折季淘货：当你花 50 美分买下价值 1 美元的资产时，你不需要成为预测未来的天才，时间自然会站在你这一边。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>在市场极度恐慌时启动“深度价值扫描”</strong>：牛市里很难找到破净又盈利的好公司，但在大熊市末期，用“低 PE + 破净 + 正盈利 + 有分红 + 低负债”一键筛选，往往能捡到遍地黄金。</li>
+            <li><strong>买深度低估股一定要“适度分散 + 设定退出规则”</strong>：单只廉价股仓位不宜过重（如不超过 5%–8%），一旦估值修复回合理区间（或持有 2–3 年仍无起色），果断兑现轮换。</li>
+            <li><strong>先问“它为什么这么便宜？”</strong>：便宜通常有两个原因——要么是市场先生情绪误杀（机会），要么是核心业务被时代淘汰（陷阱），想清楚再下手。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch16" data-id="book-7-ch16">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch16" />
+          <label class="chapter-title" for="check-book-7-ch16">第 16 章：可转换证券及认股权证</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：揭开“进可攻、退可守”营销话术的真相</h3>
+          <p>
+            华尔街最喜欢向投资者兜售<strong>可转换债券（Convertible Bonds）</strong>和可转优先股，口号听起来完美无瑕：“股市涨了你可以转股跟着赚大钱，股市跌了你可以当债券吃利息保本，进可攻、退可守！”
+            但格雷厄姆用冰冷的数学与历史统计戳破了这个童话：<strong>天下没有免费的午餐，绝大多数新发行的可转债，本质上是“两头不讨好”的折中品。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：可转债的隐藏陷阱与认股权证的“纯赌博”本质</h3>
+          <ul>
+            <li><strong>新发可转债的三大先天劣势</strong>：
+              <ul>
+                <li><strong>1. 发行时机永远对发行人最有利</strong>：企业往往在自身股价高估、牛市狂热时发行可转债，设定极高的转股价，让你很难真正享受到转股红利；</li>
+                <li><strong>2. 信用等级偏低</strong>：能低息发纯债的顶级好公司很少愿意白送转股权，发行可转债的往往是信用资质次一等、急需融资的公司，一旦熊市来临，债底并不牢固，价格照样暴跌；</li>
+                <li><strong>3. 收益与保护的双重打折</strong>：作为换取转股权的代价，可转债的票面利率明显低于同级别普通债券；而如果正股大涨，可转债的涨幅又落后于正股，且常带有“强赎条款”限制你的上涨空间。</li>
+              </ul>
+            </li>
+            <li><strong>可转债什么时候才值得买？</strong>只有在<strong>熊市恐慌、可转债跌到大幅低于面值、其纯债到期收益率本身就很有吸引力</strong>（债底扎实）且附带几乎免费的转股期权时，才具备真正的投资价值；一旦转债价格远高于面值，它实质上已变成高波动股票，不再有债券保护。</li>
+            <li><strong>格雷厄姆痛批“认股权证（Warrants）”</strong>：他直言认股权证是<strong>“近乎金融欺诈的投机衍生品”</strong>。它不代表公司任何真实资产，没有分红，到期作废，还会严重稀释正股股东的权益。普通投资者应坚决远离。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在金融世界里，宣称‘同时拥有股票的高收益和债券的绝对安全’的产品，在刚发行时几乎总是意味着：你用高昂的价格，买了一份既不够安全、又不够赚钱的妥协品。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>不要在“双高”（高价格、高转股溢价率）时买可转债</strong>：价格超过 130 元甚至 150 元的可转债早已失去债底保护，一旦触发强赎或正股回调，跌幅极其惨烈。</li>
+            <li><strong>用“低价 + 低溢价 + 信用安全”做可转债防守</strong>：如果参与可转债（如国内的“双低”策略），核心原则仍是格雷厄姆式的——在接近甚至跌破面值、到期收益率可观且排除违约风险的标的里寻找不对称赔率。</li>
+            <li><strong>彻底远离权证、高杠杆期权等“时间耗损型”衍生品</strong>：这类工具胜率极低，属于零和甚至负和博弈，绝非普通人积累财富的通道。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch17" data-id="book-7-ch17">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch17" />
+          <label class="chapter-title" for="check-book-7-ch17">第 17 章：四个极具启发性的案例</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：华尔街四大经典翻车现场，教你一眼识别致命雷区</h3>
+          <p>
+            这一章堪称全书最精彩的“金融排雷纪录片”。格雷厄姆精选了 1960–1970 年代轰动华尔街的 <strong>4 家真实公司</strong>，用活生生的惨案展示：只要你坚持最基本的财报常识，这四场让无数机构与散户血本无归的灾难，其实全都可以提前避开！
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：四大经典案例复盘</h3>
+          <ul>
+            <li><strong>案例 1：宾夕法尼亚中央铁路（Penn Central）——巨无霸也会破产</strong>
+              <ul>
+                <li>当时美国最大的铁路公司，1970 年轰然破产，震惊全美。但格雷厄姆翻出它破产前两年的财报指出：它的<strong>利息保障倍数早已严重不达标</strong>（连格雷厄姆债券最低标准都差得远），而且靠卖资产和可疑的会计手段虚增盈利。<strong>教训</strong>：永远不要迷信“大而不能倒”的名气，任何债券或股票都必须过财务健康安检！</li>
+              </ul>
+            </li>
+            <li><strong>案例 2：凌-特姆科-沃特（Ling-Temco-Vought / LTV）——借债并购帝国的崩塌</strong>
+              <ul>
+                <li>1960 年代最耀眼的“多元化并购狂魔”，通过疯狂举债、发行可转债和复杂的财务杠杆收购了无数企业，股价短短几年暴涨，把账面 EPS 做得极其华丽。但只要经济稍微降温，巨额债务利息瞬间压垮现金流，股价从 169 美元惨跌至 7 美元！<strong>教训</strong>：远离靠“疯狂加杠杆 + 跨界并购”讲增长故事的资本运作机器。</li>
+              </ul>
+            </li>
+            <li><strong>案例 3：NVF 收购沙龙钢铁（Sharon Steel）——蛇吞象的财技魔术</strong>
+              <ul>
+                <li>一家小公司 NVF 靠发行天量垃圾债和认股权证，硬生生吞并了规模是自己 7 倍的沙龙钢铁，合并后负债率高到离谱、股东权益近乎被掏空，会计报表里充斥着惊人的递延债务折价摊销。<strong>教训</strong>：遇到看不懂的复杂并购财务结构与高息垃圾债融资，立刻绕道走。</li>
+              </ul>
+            </li>
+            <li><strong>案例 4：AAA 企业（AAA Enterprises）——荒诞的 IPO 泡沫</strong>
+              <ul>
+                <li>一家卖活动房屋的小公司，上市前账面净资产只有区区几十万美元，却在 1969 年牛市狂热期以 13 美元高价 IPO，市值被炒到近 4000 万美元！短短两年后公司破产，股价跌到只剩几美分。<strong>教训</strong>：牛市里的新股狂热毫无理性可言，绝不要用真金白银去为承销商吹出的泡沫买单。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “这四起惨痛的金融灾难并非无法预见的黑天鹅；相反，每一家公司在崩盘之前，它的公开财务报表上都已经拉响了震耳欲聋的警报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>把这四个案例变成你的“4 条排雷红线”</strong>：1. 不迷信“行业巨头”名气，必查利息保障倍数；2. 远离靠疯狂举债并购堆出来的“伪成长”；3. 看不懂的复杂财技直接拉黑；4. 坚决不追高溢价 IPO 概念股。</li>
+            <li><strong>学会看一眼资产负债表的“商誉”与“有息负债”</strong>：如果一家公司账上商誉占净资产比例奇高、同时短期借款远大于货币资金，极可能是下一个 LTV 式暴雷标的。</li>
+            <li><strong>牛市赚钱靠胆大，熊市活命靠常识</strong>：这四个案子无一例外都是在牛市最狂热时种下的恶果，越是全市场欢呼“新时代”时，越要抓紧财报常识不松手。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch18" data-id="book-7-ch18">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch18" />
+          <label class="chapter-title" for="check-book-7-ch18">第 18 章：对八组公司的比较</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：市场先生的“非理性定价”铁证</h3>
+          <p>
+            格雷厄姆从华尔街挑选了 <strong>8 对名称相似或同处一个行业的公司</strong>（共 16 家公司），把它们的真实销售额、净利润、净资产与市场总市值并排放在一起。结果令人瞠目结舌：<strong>股市对同一类盈利和资产的定价，常常荒谬到像两个平行宇宙！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：几组最具代表性的“魔幻对比”</h3>
+          <ul>
+            <li><strong>房地产投资信托 vs 实体物业公司（如 Real Estate Investment Trust vs Realty Equities）</strong>：前者稳健保守、盈利扎实、市盈率仅 12 倍；后者靠激进杠杆炒作概念，盈利极不稳定，股价却一度暴涨暴跌，最终几乎归零。</li>
+            <li><strong>航空产品（Air Products） vs 空气还原（Air Reduction）</strong>：两家工业气体同行，规模相近，但市场因为前者增长稍快，给出了远高于后者的市值溢价；然而后者资产更扎实、股息更高、估值便宜得多，安全边际完全不在一个量级。</li>
+            <li><strong>国民警卫（National Presto） vs 国民通用（National General）</strong>：前者现金充裕、盈利丰厚、无负债，市值却只比手里的现金与营运资本高一点点；后者靠疯狂发债并购扩张、商誉虚高、财务脆弱，却受到投机者热捧。</li>
+            <li><strong>怀廷公司（Whiting Corp.） vs 威尔科克斯（Willcox &amp; Gibbs）</strong>：盈利稳健、连续分红的老牌公司被市场冷落打折，而亏损累累、只有故事的小公司却享有高得离谱的市值。</li>
+          </ul>
+          <p>
+            <strong>核心洞见</strong>：这一章彻底粉碎了“市场永远完全有效”的教条。短期内，市场先生极易被“热门概念、并购故事和近期动量”冲昏头脑，把乏味的现金牛贱卖、把脆弱的泡沫捧上天；而这，正是理性价值投资者超额收益的永恒源泉。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “华尔街的荒谬之处在于：它常常愿意为一句虚无缥缈的增长口号支付 50 倍的价格，却不愿为实打实躺在银行账户里的真金白银支付 8 倍的价格。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>永远比较“我付出的总市值”和“我买到的真实生意”</strong>：不要只看单股价格高低（10 元股可能比 100 元股贵十倍），要习惯用<strong>总市值对比公司总利润与净资产</strong>。</li>
+            <li><strong>在同一个行业里“买便宜的稳健者，避开昂贵的讲故事者”</strong>：当某赛道火热时，横向对比全行业估值，能帮你躲开最离谱的情绪溢价。</li>
+            <li><strong>相信常识，不要被市场短期的荒诞定价带偏</strong>：看到垃圾股满天飞、优质低估股原地不动时，重温这 8 组对比，记住历史最终总会清算泡沫。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch19" data-id="book-7-ch19">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch19" />
+          <label class="chapter-title" for="check-book-7-ch19">第 19 章：股东与管理层——股息政策</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心概念：别当任人宰割的“沉默绵羊”，要像真正的企业主一样思考</h3>
+          <p>
+            买股票就是买公司的一部分所有权，管理层本质上是股东雇来的“职业管家”。但现实中，绝大多数散户把股票当成博弈筹码，从来不关心管理层是不是在乱花股东的钱。格雷厄姆大声疾呼：<strong>聪明的投资者应当关注公司治理，尤其是管理层的“资本配置与股息政策”。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：利润该“留存再投资”还是“派发现金股息”？</h3>
+          <ul>
+            <li><strong>检验管理层是否称职的黄金标尺</strong>：企业赚了钱，要么以现金股息（或低估时回购股票）还给股东，要么留存下来扩大再生产。
+              <ul>
+                <li>如果公司拥有极高的净资产收益率（ROE）和广阔的再投资空间（比如能把留存的每 1 美元变成超过 1 美元的长期市值），<strong>留存利润再投资</strong>对股东最有利；</li>
+                <li>但如果公司本身业务平庸、资本回报率低，管理层却依然死扣利润不分红，拿去盲目跨界并购、盖豪华总部或堆在账上睡大觉，这就是<strong>严重损害股东利益</strong>——此时股东理应要求高比例现金分红！</li>
+              </ul>
+            </li>
+            <li><strong>戳破“股票股利（送红股 / 高送转）”的文字游戏</strong>：格雷厄姆明确区分了<strong>现金股息</strong>与<strong>送红股（拆股）</strong>。送红股就像把一张 100 元钞票换成两张 50 元，或者把一块披萨从 4 块切成 8 块——<strong>你的总持股比例和公司总价值没有增加哪怕一分钱</strong>！把它当成利好去炒作，是极其幼稚的幻觉。</li>
+            <li><strong>用现金分红衡量利润真伪</strong>：账面净利润可以通过会计手段粉饰，但<strong>常年真金白银派发给股东的现金股息</strong>极难长期造假。持续、稳步增长的现金分红，是检验优质企业的硬核试金石。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股东是公司的所有者，管理层只是受雇的管家。如果管理层无法将留存利润高效地转化为更高的企业价值，那么他们就应该把现金老老实实分还给股东。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发</h3>
+          <ul>
+            <li><strong>警惕“铁公鸡”和“高送转骗局”</strong>：对多年盈利丰厚却一毛不拔、账上躺着巨额现金却频繁再融资或乱搞跨界并购的公司保持高度戒备；彻底无视“10 送 10”之类的数字游戏。</li>
+            <li><strong>关注“股东回报率”（股息率 + 注销式回购率）</strong>：在成熟行业里，持续高分红或在低估时真金白银注销回购股票的公司，往往是对中小股东最友好的优质资产。</li>
+            <li><strong>养成看懂管理层“言行是否一致”的习惯</strong>：翻翻公司三年前的年报致辞，看看管理层当年吹的牛今天兑现了多少，这是识别靠谱企业家的绝佳方法。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-7-ch20" data-id="book-7-ch20">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-7-ch20" />
+          <label class="chapter-title" for="check-book-7-ch20">第 20 章：作为投资中心思想的“安全边际” ★（全书灵魂终章）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书的三个终极浓缩词：安全边际（Margin of Safety）</h3>
+          <p>
+            在全书的最后一章，格雷厄姆将自己半个世纪的投资智慧提炼成了仅仅三个英文单词——<strong>MARGIN OF SAFETY（安全边际）</strong>。
+            巴菲特评价道：<strong>“如果你把投资成功的所有秘密压缩成一句话，那就是格雷厄姆在第 20 章给出的三个词：安全边际。即便过了 100 年，这依然是正确投资的基石。”</strong>
+          </p>
+          <p>
+            什么叫安全边际？用工程学最通俗的例子说：<strong>如果一座桥要通行 10 吨重的卡车，工程师绝不会只按 10.5 吨的承重去造桥，而会按 30 吨的标准去造！</strong>多出来的那 20 吨冗余，就是安全边际。放到投资里，<strong>安全边际就是“企业内在价值”显著高于“你支付的买入价格”之间的那道缓冲垫。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：安全边际如何运作？为什么它让“精准预测”不再必要？</h3>
+          <ul>
+            <li><strong>1. 安全边际的本质功能——吸收错误与坏运气</strong>：
+              <ul>
+                <li>未来永远充满不可知的黑天鹅（经济衰退、行业突变、战争、利率飙升），而我们每个人的判断也难免出错；</li>
+                <li>如果你按 100 元的估值、花 100 元去买一家公司，只要未来出现一点点不及预期，你就立刻亏损；</li>
+                <li>但如果你只在价格跌到 <strong>60 元或 70 元</strong>时买入，即便你的估值高估了 20%，或者公司遇到临时衰退，你依然能够保住本金甚至赚钱！<strong>安全边际存在的真正意义，就是让投资者不必依赖“精准预测未来”也能立于不败之地。</strong></li>
+              </ul>
+            </li>
+            <li><strong>2. 债券与股票中的安全边际体现</strong>：
+              <ul>
+                <li><strong>债券的安全边际</strong>：体现在盈利覆盖倍数上——公司正常盈利是债券利息的 5–7 倍，哪怕公司盈利腰斩，依然能照常还本付息；</li>
+                <li><strong>普通股的安全边际</strong>：体现在<strong>盈利收益率（1/PE）显著高于高等级债券收益率</strong>，以及买入价大幅低于内在价值。当市场整体估值高企、股票盈利收益率低于债券利率时，普通股的安全边际就消失了。</li>
+              </ul>
+            </li>
+            <li><strong>3. 成长股与低质股的安全边际误区</strong>：
+              <ul>
+                <li><strong>成长股的风险</strong>：买入高估值成长股时，投资者往往把“对未来高增长的乐观预测”当成了安全边际——这是极度危险的！因为一旦高增长落空，安全边际瞬间归零；</li>
+                <li><strong>劣质股的陷阱</strong>：安全边际必须建立在<strong>合理的价格</strong>之上，但仅仅便宜还不够，绝不能把全部身家押在单一一只可能破产的垃圾股上。</li>
+              </ul>
+            </li>
+            <li><strong>4. 安全边际的亲密战友——分散化（Diversification）</strong>：格雷厄姆指出，<strong>安全边际只能保证“盈利的概率大于亏损的概率”，绝不能保证“每一笔单次交易都 100% 不亏”</strong>。就像保险公司或赌场一样，只有通过<strong>适度分散投资（组合持有）</strong>，大数定律才会站在你这边，把每一笔交易的概率优势转化为整个组合极高确定性的长期胜利。</li>
+            <li><strong>5. 投资的最高境界——像做生意一样做投资</strong>：格雷厄姆以全书最著名的一句箴言收尾，总结了像企业家一样投资的四条商业准则：
+              <ul>
+                <li><strong>懂行</strong>：知道自己在做什么，彻底了解你所投资的生意；</li>
+                <li><strong>掌舵</strong>：不要把生意的控制权交给缺乏能力或品行不端的人；</li>
+                <li><strong>算账</strong>：除非可靠的计算表明盈利机会远大于亏损风险，否则绝不出手；</li>
+                <li><strong>定力</strong>：有勇气坚持自己的判断与事实依据——<strong>“你既不会因为别人同意你而正确，也不会因为别人反对你而错误；你之所以正确，只因为你的数据和推理是正确的。”</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “安全边际的功能，本质上是让精确预测未来变得不再必要。……投资最聪明的时候，就是它最像一门严肃生意的时候。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地启发（全书行动总纲）</h3>
+          <ul>
+            <li><strong>永远不要在没有安全边际的价格上妥协</strong>：再好的公司、再热的风口，如果价格贵得离谱，就放进观察名单耐心等待；记住——<strong>“买得便宜”本身就是最强大的风控，没有之一。</strong></li>
+            <li><strong>用“安全边际 + 分散化 + 股债平衡”搭建你的终极防御塔</strong>：防御型投资者通过低估/定投宽基指数 + 债券再平衡自然获得组合安全边际；积极型投资者通过一篮子低估优质股实现概率致胜。</li>
+            <li><strong>把第 8 章“市场先生”与第 20 章“安全边际”刻在交易纪律首页</strong>：市场先生的暴跌狂躁，负责为你<strong>制造</strong>安全边际；你的耐心、理性与独立计算，负责<strong>识别并抓住</strong>安全边际。只要守住这两根支柱，无论市场如何风云变幻，你都已经是一位真正“聪明的投资者”。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–20 章，共 20 节） · 《聪明的投资者》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

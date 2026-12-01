@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《彼得·林奇的成功投资》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">彼得·林奇（Peter Lynch） &amp; 约翰·罗思柴尔德 · One Up on Wall Street</div>
+      <h1>《彼得·林奇的成功投资》共读笔记</h1>
+      <p>全书核心：业余投资者天然拥有华尔街机构不具备的“生活观察优势”——只要把日常消费、职场洞察与严谨的基本面研究结合起来，就能先于华尔街发现十倍大牛股。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 20 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书三大部分，共 20 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-6-ch1">第1章 选股者的成长</a>
+        <a class="toc-link" href="#book-6-ch2">第2章 华尔街的蠢话</a>
+        <a class="toc-link" href="#book-6-ch3">第3章 股票与赌博</a>
+        <a class="toc-link" href="#book-6-ch4">第4章 自我测试</a>
+        <a class="toc-link" href="#book-6-ch5">第5章 不要预测股市</a>
+        <a class="toc-link" href="#book-6-ch6">第6章 寻找十倍股</a>
+        <a class="toc-link" href="#book-6-ch7">第7章 六类公司分类</a>
+        <a class="toc-link" href="#book-6-ch8">第8章 13条完美特征</a>
+        <a class="toc-link" href="#book-6-ch9">第9章 坚决避开的股票</a>
+        <a class="toc-link" href="#book-6-ch10">第10章 收益决定股价</a>
+        <a class="toc-link" href="#book-6-ch11">第11章 2分钟故事</a>
+        <a class="toc-link" href="#book-6-ch12">第12章 调研与获取事实</a>
+        <a class="toc-link" href="#book-6-ch13">第13章 重要财务数字</a>
+        <a class="toc-link" href="#book-6-ch14">第14章 复查故事</a>
+        <a class="toc-link" href="#book-6-ch15">第15章 最终清单</a>
+        <a class="toc-link" href="#book-6-ch16">第16章 设计投资组合</a>
+        <a class="toc-link" href="#book-6-ch17">第17章 最佳买卖时机</a>
+        <a class="toc-link" href="#book-6-ch18">第18章 12种愚蠢说法</a>
+        <a class="toc-link" href="#book-6-ch19">第19章 期权期货与卖空</a>
+        <a class="toc-link" href="#book-6-ch20">第20章 50000个法国人</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第一部分：投资准备 -->
+      <article class="chapter-card" id="book-6-ch1" data-id="book-6-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch1" />
+          <label class="chapter-title" for="check-book-6-ch1">第 1 章：选股者的成长（第一部分 · 投资准备）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：球童经历与第一只五倍股“飞虎航空”</h3>
+          <p>
+            彼得·林奇 11 岁就在高尔夫球场当球童，每天听商界高管和基金经理边打球边聊股票，由此发现一个规律：<strong>股票市场并不神秘，它的背后是实实在在的公司生意</strong>。大二那年，他结合自己在《商业周刊》上读到的航空货运前景，花 1000 美元以每股 7 美元买入了第一只股票——<strong>飞虎航空（Flying Tiger Airlines）</strong>。越南战争爆发后，飞虎航空承接大量军需空运订单，股价一路飙升到 32.75 美元，赚了近 5 倍，直接帮他付清了沃顿商学院的学费。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：投资是一门艺术，而非纯数学科学</h3>
+          <ul>
+            <li><strong>大学里的“人文课”比金融模型更有用</strong>：林奇在大学主修历史、哲学、心理学与逻辑学，几乎没学过多少高深数学。他后来在富达基金接管麦哲伦基金（13 年年化回报约 29.2%）时深有体会：<strong>投资所需的全部数学知识，小学四年级就已经学完了</strong>；真正决定成败的，是对人性、历史和商业常识的理解。</li>
+            <li><strong>破除“有效市场假说”的迷信</strong>：学院派宣称市场永远有效、股价已经反映一切信息，但林奇亲眼见过无数公司股价在基本面毫无变化时剧烈波动，也见过大量被华尔街忽视的优质小公司在涨了 5 倍后才被分析师发现。</li>
+            <li><strong>选股天赋不是天生的</strong>：林奇强调自己年轻时也经历过家庭对股市的恐惧（1929 年大萧条的阴影）和多次看走眼，优秀选股能力是靠持续观察商业世界、做足功课、从错误中总结磨炼出来的。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资是一门艺术，而不是一门科学。一个习惯于把所有事物都量化分析的人，在股市里反而处于劣势。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>别被复杂金融术语吓退</strong>：不懂高等数学和量化模型完全不影响做好投资，把精力放在理解“这家公司靠什么赚钱、客户为什么买单”上。</li>
+            <li><strong>建立自己的“商业观察日记”</strong>：从今天起，像林奇当球童时那样，留意身边消费习惯的变化、行业景气度的起落，把它们当成选股的原始线索。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch2" data-id="book-6-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch2" />
+          <label class="chapter-title" for="check-book-6-ch2">第 2 章：华尔街的蠢话（第一部分 · 投资准备）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：机构为何总是“后知后觉”？</h3>
+          <p>
+            林奇幽默地把“专业投资人”称为像“军事智能”“虾米巨无霸”一样的矛盾修辞（Oxymoron）。以<strong>沃尔玛（Wal-Mart）</strong>和<strong>Limited 服装</strong>为例：它们在全美各地开出火爆门店、营收连年翻倍时，华尔街机构根本不屑一顾——因为市值太小、没有分析师覆盖、老板甚至不在纽约路演。等到股票已经涨了 5–10 倍、变成人尽皆知的蓝筹股后，机构才纷纷蜂拥而入。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：华尔街机构的 4 大制度性软肋（恰是散户的天然优势）</h3>
+          <ul>
+            <li><strong>“买 IBM 不会被开除”效应</strong>：机构基金经理最大的恐惧不是帮客户少赚钱，而是“和同行买得不一样且亏钱”导致丢掉饭碗。因此他们宁愿扎堆买平庸的大盘蓝筹，也不敢提前买入还没被华尔街认可的冷门小黑马。</li>
+            <li><strong>规模与合规的枷锁</strong>：大型基金动辄管理上百亿美元，受限于持股比例上限（如单只股票不能超过公司总股本的 10%），根本买不了市值小但成长空间巨大的潜力股；而普通人资金灵活，想买多少买多少。</li>
+            <li><strong>“街头滞后（Street Lag）”</strong>：一只好股票从业绩起飞到进入机构股票池、通过投委会审批，往往要滞后 1–3 年。这给了普通投资者充足的时间“抢跑”。</li>
+            <li><strong>短期排名压力</strong>：机构每季度甚至每月都要接受业绩排名考核，被迫追逐短期热点；普通人用闲钱投资，没有任何考核压力，可以安心等待好公司慢慢兑现价值。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在华尔街，靠买 IBM 亏了钱不会被炒鱿鱼，但靠买一只名不见经传的小公司亏了钱，你的职业生涯可能就结束了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>不要盲从券商研报和“机构一致推荐”</strong>：当所有分析师都一致给出“强烈买入”时，往往说明预期已经打满，超额收益空间所剩无几。</li>
+            <li><strong>善用自己的“无考核优势”</strong>：不和别人比一个月、一个季度的涨跌，把视角拉长到 3–5 年，这是普通人战胜专业机构最硬核的武器。</li>
+            <li><strong>避开自己模仿机构的误区</strong>：很多散户拥有灵活性，却偏偏像机构一样天天追热点、换手率极高，白白浪费了天然优势。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch3" data-id="book-6-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch3" />
+          <label class="chapter-title" for="check-book-6-ch3">第 3 章：股票是赌博吗？（第一部分 · 投资准备）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：股市 vs. 债券的百年回报对比</h3>
+          <p>
+            很多人把买股票等同于进赌场，认为买国债或存银行才叫“稳健投资”。林奇直接甩出伊博森（Ibbotson）从 1926 年起的长期统计数据：<strong>美国股票的长期年化回报率约为 9.8%–10%，而长期公司债约 5%，国债仅约 4.4%，短期国库券约 3.4%</strong>。按复利计算，哪怕每年只差几个百分点，30 年后的财富差距也会拉大到十几倍。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：真正区分“投资”与“赌博”的不是工具，而是人</h3>
+          <ul>
+            <li><strong>债券的隐形风险：通胀与利率</strong>：人们以为债券没有风险，但当通货膨胀率飙升到 6%–8% 时，拿着 5% 票息的长期债券实际上每年都在确定性地缩水；而优秀企业可以通过提价和盈利增长跑赢通胀。</li>
+            <li><strong>股票投资像“七张牌梭哈”，而不是“老虎机”</strong>：在老虎机面前，玩家永远处于数学劣势；但在七张牌梭哈（或桥牌）中，随着牌面一张张翻开（公司财报、产品销量、行业竞争格局逐渐明朗），认真研究信息的人可以把胜率不断向自己倾斜。</li>
+            <li><strong>什么时候买股票才变成赌博？</strong>：当你根本不知道公司做什么、只听小道消息就重仓、借钱加杠杆、或者企图预测明天涨跌时，哪怕买的是绩优股，本质上也是在赌博。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票投资之所以常被看作赌博，不是因为股票本身像彩票，而是因为大多数人像买彩票一样去买股票。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>把长期闲钱配置到股权资产</strong>：对抗通货膨胀最可靠的长期工具不是现金或纯债，而是优质企业的股权（或宽基指数）。</li>
+            <li><strong>做“会算牌的牌手”</strong>：每次买入前，强迫自己把能查到的财报和业务事实翻开看清楚，绝不在“一张明牌都没看”的情况下闭眼下注。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch4" data-id="book-6-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch4" />
+          <label class="chapter-title" for="check-book-6-ch4">第 4 章：自我测试（第一部分 · 投资准备）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：为什么林奇建议“先买房，再买股”？</h3>
+          <p>
+            林奇观察到一个极其有趣的现象：<strong>绝大多数普通人在买房这件事上都是天才投资者，但在买股票上却常常惨败</strong>。原因很简单：人们买一套房子前，会花几个月看地段、查学区、验漏水、比价钱，而且买完后不会每天盯着中介问“今天我家房子涨了还是跌了”，通常会安心住上 7–10 年；但买股票时，人们花 5 分钟听个代码就下单，下午跌 3% 就坐立不安。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：入市前必须照镜子回答的 3 个问题</h3>
+          <ul>
+            <li><strong>问题 1：我有房子了吗？</strong>：自住房是抗通胀、带低息长期杠杆且能稳稳拿住的优质资产。先解决居住根基，心态才会稳。</li>
+            <li><strong>问题 2：我未来需要用这笔钱吗？</strong>：林奇给出一条铁律——<strong>只把“亏光也不会影响你当下日常生活”的钱投入股市</strong>。如果你两三年后要用这笔钱付学费、办婚礼或买房首付，千万别放进股市，否则一旦遇上熊市就会被迫割肉。</li>
+            <li><strong>问题 3：我具备成功的个人品质吗？</strong>：成功的选股者需要耐心、独立思考、常识、忍受痛苦的能力、谦逊、愿意做研究，以及在信息不完整时做决策的勇气。林奇特别提醒：<strong>决定股市成败的器官不是大脑，而是胃（承受波动的能力）</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在股市里，最重要的器官不是大脑，而是你的胃。你得有足够的胆量在暴跌时拿住好股票，而不是吓得把它们全吐出来。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>给资金做“时间隔离”</strong>：把 3 年内可能用到的刚需资金留在货币基金或定存里，只用 5 年以上不用的闲钱买股票或权益基金。</li>
+            <li><strong>用“买房心态”买股票</strong>：买一只股票前，至少花和挑选一台冰箱、一辆汽车一样多的时间去研究它，而不是三分钟冲动下单。</li>
+            <li><strong>诚实评估自己的风险承受力</strong>：如果账户浮亏 20% 就整夜失眠，那就降低权益仓位，或者转向宽基定投，不要硬扛。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch5" data-id="book-6-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch5" />
+          <label class="chapter-title" for="check-book-6-ch5">第 5 章：现在是好市场吗？请别问（第一部分 · 投资准备）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：1987 年“黑色星期一”与鸡尾酒会理论</h3>
+          <p>
+            1987 年 10 月，道琼斯指数单日暴跌 508 点（跌幅超 22%）。就在暴跌前几天，林奇正在爱尔兰度假打高尔夫，他完全没预测到股灾，麦哲伦基金也跟着大幅回撤。但他没有恐慌清仓，而是冷静评估持仓公司的基本面，结果没过多久市场重回新高。为了调侃市场情绪，林奇还总结了著名的<strong>“鸡尾酒会理论”</strong>：
+          </p>
+          <ul>
+            <li><strong>阶段 1（熊市底部）</strong>：别人听说你是基金经理，立刻扭头去和牙医聊天——此时市场即将见底上涨。</li>
+            <li><strong>阶段 2（上涨初期）</strong>：有人会礼貌地聊两句股市风险，然后继续聊牙医——市场通常已涨 15%。</li>
+            <li><strong>阶段 3（上涨中后期）</strong>：大家围着你热烈打听该买哪只股票——市场通常已涨 30%。</li>
+            <li><strong>阶段 4（狂热顶部）</strong>：连牙医都开始热情地向你推荐三五只股票，而且他推荐的股票还真的涨了——<strong>这是市场见顶暴跌的明确警报</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：放弃预测大盘与宏观经济</h3>
+          <ul>
+            <li><strong>没人能稳定预测利率、经济衰退和大盘走势</strong>：林奇直言，哪怕你每年花 13 分钟研究宏观经济，其中至少有 10 分钟是白白浪费的。职业经济学家都经常集体看错，普通人更不可能精准抄底逃顶。</li>
+            <li><strong>大盘不好，照样有十倍股</strong>：1970 年代美国经济滞胀、道指原地踏步十几年，但沃尔玛、麦当劳、服务公司国际（SCI）照样涨了十几倍甚至几十倍。</li>
+            <li><strong>唯一有用的判断：有没有便宜的好公司？</strong>：林奇判断市场高低的土办法极其朴素——如果他翻遍几百家公司都找不到几只估值合理的好股票，那市场大概率贵了；反之遍地黄金时，就是好时机。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你每年花 13 分钟研究经济预测，那你就浪费了整整 10 分钟。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>停止每天问“大盘明天涨还是跌”</strong>：把看宏观小作文和猜点位的时间，全部用来研究具体企业或完善定投纪律。</li>
+            <li><strong>用“身边情绪温度计”防过热</strong>：当身边平时从不炒股的亲戚、理发师都开始给你推荐股票时，千万别追高，反而要检查自己的持仓估值是否已经透支。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第二部分：挑选大牛股 -->
+      <article class="chapter-card" id="book-6-ch6" data-id="book-6-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch6" />
+          <label class="chapter-title" for="check-book-6-ch6">第 6 章：寻找十倍股（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：连裤袜 Hanes、邓肯甜甜圈与拉金塔汽车旅馆</h3>
+          <p>
+            “十倍股（Tenbagger）”是林奇创造的著名词汇，指股价上涨 10 倍的超级牛股。林奇最骄傲的几只大牛股，几乎都不是在华尔街办公室里挖出来的，而是在日常生活中撞见的：
+          </p>
+          <ul>
+            <li><strong>Hanes（L'eggs 连裤袜，涨约 6 倍）</strong>：林奇的妻子卡罗琳在超市买到一种装在塑料蛋壳里的 L'eggs 连裤袜，不仅质量好，还打破了传统百货专柜的渠道垄断，直接在超市卖疯了。林奇调研后重仓买入，公司后来被莎莉集团收购，大赚一笔。</li>
+            <li><strong>邓肯甜甜圈（Dunkin' Donuts，涨约 25 倍）</strong>：林奇每天喝它家的咖啡，发现门店永远排长队、咖啡比别家好喝，于是深入研究财报，成为麦哲伦基金最赚钱的消费股之一。</li>
+            <li><strong>拉金塔汽车旅馆（La Quinta Motor Inns，涨约 11 倍）</strong>：林奇在调研联合旅馆时，对手高管无意间夸赞拉金塔性价比极高、精准切中商务旅客痛点，林奇亲自去住了一晚，确认体验超棒后买入。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：把“生活优势”和“职场优势”转化为选股线索</h3>
+          <ul>
+            <li><strong>消费者的力量</strong>：你每天逛商场、点外卖、买车、用软件，其实每天都在做免费的市场调研。当一个新品牌让你和身边朋友反复复购、门店爆满时，你比华尔街分析师早了整整一年发现线索。</li>
+            <li><strong>行业内部人的优势</strong>：医生最早知道哪种新药疗效惊人；汽车修理工最早发现哪款车质量过硬；程序员最早知道哪家云服务或开发工具在团队里疯传。<strong>在自己熟悉的行业里找机会，胜率远高于跨界盲买</strong>。</li>
+            <li><strong>关键警示：线索 ≠ 买入理由</strong>：喜欢喝某家咖啡、喜欢穿某个牌子，只是<strong>开始研究的起点</strong>，绝对不是直接下单的理由！很多产品极受欢迎的公司（比如某些网红餐饮或重资产制造），可能因为盈利模式差、负债过高或母公司盘子太大（该产品只占营收 1%）而根本不赚钱。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “十倍股往往就在你的后院里——在购物中心、在你的工作场所，就在你每天花钱买东西的地方。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>列出你的“消费与职场观察清单”</strong>：写下过去一年让你惊艳、复购率极高或行业内公认抢手的 5 个产品/服务，查查背后是不是上市公司。</li>
+            <li><strong>确认“业务占比”再动手</strong>：如果一款爆品只占大集团总营收的 2%，它卖得再好也拉不动股价；优先寻找爆品能主导公司业绩的中小盘纯正标的。</li>
+            <li><strong>从线索走向财报验证</strong>：永远记住“先体验、再查账”，绝不只因为喜欢某款产品就闭眼买股票。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch7" data-id="book-6-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch7" />
+          <label class="chapter-title" for="check-book-6-ch7">第 7 章：六类公司分类（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：用同一把尺子衡量不同公司，必然踩坑</h3>
+          <p>
+            你不能指望一家百年电力公司像初创连锁餐厅一样翻 10 倍，也不能用高成长股的市盈率去给钢铁汽车股估值。林奇把股市里成千上万家公司精炼地划分为<strong>六大类型</strong>，每一类的买入逻辑、盈利预期和卖出时机都截然不同。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：彼得·林奇的六类股票全景图</h3>
+          <ul>
+            <li><strong>1. 缓慢增长型（Slow Growers）</strong>：年盈利增速仅 2%–4%（略高于 GDP），如成熟的公用事业、电力公司。特点是分红高而稳定、股价波动小。林奇很少买这类股，除非为了吃高股息。</li>
+            <li><strong>2. 稳定增长型（Stalwarts）</strong>：年增速 10%–12% 的行业巨头，如可口可乐、宝洁、高露洁。它们抗跌、很难破产，适合熊市做“压舱石”。期望回报不是十倍，而是<strong>低估时买入，涨 30%–50% 后即可考虑获利了结</strong>，再换下一只低估的稳定股。</li>
+            <li><strong>3. 快速增长型（Fast Growers）</strong>：年增速 20%–25% 甚至更高的中小规模扩张期企业，如当年的沃尔玛、塔可钟（Taco Bell）、万豪酒店。<strong>这是十倍股乃至百倍股的主要诞生地</strong>，但风险在于扩张失控或增速突然放缓引发杀估值。</li>
+            <li><strong>4. 周期型（Cyclicals）</strong>：业绩随宏观经济周期剧烈起伏，如汽车（福特、克莱斯勒）、航空、钢铁、化工。<strong>最致命的陷阱是“按低市盈率买周期股”</strong>——周期股在行业最景气、利润最高时市盈率最低，恰恰是周期见顶的危险时刻；而行业最惨淡、亏损或高市盈率时，反而可能接近反转。时机是周期股的一切。</li>
+            <li><strong>5. 困境反转型（Turnarounds）</strong>：濒临破产或陷入严重危机、但有望起死回生的公司。经典案例是<strong>克莱斯勒（Chrysler）</strong>（艾柯卡力挽狂澜、推出厢式旅行车，股价从 1.5 美元涨到 48 美元，成为林奇的大赢家）和洛克希德。这类股与大盘走势关联度低，但核心是确认它“账上现金够不够撑到反转”。</li>
+            <li><strong>6. 隐蔽资产型（Asset Plays）</strong>：公司账面上藏着被华尔街忽视的巨额值钱资产（如黄金地段地产、现金、专利、电视网、石油储量或子公司股权）。如当年的佩布尔海滩（Pebble Beach）土地资产、福特账上巨额现金。买这类股需要极强耐心，等待资产重估或变现催化剂。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “把公司分门别类，只是构建投资故事的第一步。公司不会永远待在同一个分类里——今天的快速增长股，明天可能变成稳定增长股，甚至困境反转股。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>给你的每一只持仓贴上“类型标签”</strong>：明确它是稳定股、成长股还是周期股，不同标签对应完全不同的止盈和跟踪标准。</li>
+            <li><strong>牢记周期股的“市盈率反直觉规律”</strong>：绝不要只因为煤炭、航运、猪周期或化工股当前 PE 只有 4 倍就盲目抄底，那很可能是盈利顶峰。</li>
+            <li><strong>动态更新分类</strong>：当一家曾经的高成长股门店已经铺满全国、增速掉到 10% 以下时，要果断把它重新归类为稳定增长股，调低估值预期。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch8" data-id="book-6-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch8" />
+          <label class="chapter-title" for="check-book-6-ch8">第 8 章：完美公司的 13 条特征（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：汽配连锁 Pep Boys 与殡葬龙头 SCI</h3>
+          <p>
+            华尔街喜欢光鲜亮丽、名字炫酷的高科技概念股，而林奇最爱的“完美公司”恰恰相反——名字听起来土气、业务无聊甚至让人反感、没有分析师追踪，但现金流滚滚而来。例如汽车配件零售店<strong>Pep Boys（曼尼、莫和杰克）</strong>、殡葬服务连锁<strong>服务公司国际（Service Corporation International，简称 SCI，股价涨了 20 倍）</strong>、废品处理公司<strong>美国废物管理（Waste Management）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：林奇总结的 13 条“完美公司”黄金特征</h3>
+          <ul>
+            <li><strong>1. 名字听起来枯燥甚至有点可笑</strong>（如 Bob Evans 农场、Pep Boys）：好名字吸引投机者炒高估值，土名字帮你挡住机构抢筹。</li>
+            <li><strong>2. 业务单调乏味</strong>（如瓶盖制造公司 Crown Cork &amp; Seal、塑料餐具）：越无聊的生意，竞争对手越懒得进来卷。</li>
+            <li><strong>3. 业务令人厌恶、甚至让人觉得晦气</strong>（如殡葬业 SCI、有毒废料处理 Safety-Kleen）：机构基金经理不好意思在鸡尾酒会上聊这类股，导致长期低估。</li>
+            <li><strong>4. 从母公司分拆出来的子公司（Spinoff）</strong>：母公司通常为了专注主业把优质或独立业务分拆上市，分拆初期机构往往无脑抛售，且子公司管理层获得独立激励后业绩常爆发。</li>
+            <li><strong>5. 机构还没持股，分析师还没覆盖</strong>：还没被华尔街发现的璞玉，未来才有“戴维斯双击”的空间。</li>
+            <li><strong>6. 被谣言包围的行业</strong>（如传言与黑手党有关的垃圾处理业）：偏见制造黄金坑。</li>
+            <li><strong>7. 业务让人觉得压抑</strong>（如殡葬服务）：需求极其刚性且不受经济周期影响。</li>
+            <li><strong>8. 处于“零增长”行业里的赢家</strong>：高增长行业会吸引无数资本涌入打价格战，最后谁都赚不到钱；而零增长行业没人愿意进来，只要管理优秀、不断吃掉对手份额，反而能成为超级大牛股（如 SCI 整合殡仪馆）。</li>
+            <li><strong>9. 拥有细分利基市场（Niche）与护城河</strong>：如当地垄断的采石场、拥有独家专利药的企业、拥有强大品牌定价权的公司。</li>
+            <li><strong>10. 人们必须不断重复购买的产品</strong>：宁愿买药品、软饮料、剃须刀片和香烟，也不买一辈子只买一次的耐用玩具。</li>
+            <li><strong>11. 它是技术的使用者，而不是技术的制造者</strong>：相比血拼研发的条形码扫描仪制造商，用扫描仪大幅降本增效的连锁超市（如沃尔玛）往往赚得更稳。</li>
+            <li><strong>12. 公司内部人（高管）真金白银在增持股票</strong>：高管卖股票有一百个理由（买房、交税、离婚），但<strong>高管自掏腰包买自家股票，只有一个理由——他们认为股价太便宜了</strong>。</li>
+            <li><strong>13. 公司在持续回购注销自家股票</strong>：减少流通股本直接推高每股收益（EPS），是管理层对股东最实在的回报。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果有一家公司业务枯燥得让人打哈欠、名字土气得让人发笑、华尔街分析师连看都懒得看一眼，但它每年利润都在稳步增长——那它很可能就是你梦寐以求的十倍股。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>建立“反共识”选股雷达</strong>：少盯热搜榜上的明星题材股，多去传统、冷门、甚至不起眼的细分行业里找正在默默整合市场份额的隐形冠军。</li>
+            <li><strong>紧盯两个真金白银信号</strong>：定期查看自选股的<strong>高管增持记录</strong>和<strong>公司回购注销公告</strong>，这比管理层在发布会上讲一万句漂亮话都可信。</li>
+            <li><strong>偏爱“高频复购 + 技术受益者”模式</strong>：优先选择能靠新技术提升效率、同时客户必须反复掏钱的商业模式。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch9" data-id="book-6-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch9" />
+          <label class="chapter-title" for="check-book-6-ch9">第 9 章：我避之不及的股票（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：从“最热门行业”到“多元化恶化”</h3>
+          <p>
+            1950 年代的地毯业、1960 年代的电子业、1980 年代的软盘与油服业，都曾是万众瞩目的“最热门行业”，结果吸引了成百上千家竞争者蜂拥而入，价格战打得头破血流，绝大多数公司股价暴跌 90%。此外，林奇还痛批了像<strong>美孚石油（Mobil）</strong>高价收购毫无协同效应的百货公司蒙哥马利·沃德、<strong>吉列</strong>跨界买数字手表等惨痛教训，并创造了一个经典词——<strong>“多元化恶化（Diworsification）”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：林奇坚决绕道走的 6 类高危股票</h3>
+          <ul>
+            <li><strong>1. 最热门行业里最热门的股票</strong>：媒体天天报道、人人都知道它前景无限，估值往往高达 50–100 倍 PE，而且高利润会瞬间引来海量竞争对手，一旦增速稍有放缓就是断崖式暴跌。</li>
+            <li><strong>2. 小心“下一个某某”</strong>：凡是被称为“下一个 IBM”“下一个麦当劳”“下一个玩具反斗城”的公司，十有八九不仅成不了下一个巨头，甚至连本尊也会同时见顶。</li>
+            <li><strong>3. 避开“多元化恶化（Diworsification）”的公司</strong>：手握现金的公司不把钱用来深耕主业、分红或回购，反而高溢价跨界收购自己完全不懂的行业，结果往往是既亏掉巨额现金，又拖累了原本优秀的主业。</li>
+            <li><strong>4. 当心“小道消息股（Whisper Stocks）”</strong>：朋友压低声音神秘兮兮推荐的“拥有划时代黑科技、马上要解决世界难题、但目前还没收入没利润”的故事股。林奇直言：<strong>如果真有这么伟大的技术，等它赚出第一块钱真金白银的利润再买也完全来得及</strong>。</li>
+            <li><strong>5. 警惕过度依赖单一或少数大客户的中间商</strong>：如果一家公司 25%–50% 的营收全靠某一个大客户（比如某家巨头车企或科技巨头），它就完全没有议价权，一旦大客户压价或换供应商，业绩瞬间腰斩。</li>
+            <li><strong>6. 警惕名字听起来极其花哨炫酷的公司</strong>：名字里堆满“高级”“微电子”“国际”“科技”“前沿”却缺乏扎实利润的公司，往往是在用包装掩盖平庸的基本面。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果我能避开一种股票，那就是最热门行业里最热门的那只股票。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>把“避雷清单”贴在交易软件旁</strong>：遇到“下一个英伟达/下一个茅台”、跨界乱并购、或者“还没盈利但故事极大”的股票，先给自己按下 72 小时冷静键。</li>
+            <li><strong>查一下财报里的“前五大客户占比”</strong>：如果第一大客户营收占比超过 30%，务必评估替代风险，不要盲目给高估值。</li>
+            <li><strong>学会“晚一步买入”</strong>：对于未经验证的新概念，宁可错过从 0 到 1 的概念炒作，也要等商业模式跑通、利润真实落地后再参与从 1 到 10 的主升浪。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch10" data-id="book-6-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch10" />
+          <label class="chapter-title" for="check-book-6-ch10">第 10 章：收益、收益、还是收益（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：从长期走势图看懂股价的“引力线”</h3>
+          <p>
+            林奇在书里展示了包括<strong>通用汽车、道氏化学、雅芳、麦斯威尔、舒乐（Shoney's）</strong>在内的多张长达一二十年的股价与每股收益（EPS）对照图。结论震撼而清晰：短期内股价可能因为市场恐慌或狂热大幅偏离盈利线，但<strong>拉长到 5 年、10 年来看，股价走势几乎像磁铁一样死死贴着公司盈利曲线走</strong>。比如雅芳（Avon）在 1973 年市盈率飙到 64 倍，随后即便利润还在小幅增长，股价也暴跌 85% 回归合理估值；而舒乐餐厅凭借连续 100 多个季度盈利增长，股价一路稳步攀升。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：市盈率（P/E）的正确用法与盈利增长的 5 大来源</h3>
+          <ul>
+            <li><strong>市盈率（P/E）的本质</strong>：可以简单理解为“假设公司盈利不变，你需要多少年才能靠公司赚的钱收回你的投资成本”。</li>
+            <li><strong>判断估值贵不贵的“黄金经验法则”</strong>：<strong>一家估值合理的公司，其市盈率（P/E）大致应等于它的长期盈利年增长率</strong>。如果一家公司盈利年增速 15%，15 倍 PE 算合理；如果增速只有 10% 却卖 30 倍 PE，就很贵；如果增速 20% 而 PE 只有 10 倍，那就是极佳的便宜货（这就是著名的 <strong>PEG 指标</strong> 雏形）。</li>
+            <li><strong>市盈率的“三个对比维度”</strong>：看单只股票的 PE 必须同时对比：① 该公司自身的历史 PE 区间；② 同行业竞争对手的 PE；③ 整个股市大盘的平均 PE。</li>
+            <li><strong>企业提升未来收益的 5 种基本方式</strong>：① 削减成本；② 提高产品售价；③ 开拓新市场（如连锁扩张）；④ 在原有市场卖出更多产品；⑤ 重振、关闭或剥离亏损业务。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “短期内股价可以违背常理，但长期来看，决定一家公司股价命运的只有两样东西：收益，以及资产——而最核心的，永远是收益。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>远离超高市盈率的“透支股”</strong>：当一家公司市盈率高达 50–100 倍时，哪怕它未来几年业绩真的不错，股价也可能因为估值回归而多年不涨甚至腰斩。</li>
+            <li><strong>买前先问“未来 3 年的盈利增量从哪来？”</strong>：对照“降本、提价、拓新、放量、剥离亏损”这 5 条路径，如果一条都说不清楚，说明盈利增长缺乏抓手。</li>
+            <li><strong>把 PEG 当成日常快速筛股工具</strong>：养成习惯用“市盈率 ÷ 预期年化盈利增速”做初筛，低于 1 重点研究，高于 2 提高警惕。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch11" data-id="book-6-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch11" />
+          <label class="chapter-title" for="check-book-6-ch11">第 11 章：两分钟独白（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：用两分钟讲清克莱斯勒、拉金塔与斯巴鲁的逻辑</h3>
+          <p>
+            林奇在买入任何一只股票前，都会强迫自己像做电梯演讲一样，用<strong>两分钟时间</strong>向一个不懂金融的普通人（甚至 11 岁的孩子）讲清楚这只股票的“核心故事（Story）”：为什么我对它感兴趣？它要成功必须发生什么？前面有哪些潜在障碍？例如：
+          </p>
+          <ul>
+            <li><strong>拉金塔汽车旅馆（快速增长型）</strong>：已在德州验证高性价比商务旅馆模式，复制成本低、入住率高，目前仅覆盖全美不到 20% 区域，未来几年靠持续开新店实现利润高增长；风险是过度举债或竞争者模仿。</li>
+            <li><strong>克莱斯勒（困境反转型）</strong>：大幅削减冗余成本、账上有足够现金避免破产、新推出的厢式旅行车（Minivan）供不应求；风险是经济衰退导致汽车销量下滑或债务反弹。</li>
+            <li><strong>斯巴鲁（Subaru，曾涨 20 倍）</strong>：四驱车在多雪地区口碑极佳、几乎无直接对手，但后续要警惕竞争加剧和经销商库存积压。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：不同类型公司的“两分钟脚本”重点完全不同</h3>
+          <ul>
+            <li><strong>缓慢增长型</strong>：重点讲“分红是否稳定、现金流能否覆盖股息”。</li>
+            <li><strong>稳定增长型</strong>：重点讲“市盈率是否偏低、近几个月股价有没有被错杀、有哪些新业务或降本措施能推高盈利”。</li>
+            <li><strong>周期型</strong>：重点讲“行业供需拐点、库存水平、产品价格趋势——我们现在处在周期的第几局？”</li>
+            <li><strong>快速增长型</strong>：重点讲“成长空间还有多大（比如已经开了 100 家店，全国还能开 800 家吗）？单店盈利模型能否异地复制？”</li>
+            <li><strong>困境反转型</strong>：重点讲“公司有没有活下去的现金？扭亏计划是否已经落地见效？”</li>
+            <li><strong>隐蔽资产型</strong>：重点讲“藏着什么资产？值多少钱？扣掉负债后每股净值多少？什么时候能变现？”</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你不能在两分钟内，用连十岁小孩都能听懂的语言说清楚你为什么买这只股票，那你根本就不应该买它。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>把“两分钟独白”写成买入前的强制审批单</strong>：下单前先用手机备忘录写下 150 字以内的买入逻辑（公司分类 + 核心驱动 + 最大风险），写不出来就坚决不买。</li>
+            <li><strong>用“说给家人听”来挤掉水分</strong>：把你的逻辑口头讲给伴侣或朋友听，如果你自己都觉得含糊其辞、只能说“听说要涨”或“K 线好看”，立刻打消买入念头。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch12" data-id="book-6-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch12" />
+          <label class="chapter-title" for="check-book-6-ch12">第 12 章：调研与获取事实（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：逛商场、住旅馆与给公司投资者关系部打电话</h3>
+          <p>
+            很多人觉得“调研”是基金经理坐私人飞机见董事长的特权，林奇用亲身经历打破了这个神话。他最有效的研究方式就是<strong>“草根调研（Scuttlebutt）”</strong>：带妻子女儿逛商场，数一数<strong>玩具反斗城（Toys "R" Us）</strong>和 <strong>The Gap</strong> 结账台的排队人数、看看顾客提着的购物袋；开车路过克莱斯勒 4S 店，看看试驾的人多不多；给上市公司投资者关系部（IR）打电话，或者直接问公司竞争对手“你们最佩服哪家同行？”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：普通人完全能做到的 4 步低成本高效调研法</h3>
+          <ul>
+            <li><strong>1. 善用公开信息与年报</strong>：不要只看新闻标题，直接阅读公司近 3–5 年的年报（尤其是管理层讨论与分析 MD&amp;A 和财务附注），信息量远超二手财经自媒体。</li>
+            <li><strong>2. 实地“踢轮胎”（Kicking the Tires）</strong>：去门店消费一次、下载 App 用一周、看电商平台真实差评、和门店店员或行业从业者聊几句，往往比看十份研报更能发现增长放缓或产品爆火的早期信号。</li>
+            <li><strong>3. 巧妙向公司提问（或看业绩说明会）</strong>：如果联系 IR 或看公开业绩会纪要，别问“股价会涨吗”，而要问具体业务问题：比如“新店投资回收期多久？”“原材料涨价能否转嫁给客户？”“你们目前最头疼的竞争对手是谁？”。</li>
+            <li><strong>4. 警惕总部装修得过于奢华的公司</strong>：林奇实地走访过上千家公司，他非常偏爱总部朴素节俭的企业（如沃尔玛总部像仓库一样简陋），而对那些把办公室装修得像皇宫、高管热衷豪华派头的公司保持高度警惕。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “翻开石头最多的人赢得这场游戏。如果你研究 10 家公司，可能会找到 1 家被低估的；研究 50 家，就会找到 5 家。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>把消费变成调研</strong>：买任何消费品或科技公司股票前，自己先当一次真实客户，顺手体验一下它最强竞争对手的产品做横向对比。</li>
+            <li><strong>关注“业绩会问答”和“互动易/投资者关系纪要”</strong>：现在普通投资者足不出户就能看到完整的业绩电话会文字实录，重点看管理层对坏消息是坦诚面对还是含糊回避。</li>
+            <li><strong>警惕“光鲜排场”背后的费用黑洞</strong>：观察公司管理费用率是否逐年膨胀，真正替股东赚钱的公司往往对花钱极度抠门。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch13" data-id="book-6-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch13" />
+          <label class="chapter-title" for="check-book-6-ch13">第 13 章：一些著名的财务数字（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：福特汽车的“巨额净现金”如何帮你算清真实价格</h3>
+          <p>
+            1980 年代末，福特汽车（Ford）股价约 38 美元，但林奇翻开资产负债表一算：福特账上扣除所有长期债务后，竟然还有高达 <strong>每股 16.30 美元的净现金</strong>！这意味着如果你花 38 美元买一股福特，扣除现金后，你实际上只花了 <strong>21.70 美元</strong> 就买下了福特庞大的汽车制造业务和金融子公司（按当时盈利算真实市盈率仅约 2–3 倍）。这就是“读懂财务数字”带来的巨大安全边际。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：林奇最看重的 12 个核心财务指标</h3>
+          <ul>
+            <li><strong>1. 爆品占总销售额的百分比</strong>：比如 L'eggs 连裤袜占 Hanes 营收比例极高，能直接拉动利润；而某款热销药如果只占大药企营收的 1%，就别指望它带飞股价。</li>
+            <li><strong>2. 市盈率（P/E）与 PEG</strong>：计算公式 <code>(盈利增速 + 股息率) ÷ P/E</code>：<strong>小于 1 较差，1.5 尚可，大于 2 极具吸引力</strong>（即广为流传的“修正 PEG 指标”）。</li>
+            <li><strong>3. 现金头寸（每股净现金）</strong>：<code>(现金及等价物 − 长期债务) ÷ 总股本</code>。高净现金像安全气囊，能保护股价下限，也是困境反转股能否活下来的生命线。</li>
+            <li><strong>4. 负债率（债务/股东权益比）</strong>：林奇喜欢资产负债表干净的公司——<strong>通常 75% 股东权益配 25% 负债就很健康</strong>；特别要警惕短期银行贷款过高（随时可能抽贷引发破产）。</li>
+            <li><strong>5. 股息与派息历史</strong>：对于缓慢增长股和稳定股，看它过去 20–30 年是否在经济衰退期也从未中断或削减派息。</li>
+            <li><strong>6. 账面价值（每股净资产）</strong>：要小心“虚胖的账面价值”——过时的工厂设备、卖不出去的纺织品存货账面写着值 1 亿，破产清算时可能只值 1 千万；反之土地、老字号商标和矿产往往被严重低估。</li>
+            <li><strong>7. 隐蔽资产</strong>：账面上按几十年前历史成本记账的土地、森林、电视牌照或子公司股权，实际市值可能远超公司总市值。</li>
+            <li><strong>8. 自由现金流（Free Cash Flow）</strong>：扣除维持和扩张业务必需的资本开支（CapEx）后，真正能落进股东口袋的真金白银。钢铁厂利润看似高，但每年赚的钱全要拿去买新设备，自由现金流极差；菲利普·莫里斯则源源不断产出自由现金流。</li>
+            <li><strong>9. 存货（Inventories）——林奇的头号预警信号</strong>：对制造业和零售业来说，<strong>如果存货增速持续快于销售收入增速，是非常危险的红灯</strong>（说明东西卖不动了，接下来必然打折清仓、利润暴跌）；反之存货开始下降往往是反转信号。</li>
+            <li><strong>10. 养老金计划</strong>：检查公司是否存在巨额未足额提取的员工养老金负债（当年很多传统制造业因此拖垮利润）。</li>
+            <li><strong>11. 增长率</strong>：真正有价值的增长是<strong>盈利增长</strong>（尤其是靠提价和销量共同驱动的增长），而不是只靠并购堆出来的营收虚胖。</li>
+            <li><strong>12. 税前利润率（底线）</strong>：高利润率公司（如软件、品牌消费）适合长期持有，低利润率公司（如航空、超市）在行业复苏时利润弹性极大，但在衰退期也最容易陷入亏损。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “查清一家公司的资产负债表只需要 10 分钟：看看它账上有多少现金、欠了多少钱。如果你连这两行数字都不看就买股票，那你不是在投资，是在碰运气。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>建立你的“10 分钟财报体检表”</strong>：看任何公司年报，先直奔 5 个数字：净现金、有息负债率、自由现金流、存货增速 vs 营收增速、修正 PEG。</li>
+            <li><strong>死盯“存货异常”避开雷区</strong>：对于消费、服装、电子、汽车等行业，一旦发现连续两个季度存货增速大幅高于营收增速，务必高度警惕。</li>
+            <li><strong>学会算“扣除净现金后的真实 PE”</strong>：遇到账上现金堆积如山的低估公司，把净现金从市值中扣掉再算市盈率，常能发现被市场严重错杀的便宜货。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch14" data-id="book-6-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch14" />
+          <label class="chapter-title" for="check-book-6-ch14">第 14 章：复查故事（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：沃尔玛“第二局”的启示与公司成长三阶段</h3>
+          <p>
+            很多投资者在<strong>沃尔玛（Wal-Mart）</strong>上市十年、股价已经涨了 10 倍后感叹“太晚了、错过了”。但林奇去复查沃尔玛的故事时发现：当时沃尔玛其实只覆盖了全美约 15% 的人口，还有 85% 的空白市场可以复制它的成功模式！结果在接下来十年里，沃尔玛又涨了几十倍。林奇把一家成长型公司的生命周期分为三个阶段：
+          </p>
+          <ul>
+            <li><strong>第一阶段（创业起步期）</strong>：商业模式还在试错，风险极高，容易夭折。</li>
+            <li><strong>第二阶段（快速扩张期）</strong>：模式已在一个区域跑通，正在向全国甚至全球复制——<strong>这是最安全、也最暴利的黄金投资期</strong>。</li>
+            <li><strong>第三阶段（成熟饱和期）</strong>：店已经开满每个角落，同店增速放缓，增长见顶——此时必须警惕估值回落。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：每隔几个月，必须对持仓做一次“故事复查”</h3>
+          <ul>
+            <li><strong>别把买入当终点，要持续追踪“原定剧情”有没有演下去</strong>：每隔 3–6 个月（比如每次季报/年报发布后），重新检查一次：
+              <ul>
+                <li>单店/同店销售额（Same-Store Sales）还在增长吗？还是只靠盲目开新店撑门面？</li>
+                <li>新开的门店或新产品线，盈利能力是否和早期一样好？</li>
+                <li>竞争对手是否开始降价抢份额？</li>
+                <li>估值（P/E）是否已经严重透支了未来几年的成长？</li>
+              </ul>
+            </li>
+            <li><strong>两种截然不同的“故事变化”</strong>：如果公司基本面恶化（比如扩张失败、存货飙升、大举跨界乱并购），哪怕亏钱也要果断止损；如果只是大盘暴跌拖累股价、而公司故事毫发无损甚至变得更好，那就是难得的加仓良机。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “买股票不是买完就扔进保险箱里不管；每隔几个月你都必须重新检查一遍它的故事，看看它究竟是在成长的第二局，还是已经打到了第九局下半。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>每季度设一个“持仓复查日”</strong>：季报发布后，翻出你买入时写的“两分钟独白”，逐条核对现实进展与当初假设是否一致。</li>
+            <li><strong>优先押注“第二阶段”的确定性</strong>：别去赌刚起步、还没证明自己能赚钱的初创概念股，耐心等它在一个区域彻底跑通单店/单品模型、开始向外复制时再介入。</li>
+            <li><strong>把“同店增速”当成零售/连锁股的照妖镜</strong>：只靠烧钱疯狂开店、但老店客流不断下滑的公司，崩盘只是时间问题。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch15" data-id="book-6-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch15" />
+          <label class="chapter-title" for="check-book-6-ch15">第 15 章：最终核对清单（第二部分 · 挑选大牛股）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：用清单化流程对抗情绪冲动</h3>
+          <p>
+            这一章是整个第二部分的集大成总结。林奇把前十章的所有选股精髓浓缩成一份<strong>可逐项打勾的“飞行前检查清单”</strong>——就像飞行员哪怕飞了一万小时，起飞前也绝不凭记忆操作，必须严格照清单核对。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：通用必查项 + 六类公司的专属核对要点</h3>
+          <ul>
+            <li><strong>所有股票通用必查项</strong>：
+              <ul>
+                <li>市盈率（P/E）对比自身历史与同行业是高还是低？</li>
+                <li>机构持股比例是多少？（越低越好，说明还没被华尔街买满）</li>
+                <li>公司内部人（高管）是否在增持？公司是否在回购股票？</li>
+                <li>过去几年的盈利增长记录是稳定上升还是大起大落？</li>
+                <li>资产负债表是否健康（现金 vs 负债）？现金流是否充沛？</li>
+              </ul>
+            </li>
+            <li><strong>缓慢增长股必查</strong>：长期分红记录是否连续增长？派息率（分红占净利润比例）是否过重（太高则衰退期可能被迫砍股息）？</li>
+            <li><strong>稳定增长股必查</strong>：会不会有“多元化恶化”的乱并购？过去几次经济衰退期它的盈利和股价表现如何？长期增速能否维持 10%–12%？</li>
+            <li><strong>周期股必查</strong>：密切追踪行业库存与供需关系、新进入产能是否过剩；尽量在行业低迷、大家绝望时布局，不要在繁荣顶点追高。</li>
+            <li><strong>快速增长股必查</strong>：核心产品占营收比重够大吗？近几年盈利增速是否保持在 20%–25%？是否已在多个不同城市验证成功复制？还有多少扩张空间？市盈率是否接近或低于增长率？</li>
+            <li><strong>困境反转股必查</strong>：账上现金和负债结构能不能撑过最坏时期？如果已经破产重组，普通股东还能剩下什么？公司打算如何扭亏（剥离亏损业务、砍成本、换管理层还是推爆品）？</li>
+            <li><strong>隐蔽资产股必查</strong>：资产真实变现价值多少？有多少隐藏债务要扣除？有没有推动资产价值释放的催化剂（如分拆、出售、回购）？</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资不需要你每次都猜对，只要你用清晰的清单过滤掉明显糟糕的公司，把资金留在少数真正懂、且基本面扎实的好公司上，时间就会站在你这边。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>制作属于你自己的“一页纸核对清单”</strong>：把林奇的通用项和对应类型的专属项做成表格（Notion/Excel），每次买个股前强制逐项填完。</li>
+            <li><strong>给清单加上“一票否决项”</strong>：比如“负债率过高且现金流为负”“高管持续大额减持”“完全说不清盈利来源”，触碰任何一条直接放弃，不抱侥幸心理。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第三部分：长期投资观点 -->
+      <article class="chapter-card" id="book-6-ch16" data-id="book-6-ch16">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch16" />
+          <label class="chapter-title" for="check-book-6-ch16">第 16 章：设计投资组合（第三部分 · 长期投资观点）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：为什么 1 只十倍股能抵消 4 只平庸或亏损股？</h3>
+          <p>
+            很多人把林奇误解成“只买几只股票的集中投资者”，或者因为他在麦哲伦基金同时持有上千只股票就以为散户也要买 100 只。林奇专门澄清：他管理巨额公募基金受监管限制才被迫分散；<strong>对于普通个人投资者，最合理的持股数量是 3–10 只（熟悉且经过充分研究的公司）</strong>。林奇算过一笔账：如果你手上有 10 只股票，只要其中 6 只看对、4 只看错，或者有 1 只涨了 10 倍、另外几只微亏甚至归零，你的整体组合依然能大获全胜！
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：合理收益预期与“拔掉鲜花、浇灌杂草”的致命误区</h3>
+          <ul>
+            <li><strong>设定现实的长期收益目标</strong>：美股长期平均年化约 9%–10%，如果你花心思自己选股，合理的长期目标是争取拿到 <strong>12%–15% 的年化复利</strong>（扣除成本后）。千万别幻想每年翻倍，不切实际的暴富预期只会逼你去加杠杆和赌妖股。</li>
+            <li><strong>不要为了分散而盲目分散</strong>：买 30 只你根本跟踪不过来的股票，不仅无法降低风险，反而会让你在波动时一头雾水；但只押 1 只股票又容易踩中不可预知的黑天鹅。<strong>3–10 只不同类型（如稳定增长 + 快速增长 + 困境反转）的组合</strong>，既能分散风险，又能保证你真正盯得住每一家公司。</li>
+            <li><strong>警惕“拔掉鲜花、浇灌杂草”</strong>：林奇引用巴菲特的名言痛批散户最常见的操作——股票一涨 20% 就赶紧卖掉“落袋为安”（拔掉鲜花），而跌了 40% 的烂股却舍不得割肉、甚至不断补仓摊薄成本（浇灌杂草）。正确的做法恰恰相反：<strong>基本面变差果断换股，基本面持续超预期的牛股要敢于一路持有甚至逢低加仓</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在这个行当里，只要你足够优秀，10 次里面能看对 6 次，你就能在华尔街创造令人瞩目的战绩。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>把个股持仓严格控制在 3–10 只以内</strong>：确保你对每一只持仓都能随时说出它的最新财报和核心逻辑；如果没时间跟踪，不如直接买宽基指数基金。</li>
+            <li><strong>反着来操作：给赢家留时间，给输家设底线</strong>：不要因为一只好股涨了 30% 就急着卖掉去换一只跌得很惨的垃圾股；真正决定换仓的唯一标准是“未来基本面与估值的性价比”，而不是你的买入成本价。</li>
+            <li><strong>搭配不同角色构建稳健组合</strong>：用稳定增长股做底仓抗波动，用精选的快速增长股博取超额收益，避免全仓押注同一高波动行业。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch17" data-id="book-6-ch17">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch17" />
+          <label class="chapter-title" for="check-book-6-ch17">第 17 章：最佳买入与卖出时机（第三部分 · 长期投资观点）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：年末避税抛售季 &amp; 股灾打折季</h3>
+          <p>
+            既然无法预测大盘，那什么时候是最佳买入时机？林奇的答案非常直接：<strong>只要你找到了估值便宜、基本面扎实的好公司，随时都是买入时机</strong>。除此之外，历史上还有两个特别容易捡漏的黄金窗口：一是<strong>每年 10–12 月的年末避税抛售期</strong>（机构和散户为了抵税集中抛售当年下跌的中小盘股，造成错杀）；二是<strong>每隔几年必然发生一次的大盘暴跌或恐慌性回调</strong>（就像 1987 年股灾，好公司也被一起按折价甩卖）。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：六类公司各自的“明确卖出信号”</h3>
+          <p>
+            相比买入，卖出其实更考验功力。林奇明确指出：<strong>不要因为“股价涨太多了”或者“宏观新闻很吓人”就卖股票，唯一应该卖出的理由是“公司原本的故事已经结束或变坏了”</strong>。按六类公司拆分：
+          </p>
+          <ul>
+            <li><strong>缓慢增长股</strong>：涨了 30%–50%，或者基本面恶化（连续失去市场份额、负债上升、分红难以为继）时卖出。</li>
+            <li><strong>稳定增长股</strong>：市盈率显著高于历史正常区间（例如平时 12–15 倍，突然炒到 25–30 倍）、过去两年推出的新产品表现平平、或者涨了 30%–50% 后缺乏新催化时，可以获利了结换入更便宜的同类股。</li>
+            <li><strong>周期股</strong>：<strong>最难也最关键——要在行业周期接近尾声时提前卖</strong>。信号包括：存货开始堆积、大宗商品/产品价格见顶回落、行业内企业开始疯狂扩产、或者连平时不看周期股的人都在夸它低估值。</li>
+            <li><strong>快速增长股</strong>：<strong>千万别过早卖掉十倍股！</strong>真正的卖出信号是：同店销售额连续几个季度下滑、新店扩张受阻、核心高管集体离职跳槽竞争对手、或者市盈率飙升到荒谬的 40–60 倍而增速已开始放缓。</li>
+            <li><strong>困境反转股</strong>：在危机彻底解除、人人都知道它已经“起死回生”、股价完成修复并重新变成普通股时卖出（例如克莱斯勒恢复正常盈利后，就不再享受反转暴涨红利）。</li>
+            <li><strong>隐蔽资产股</strong>：耐心等到资产重估、被收购或分拆兑现的催化剂真正落地后卖出。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你明白自己当初为什么买这只股票，那你自然也会知道什么时候该卖掉它。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>提前写好“卖出触发条件”</strong>：在买入当天就按公司类型写好卖出标准（比如“如果同店增速连续两季转负则卖出”“如果 PE 超过 30 倍则分批止盈”），避免盘中凭情绪乱卖。</li>
+            <li><strong>把大盘暴跌当成“换仓升级”的窗口</strong>：熊市里好公司也会跟着跌，与其恐慌空仓，不如趁机把手里平庸的股票换成跌出黄金坑的顶级公司。</li>
+            <li><strong>绝不因为“回本了”或“赚了 20%”就机械清仓</strong>：价格本身不是卖点，基本面和估值的匹配度才是。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch18" data-id="book-6-ch18">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch18" />
+          <label class="chapter-title" for="check-book-6-ch18">第 18 章：12 种关于股价最愚蠢（也最危险）的说法（第三部分 · 长期投资观点）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：从凯撒工业到拍立得，一句蠢话如何让你亏光本金</h3>
+          <p>
+            散户亏损往往不是因为不懂财报，而是被脑子里根深蒂固的“股价心理错觉”坑惨了。比如林奇当年在<strong>凯撒工业（Kaiser Industries）</strong>从 26 美元跌到 16 美元时想“已经跌这么多了，不可能再跌了吧”，结果它一路跌到 4 美元；而<strong>拍立得（Polaroid）</strong>从 143 美元跌到 14 美元时，无数抄底的人以为捡了大便宜，却没想到后面还能再腰斩。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：林奇逐条击碎的 12 种最危险股价谬论</h3>
+          <ul>
+            <li><strong>1. “股价已经跌这么多了，不可能再跌了。”</strong>——从 50 元跌到 5 元（跌 90%）后，再跌到 1 元照样让你亏掉 80%！基本面恶化的公司没有地板价。</li>
+            <li><strong>2. “你总能知道一只股票什么时候见底。”</strong>——试图精准抄底就像徒手接下坠的飞刀，等刀落地插稳了再去捡也不迟。</li>
+            <li><strong>3. “股价已经涨这么高了，怎么可能再涨？”</strong>——只要盈利持续高增长，股价上涨没有天花板（如菲利普·莫里斯、沃尔玛、斯巴鲁涨了几十上百倍）。</li>
+            <li><strong>4. “每股才 3 美元，我能亏多少？”</strong>——买 1 万块 3 美元的股票和买 1 万块 50 美元的股票，归零时亏的都是 100%！低价股往往比高价股更危险。</li>
+            <li><strong>5. “股票跌下去，最终总会涨回来的。”</strong>——大量曾经辉煌的巨头（如某些老牌百货、铁路、科技公司）跌下去就永远没涨回来，甚至破产退市。</li>
+            <li><strong>6. “黎明前总是最黑暗的。”</strong>——有时候黑暗之后不是黎明，而是更漆黑的深夜（比如行业永久性衰退）。</li>
+            <li><strong>7. “等它反弹回 10 美元（回本），我就立刻卖掉。”</strong>——股票根本不知道你是多少钱买的！为了等回本死守烂股，会让你白白浪费几年宝贵的时间和机会成本。</li>
+            <li><strong>8. “有什么好担心的？保守的公用事业股不会大幅波动。”</strong>——一旦遭遇政策变化、核电事故或巨额债务，所谓的“稳健白马”同样可能暴跌 70%。</li>
+            <li><strong>9. “我等了这么久还没涨，肯定没戏了。”</strong>——很多超级大牛股（如默克制药、部分隐蔽资产股）在起飞前会横盘沉睡 3–5 年，千万别因为无聊就卖掉基本面正在变好的公司。</li>
+            <li><strong>10. “看看我因为没买它，少赚了多少钱！”</strong>——把别人的暴富当成自己的亏损是极其危险的心理陷阱，它会逼着你焦虑追高、胡乱下注。</li>
+            <li><strong>11. “我错过了这只牛股，我一定要抓住下一只。”</strong>——由此去买所谓的“下一个某某”（通常是劣质山寨跟风股），往往亏得更惨。</li>
+            <li><strong>12. “股价涨了，所以我一定看对了；股价跌了，所以我一定看错了。”</strong>——短期涨跌受情绪支配，完全不能证明你对公司价值的判断是对是错；把短期价格和长期基本面混为一谈是散户最大的心魔。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票并不在乎你是谁，也不知道你的买入成本是多少。你花多少钱买的，是整个股市里最没有意义的一个数字。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>定期对照这 12 条做“心理排毒”</strong>：每当你脑子里冒出“跌这么多了肯定见底”“等回本就卖”“低价股安全”的念头时，立刻警觉——你正在掉进林奇点名批评的陷阱。</li>
+            <li><strong>用“零基思维”审视被套股票</strong>：忘掉买入价，问自己：“如果今天我手里拿的是等额现金，我还会买这只股票吗？”如果答案是“绝不会”，那就果断换掉它。</li>
+            <li><strong>克服“踏空焦虑（FOMO）”</strong>：股市里每天都有涨停的股票，错过别人赚的钱并不会让你变穷，但因为嫉妒而盲目追高一定会让你真金白银亏钱。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch19" data-id="book-6-ch19">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch19" />
+          <label class="chapter-title" for="check-book-6-ch19">第 19 章：期权、期货与卖空（第三部分 · 长期投资观点）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：林奇一生从未买过一张期权或期货</h3>
+          <p>
+            作为管理着百亿美元基金的华尔街传奇，彼得·林奇在书里坦率地告诉读者：<strong>他这辈子从来没有买过一份期权（Options）或期货（Futures）</strong>。尽管华尔街推销员把期权包装成“以小博大”“对冲风险”的高级工具，但林奇指出，绝大多数散户在期权期货市场里最终都是血本无归。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么普通人应该坚决远离期权、期货与做空？</h3>
+          <ul>
+            <li><strong>期权是“站在时间对立面”的致命游戏</strong>：买正股时，时间是你的朋友——只要公司优秀，哪怕今年不涨，明年、后年照样能涨；但买期权有严格的<strong>到期日（通常只有一两个月）</strong>，哪怕你看对了方向，只要涨得晚了一周，期权也会直接归零！研究显示 80%–95% 的散户期权交易最终以亏损告终。</li>
+            <li><strong>高频交易成本与心理损耗</strong>：期权和期货的高杠杆会让你每分钟都心跳加速、根本无法安心工作和生活，而且高昂的手续费和点差会不断吞噬本金，真正稳赚不赔的只有券商和交易所。</li>
+            <li><strong>做空（Short Selling）的“收益有限、亏损无限”结构</strong>：买股票最多亏 100%，但上涨空间无限（可以赚 5 倍、10 倍）；而做空一支股票，就算它破产归零你最多只赚 100%，但如果它暴涨 5 倍，你的亏损是无底洞，还可能遭遇“逼空（Short Squeeze）”被强行平仓。哪怕基本面确实很烂的泡沫股，在崩溃前也可能先翻两倍把空头全部消灭。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “买期权最大的悲剧在于：你不仅要看对方向，还必须在极短的期限内看对时间。而买好公司的正股，你只需要看对公司，剩下的交给时间就行了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的落地行动启发</h3>
+          <ul>
+            <li><strong>坚守“只做现货正股/指数基金、不加杠杆”的底线</strong>：远离期权、期货、融资融券、杠杆 ETF 和做空，让时间永远站在你这一边。</li>
+            <li><strong>别被“保险/对冲”的营销话术迷惑</strong>：频繁买看跌期权给股票买保险，就像每年花掉房子 10% 的价值去买火灾险，长期下来保费本身就会把你的投资收益吃干抹净。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-6-ch20" data-id="book-6-ch20">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-6-ch20" />
+          <label class="chapter-title" for="check-book-6-ch20">第 20 章：50,000 个法国人不会错吗？（第三部分 · 长期投资观点）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：从“漂亮 50”到 1987 股灾，大众共识为何屡屡反指？</h3>
+          <p>
+            书名这句法语谚语讽刺的是盲目从众心理。林奇回顾了自己亲历的几十年股市风云：1972 年所有人狂热追捧“漂亮 50”，坚信它们永不下跌，结果随后暴跌 50%–80%；1974 年和 1982 年，大众一致认为美国经济完了、股市再也起不来了，结果恰恰开启了波澜壮阔的超级大牛市；1987 年股灾后所有专家警告 1929 大萧条重演，结果股市很快创出历史新高。<strong>在股市里，50,000 个法国人不仅会错，而且往往在最关键的拐点上集体犯错！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：全书终极总结——普通投资者如何长期战胜华尔街</h3>
+          <ul>
+            <li><strong>股市下跌不是灾难，而是常态</strong>：历史上股市每两年左右就会有一次 10% 以上的回调，每六年左右就会有一次 25% 以上的熊市。把波动当成四季更替的正常天气，而不是世界末日。</li>
+            <li><strong>你不需要战胜每一轮波动，只需要坚持核心原则</strong>：
+              <ul>
+                <li>利用生活和工作中的观察优势，先于华尔街发现好公司线索；</li>
+                <li>给公司做好分类，花时间查清财报、现金负债、存货与盈利增长来源；</li>
+                <li>用“两分钟独白”和“核对清单”过滤掉热门泡沫股与垃圾股；</li>
+                <li>买入 3–10 只真正懂的公司，定期复查故事，忽略宏观噪音与短期涨跌；</li>
+                <li>让时间复利发酵，用少数几只大牛股奠定一生的财富跃迁。</li>
+              </ul>
+            </li>
+            <li><strong>独立思考是最稀缺的护城河</strong>：当所有人都疯狂乐观时保持清醒，当所有人都恐慌绝望时敢于研究和买入便宜的好公司——这才是业余投资者真正“战胜华尔街（One Up on Wall Street）”的终极密码。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在股市里，坚持独立思考、相信自己的常识、做好基本面功课并保持耐心——只要做到这几点，业余投资者完全可以像专业人士一样出色，甚至比他们做得更好。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书读完后的行动清单（给你的下一步）</h3>
+          <ul>
+            <li><strong>马上启动你的“生活选股观察本”</strong>：这周逛街、网购或工作时，记录下 3 家让你印象深刻、生意火爆的公司，挑出其中 1 家，试着按第 7、11、13 章的方法做一次完整的分类、两分钟独白和财报体检。</li>
+            <li><strong>把林奇的方法与指数投资结合</strong>：如果你日常工作繁忙，完全可以采用<strong>“80% 宽基指数打底 + 20% 精选 3–5 只林奇式生活好公司”</strong>的“核心 + 卫星”策略，既稳健又能享受研究商业、发现牛股的乐趣。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第一至三部分，第 1–20 章，共 20 节） · 《彼得·林奇的成功投资》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

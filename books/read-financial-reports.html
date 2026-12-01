@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《手把手教你读财报》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">唐朝 · A 股财报实战入门经典</div>
+      <h1>《手把手教你读财报》共读笔记</h1>
+      <p>全书核心：财报是用来排除企业的！用投资人视角（而非会计视角）逐一拆解三大报表、关键排雷指标与 A 股实战案例，帮你避开造假地雷、看懂好生意。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 9 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 9 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-8-ch1">第 1 章：财报基础与阅读前提</a>
+        <a class="toc-link" href="#book-8-ch2">第 2 章：资产负债表（上）</a>
+        <a class="toc-link" href="#book-8-ch3">第 3 章：资产负债表（下）</a>
+        <a class="toc-link" href="#book-8-ch4">第 4 章：利润表深度拆解</a>
+        <a class="toc-link" href="#book-8-ch5">第 5 章：现金流量表与八种肖像</a>
+        <a class="toc-link" href="#book-8-ch6">第 6 章：综合分析与杜邦分析</a>
+        <a class="toc-link" href="#book-8-ch7">第 7 章：权益变动表与财报附注</a>
+        <a class="toc-link" href="#book-8-ch8">第 8 章：财报排雷与造假套路</a>
+        <a class="toc-link" href="#book-8-ch9">第 9 章：A 股实战步骤与估值框架</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="book-8-ch1" data-id="book-8-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch1" />
+          <label class="chapter-title" for="check-book-8-ch1">第 1 章：财报基础与阅读前提（权责发生制、重要提示、审计意见与排雷思维）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心前提：财报是用来“排除”企业的</h3>
+          <p>
+            很多新手学财报容易陷入误区，以为学会看财报就能精准挑出十倍大牛股。唐朝在开篇直接点破：<strong>财报的头号功能不是选出好公司，而是高效排除烂公司、问题公司和看不懂的公司</strong>。
+            投资人读财报不是为了考注册会计师（CPA），不需要纠结复杂的借贷分录，只需要站在“企业老板/股东”的视角，看懂一家公司是不是在说谎、生意模式好不好、赚到的是真钱还是纸面富贵。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、必须搞懂的底层规则与开卷三件事</h3>
+          <ul>
+            <li><strong>权责发生制 vs 收付实现制</strong>：资产负债表和利润表基于<strong>权责发生制</strong>（只要货发出去、权利义务转移，哪怕一分钱没收到也可以确认收入和利润），这天然留下了利润调节和造假空间；而现金流量表基于<strong>收付实现制</strong>（真金白银进出才记账），因此必须把三张表交叉印证来看。</li>
+            <li><strong>先看“重要提示”与董监高异议</strong>：打开一份年报，第一页先看是否有董事、监事、高管声明“无法保证本报告内容的真实、准确、完整”。只要有人不敢签字画押（例如当年<strong>康美药业、獐子岛</strong>等暴雷前夕都曾出现高管或独董投弃权/反对票），直接拉黑，一秒钟都不用多花。</li>
+            <li><strong>审计意见是第一道生死闸</strong>：会计师事务所出具的审计意见分五种——<strong>标准无保留意见</strong>（唯一及格线）、带强调事项段的无保留意见、保留意见、否定意见、无法表示意见。对于普通投资者，<strong>凡是非“标准无保留意见”的公司，直接一票否决</strong>；如果公司临近年报披露突然更换会计师事务所，往往也是原审计机构不愿背锅的危险信号。</li>
+            <li><strong>财报家族构成</strong>：除了三大主表（资产负债表、利润表、现金流量表）和所有者权益变动表，还有极其关键的<strong>财务报表附注</strong>。同时要注意区分<strong>合并报表</strong>（集团整体实力，主要看这个）和<strong>母公司报表</strong>（用于观察分红能力与资金是否被子公司截留）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：为什么会计准则允许“合法的艺术加工”？</h3>
+          <p>
+            财务数据并不是绝对客观的物理测量，而是建立在四大假设（会计主体、持续经营、会计分期、货币计量）和大量主观估计之上——比如一台设备折旧 5 年还是 10 年、一笔应收账款计提 5% 还是 50% 坏账、研发支出计入当期费用还是资本化为资产。不同的选择会让同一家公司的净利润天差地别。读财报的高级思维，就是<strong>识别管理层是在“稳健记账”还是在“激进粉饰”</strong>。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “财报是用来排除企业的。遇到看不懂的、数据打架的、审计师不敢背书的，直接扔进垃圾桶，A 股几千家公司，没必要在雷区里找黄金。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>建立“一票否决”清单</strong>：下载巨潮资讯网的官方 PDF 年报，前 3 分钟只查三件事——审计意见是否标准无保留、高管是否全员保证真实、是否频繁更换会计师事务所，不达标直接跳过。</li>
+            <li><strong>抛弃会计焦虑，用常识读数字</strong>：不要被专业术语吓倒，把上市公司想象成自家楼下的一家小饭馆——收现金还是赊账、食材有没有坏、欠没欠供货商钱，财报里的每个科目都能翻译成大白话。</li>
+            <li><strong>只读年度报告，季报半年报只做跟踪</strong>：年报经过严格审计且披露最全；新手研究一家公司，至少连续翻阅最近 <strong>3–5 年的年报</strong>，对比趋势而不是只看某一年。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="book-8-ch2" data-id="book-8-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch2" />
+          <label class="chapter-title" for="check-book-8-ch2">第 2 章：资产负债表（上）：货币资金与经营相关资产（应收、预付、存货）的排雷</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、资产负债表的底层逻辑：钱从哪来，用到哪去？</h3>
+          <p>
+            资产负债表是企业在某一天（如 12 月 31 日）的财务快照，核心恒等式是 <code>资产 = 负债 + 所有者权益</code>。右边说明<strong>钱的来源</strong>（借来的叫负债，股东投的和自己赚的叫权益），左边说明<strong>钱的去处</strong>（变成了现金、存货、厂房还是别人打的欠条）。
+            唐朝把左侧资产按商业属性拆分为三大块：<strong>现金类资产、经营相关资产、生产相关资产</strong>。本章聚焦最容易藏雷的现金与经营相关资产。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心科目拆解、排雷指标与 A 股案例</h3>
+          <ul>
+            <li><strong>货币资金（重中之重）</strong>：绝不能只看资产负债表上的大数字！必须去附注看<strong>受限资金</strong>（被冻结、质押、保证金等不能随便动的钱）。
+              <br /><em>核心排雷指标</em>：① <strong>货币资金 &lt; 短期有息负债</strong>（短期借款 + 一年内到期的非流动负债），说明随时可能资金链断裂；② <strong>存贷双高</strong>：账上趴着上百亿现金，同时又高息借入大量债务，且利息收入远低于正常存款利率——A 股经典的<strong>康美药业（300 亿现金不翼而飞）</strong>与<strong>康得新（122 亿存款实为大股东联动账户质押）</strong>均死于此特征。</li>
+            <li><strong>应收票据与应收账款（检验行业地位的试金石）</strong>：
+              <br /><em>应收票据</em>分<strong>银行承兑汇票</strong>（银行兜底，接近现金）和<strong>商业承兑汇票</strong>（企业信用，可能变废纸，如恒大商票暴雷）。如果某年公司突然从只收银票变成收大量商票，说明产品滞销、被迫放宽信用。
+              <br /><em>应收账款</em>的核心排雷信号：① <strong>应收账款增速远高于营业收入增速</strong>（靠赊账冲业绩）；② <strong>应收账款占总资产比例过高</strong>（如超过 20%–30%）；③ <strong>账龄结构恶化</strong>（1 年以上甚至 3 年以上的欠款占比飙升，大概率收不回来）；④ 对比同行看坏账计提比例是否过于宽松。</li>
+            <li><strong>预付款项与其他应收款（大股东掏空重灾区）</strong>：
+              <br /><em>预付款项</em>正常企业占比很小，如果大幅暴增且长期挂账，很可能是通过“预付货款”名义把资金转移给关联方，或把费用隐藏在预付款里。
+              <br /><em>其他应收款</em>被称为<strong>“财务垃圾筐”</strong>（与主营业务无关的往来款）。好公司的其他应收款占总资产比例通常在 1%–3% 以内；如果金额巨大，极可能是大股东非经营性资金占用（掏空上市公司），直接避开。</li>
+            <li><strong>合同负债 / 预收款项（好生意的黄金徽章）</strong>：别人先打钱、公司后发货。像<strong>贵州茅台、海天味业、格力电器</strong>长期拥有巨额合同负债，说明产品极度抢手、话语权极强，而且合同负债是实打实的未来收入蓄水池。</li>
+            <li><strong>存货（造假与减值双高发区）</strong>：
+              <br /><em>排雷重点</em>：① <strong>存货增速远超营收增速</strong>且毛利率反常上升（可能虚构存货或把固定成本藏进存货里）；② <strong>存货跌价准备</strong>是否计提充分（科技电子、快消服装极易过时贬值，而高端白酒如茅台存货越放越值钱）；③ <strong>难以盘点的农林牧渔/水产存货</strong>——A 股著名的<strong>獐子岛“扇贝跑了”</strong>、<strong>蓝田股份</strong>高产水产品，本质都是因为活体存货审计师根本数不清。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：用“上下游占款能力”一眼看穿商业模式</h3>
+          <p>
+            把经营相关资产和负债放在一起对比，就能瞬间看出公司在产业链里是“大爷”还是“孙子”：
+            用 <code>(应付账款 + 应付票据 + 合同负债) − (应收账款 + 应收票据 + 预付款项)</code>。如果结果长期为<strong>正数</strong>，说明公司能免费占用上游供应商和下游经销商的钱来做生意（OPM 策略，如茅台、海天、格力）；如果长期为大额<strong>负数</strong>，说明公司两头受气，全靠自己垫资维持运转，生意极其辛苦。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “货币资金要防‘假的’，应收账款要防‘赖的’，存货要防‘烂的’，其他应收款要防‘偷的’。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先算利息收益率验真现金</strong>：用利润表里的“利息收入”除以资产负债表上的“期初期末平均货币资金”，如果算出来年化收益率远低于 1%（正常活期+定期混合一般在 1.5%–2.5% 左右），同时公司还有大量有息负债，立刻警惕“假现金”。</li>
+            <li><strong>盯紧“应收+存货”双指标</strong>：当一家公司营收增长 10%，但应收账款暴涨 50% 或存货暴涨 60% 时，别被利润增长蒙蔽，这往往是业绩见顶或提前透支渠道的预警。</li>
+            <li><strong>避开“垃圾筐”过大的公司</strong>：凡是“其他应收款”占总资产超过 5% 且说不清具体欠款对象的，直接排除，不赌人品。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="book-8-ch3" data-id="book-8-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch3" />
+          <label class="chapter-title" for="check-book-8-ch3">第 3 章：资产负债表（下）：生产相关资产（固定资产、在建工程、商誉）与负债权益结构</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、生产相关资产：区分“轻资产印钞机”与“重资产苦生意”</h3>
+          <p>
+            经营相关资产反映日常买卖流转，而<strong>固定资产、在建工程、无形资产、商誉</strong>则代表企业的生产底盘与扩张野心。看这部分资产，核心是判断：<strong>公司赚钱需不需要不停砸钱买设备建厂房？有没有通过会计手段把费用藏在资产里？</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心科目拆解、排雷指标与 A 股案例</h3>
+          <ul>
+            <li><strong>固定资产与折旧政策</strong>：
+              <br /><em>商业视角</em>：固定资产占总资产比例极高（如航空、钢铁、光伏、 panel 面板）属于<strong>重资产模式</strong>，赚来的钱必须不断投入更新换代，稍有产能过剩就会巨亏；而像茅台、软件服务类企业，固定资产占比低、维护成本小，现金能大量分给股东。
+              <br /><em>排雷技巧</em>：关注<strong>折旧年限</strong>！好公司往往采取激进折旧（如 5 年折完，前期利润显得低，后期全是纯利）；烂公司喜欢突然<strong>延长折旧年限</strong>（比如把机器从 10 年改为 15 年），瞬间就能凭空“变”出几个亿净利润，实则毫无现金流入。</li>
+            <li><strong>在建工程（藏匿费用与利息的避风港）</strong>：
+              <br />按会计准则，在建工程在转入固定资产之前<strong>不需要计提折旧</strong>，而且为建工程借的钱产生的利息还可以<strong>资本化</strong>（计入工程成本，不扣减当期利润）。
+              <br /><em>核心排雷信号</em>：如果一个在建工程完工进度常年停留在 90%–99% 却迟迟不转固，或者金额异常庞大且工期一再推迟，极可能是公司在刻意躲避折旧和利息费用，甚至借基建工程名义虚增资产套取资金。</li>
+            <li><strong>无形资产与研发费用资本化</strong>：
+              <br />研发支出分为“费用化”（直接扣除当期利润，稳健）和“资本化”（计入开发支出/无形资产，美化当期利润）。<strong>A 股经典案例是乐视网</strong>：当年将极高比例的研发和版权支出资本化，表面连年盈利，实则现金流早已枯竭。反观华为、海康威视、恒瑞医药（历史上极度稳健）则习惯高比例甚至 100% 费用化。</li>
+            <li><strong>商誉（A 股并购狂潮后的定时炸弹）</strong>：
+              <br />商誉是高溢价并购的产物（<code>商誉 = 收购价 − 被收购方净资产公允价值</code>）。它<strong>不摊销，只在每年年底做减值测试</strong>。一旦被收购标的业绩不达标，商誉减值会直接炸穿利润表。
+              <br /><em>排雷红线</em>：<strong>商誉占净资产比例超过 20%–30%</strong> 就要高度警惕。2018 年 A 股商誉大爆雷（如<strong>天神娱乐</strong>一年巨亏 70 多亿，几乎全因商誉减值），让无数只看低市盈率的投资者血本无归。</li>
+            <li><strong>负债与所有者权益结构（看清真债务）</strong>：
+              <br />负债要严格区分<strong>无息经营负债</strong>（应付账款、合同负债——越多往往说明行业地位越强）和<strong>有息金融负债</strong>（短期借款、长期借款、应付债券、一年内到期非流动负债——需要还本付息，才是真正能压垮公司的债务）。
+              <br /><em>关键指标</em>：不要只看笼统的“资产负债率”，更要看<strong>有息负债率 = 有息负债 ÷ 总资产</strong>，以及<strong>货币资金 ÷ 短期有息负债</strong>（最好大于 1）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：净资产里的“未分配利润”全是现金吗？</h3>
+          <p>
+            所有者权益包括实收资本（股本）、资本公积、盈余公积和未分配利润。新手常误以为“未分配利润有 100 亿，说明公司账上有 100 亿现金可以分红”。大错特错！<strong>未分配利润只是历史上累计赚过但没分掉的账面利润总和</strong>，这些钱早就被拿去盖厂房、买设备、囤存货甚至变成别人没还的应收账款了。能不能真分红，还得回头看左侧的<strong>货币资金</strong>和现金流。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “轻资产公司赚的是真金白银，重资产公司赚的往往是一堆几年后就会过时的破铜烂铁；而高商誉公司，头顶上随时悬着一把不知道什么时候落下的达摩克利斯之剑。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“在建工程 + 固定资产”合起来看</strong>：观察公司是不是刚经历一轮天量扩产，一旦大规模在建工程转固，次年折旧暴增往往会引发利润大幅滑坡。</li>
+            <li><strong>商誉雷区一律绕道</strong>：对普通投资者而言，遇到商誉占净资产超过 30%、且过去几年靠频繁跨界并购做大利润的公司，直接排除是最省心的风控。</li>
+            <li><strong>用“有息负债”重估企业安全性</strong>：看到资产负债率 60% 别急着吓跑（比如格力、茅台子公司或优秀零售企业有很多无息预收/应付款），先剥离无息负债，算出真正的有息负债压力。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="book-8-ch4" data-id="book-8-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch4" />
+          <label class="chapter-title" for="check-book-8-ch4">第 4 章：利润表：营业收入、毛利率、四费率、营业利润与利润含金量</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、利润表的本质：一家公司的年度成绩单（也是最容易美颜的报表）</h3>
+          <p>
+            如果说资产负债表是“家底快照”，利润表就是记录一段时间内（一年或一季）公司经营成果的“录像带”。它的主线非常简单：<code>营业收入 − 营业成本 = 毛利润</code>；毛利润再减去税金、四项期间费用等，得到<code>营业利润</code>；加上营业外收支、减去所得税，就是最终的<code>净利润</code>。
+            正因为市场最关注净利润，<strong>利润表也是上市公司粉饰、注水最严重的重灾区</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心科目拆解、排雷指标与 A 股案例</h3>
+          <ul>
+            <li><strong>营业收入（增长的源头与真伪）</strong>：
+              <br />收入增长有三种来源：<strong>潜在需求增长、市场份额扩大、价格提升</strong>。最优质的是“量价齐升”，最危险的是靠放宽赊销、向渠道压货换来的虚假增长。
+              <br /><em>核心检验指标</em>：用现金流量表的<strong>“销售商品、提供劳务收到的现金” ÷ 营业收入</strong>（简称<strong>收现比</strong>）。考虑增值税影响，健康企业的收现比通常应<strong>大于等于 1</strong>（理想在 1.13 左右）；如果长期低于 0.8，说明大量收入只是白条，没有收回真钱。</li>
+            <li><strong>毛利率（产品竞争力的第一体温计）</strong>：
+              <br />公式：<code>毛利率 = (营业收入 − 营业成本) ÷ 营业收入</code>。
+              <br />唐朝建议重点关注<strong>毛利率高于 40%</strong> 的行业或企业（如高端白酒茅台长期超 90%、优质调味品海天长期 35%–45%、高端医疗器械迈瑞医疗超 60%）。高毛利率意味着产品有护城河、容错空间大；如果一家公司毛利率突然远超同行却说不出技术或品牌优势，往往隐藏着造假（如当年<strong>银广夏、蓝田股份</strong>的离奇高毛利）。</li>
+            <li><strong>四项期间费用与费用率（管理效率的照妖镜）</strong>：
+              <br />包括<strong>销售费用、管理费用、研发费用、财务费用</strong>。
+              <br /><em>销售费用</em>：过高（如某些仿制药、保健品、网红消费品销售费用率超 40%–50%）说明产品本身缺乏自然复购，全靠砸广告或高回扣硬推。
+              <br /><em>管理费用</em>：应与营收同步或增速慢于营收；若营收下滑而管理费用飙升，说明内部臃肿、管理失控。
+              <br /><em>财务费用</em>：正数代表净利息支出，<strong>负数代表净利息收入</strong>（说明公司现金极其充裕，利息收入覆盖了全部利息支出，是极佳的财务特征）。
+              <br /><em>研发费用</em>：科技、医药企业核心看研发投入占比及是否稳健费用化；传统消费品则无需盲目追求高研发。
+              <br /><em>黄金标尺</em>：观察<strong>费用率 ÷ 毛利率</strong>（即期间费用吃掉了多少毛利）。唐朝指出，优秀企业的期间费用占毛利润的比例通常控制在 <strong>30% 以内</strong>，超过 70% 的企业大多盈利艰难。</li>
+            <li><strong>营业利润率与扣非净利润（剥离一次性干扰）</strong>：
+              <br /><strong>营业利润率 = 营业利润 ÷ 营业收入</strong>，是衡量主业赚钱能力最核心的指标。看利润一定要对比<strong>归母净利润</strong>和<strong>扣除非经常性损益后的净利润（扣非净利润）</strong>。如果一家公司全靠卖房、卖股权、政府补贴或炒股撑起净利润，扣非后连年亏损，这种利润完全不可持续。</li>
+            <li><strong>净利润含金量（净现比）</strong>：
+              <br />公式：<code>净现比 = 经营活动产生的现金流量净额 ÷ 净利润</code>。
+              <br /><strong>连续多年净现比大于 1</strong>，说明账上赚的每一块钱利润，最终都变成了真金白银流进公司口袋；如果连续多年净现比远小于 1，说明利润全是“纸面富贵”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：为什么“归母净利润”比“净利润”更重要？</h3>
+          <p>
+            在合并利润表里，净利润分为<strong>归属于母公司所有者的净利润（归母净利润）</strong>和<strong>少数股东损益</strong>。作为上市公司股东，我们只享有归母净利润。如果某家公司“少数股东损益”占比极高，甚至出现“母公司亏钱、少数股东大赚”的怪象，极可能是优质资产都在非全资子公司里，或者存在通过“明股实债”掩盖债务的猫腻。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “没有现金流支撑的净利润，就像没有地基的摩天大楼。看利润表，永远要一手抓毛利率和费用率，一手抓收现比和净现比。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先看扣非，再看归母</strong>：打开利润表，第一眼先查“扣非净利润”和它的历史增速，把靠卖资产、拿补贴装出来的“假业绩”一眼筛掉。</li>
+            <li><strong>牢记两个“大于 1”铁律</strong>：长期跟踪一家公司，看它过去 3–5 年的<strong>累计收现比</strong>和<strong>累计净现比</strong>是否都大于 1，这能帮你在 A 股避开 80% 以上的利润注水公司。</li>
+            <li><strong>警惕费用率异常骤降</strong>：有时利润大涨并不是生意变好，而是管理层为了做业绩临时砍掉研发、削减广告投放或裁员，这种“杀鸡取卵”式的省钱往往会在次年反噬营收。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="book-8-ch5" data-id="book-8-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch5" />
+          <label class="chapter-title" for="check-book-8-ch5">第 5 章：现金流量表：经营/投资/筹资三类现金流与八种肖像画法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、现金流量表的地位：企业的“血液体检报告”</h3>
+          <p>
+            一家公司账面亏损几年可能不会倒闭，但只要<strong>现金流断裂一天就可能破产</strong>。现金流量表严格按<strong>收付实现制</strong>记录每一笔真金白银的进出，分为三大板块：
+            <strong>经营活动现金流（造血）</strong>、<strong>投资活动现金流（花钱扩张或理财）</strong>、<strong>筹资活动现金流（借钱、发股或还债分红）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、三类现金流核心拆解与自由现金流</h3>
+          <ul>
+            <li><strong>经营活动现金流量净额（核心造血能力）</strong>：
+              <br />必须长期为正，且最好<strong>大于净利润</strong>（净现比 &gt; 1），同时应能覆盖“购建固定资产、无形资产和其他长期资产支付的现金”（即资本开支）。如果经营现金流长期为负，哪怕利润表再漂亮，也极可能是庞氏运转。</li>
+            <li><strong>投资活动现金流量净额（看清扩张方向）</strong>：
+              <br />投资现金流为<strong>负</strong>往往是好事（说明公司在买设备、建新厂房、扩大再生产，但前提是投向主业而非盲目跨界）；如果投资现金流常年为<strong>正</strong>，要警惕是不是在靠变卖家产、卖厂房苟延残喘（除非是大量理财产品到期收回）。</li>
+            <li><strong>筹资活动现金流量净额（看清是回馈股东还是伸手圈钱）</strong>：
+              <br />筹资现金流为<strong>负</strong>通常代表公司在<strong>还债、分红、回购股票</strong>，是成熟优质企业的典型特征；如果常年为大额<strong>正数</strong>（不停定增、发债、借钱），说明公司自身造血不足，是个无底洞“抽水机”。</li>
+            <li><strong>自由现金流（巴菲特最看重的指标）</strong>：
+              <br />简化算法：<code>自由现金流 ≈ 经营活动现金流量净额 − 购建固定资产等长期资产支付的现金（资本开支）</code>。这是企业在不损害现有竞争力的前提下，<strong>真正可以自由支配、分给股东的真钱</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典工具：现金流“八种企业肖像画法”</h3>
+          <p>把经营（造血）、投资（扩张）、筹资（融资/分红）三类现金流的正负号排列组合，可以精准勾勒出企业所处的生命周期与健康状态：</p>
+          <ul>
+            <li><strong>【+ + +】妖精型</strong>：三项全正，既能赚钱、又在变卖资产、还在拼命借钱，账上攒满现金，要么憋大招准备超级并购，要么存在严重异常，需高度观察。</li>
+            <li><strong>【+ + −】老母鸡型（成熟收获期）</strong>：经营大赚、投资收缩或收回理财、筹资大笔分红还债。现金充裕、分红丰厚，但如果完全停止主业投入，也需警惕增长停滞。</li>
+            <li><strong>【+ − +】蛮牛型（高速扩张期）</strong>：主业造血不错，但公司野心更大，不仅把赚的钱全投出去扩产，还借钱/增发加码投资。需紧盯扩产项目的回报率，成则行业巨头，败则债务危机。</li>
+            <li><strong>【+ − −】奶牛型（最理想的价值投资标的！）</strong>：主业源源不断赚回巨额现金（+），用自有资金稳步投入主业升级（−），剩下的钱还能大方还债并高比例分红（−）。<strong>贵州茅台、海天味业、格力电器</strong>在其黄金期均是典型的“+ − −”奶牛肖像。</li>
+            <li><strong>【− + +】骗吃骗喝型</strong>：主业不赚钱甚至亏现金（−），全靠变卖家产（+）和不停借钱圈钱（+）度日，典型垃圾股特征，坚决远离。</li>
+            <li><strong>【− + −】混吃等死型</strong>：主业失血（−），靠变卖资产（+）来勉强还债（−），坐吃山空，离退市不远。</li>
+            <li><strong>【− − +】赌徒型（初创或豪赌期）</strong>：主业还没造血（−），却还在疯狂烧钱投资（−），全靠外部融资续命（+）。风险极高，普通投资者极难驾驭。</li>
+            <li><strong>【− − −】大出血型</strong>：主业亏钱、还在投资、同时被债主逼着还钱，资金链随时断裂，极度危险。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “利润表是面子，资产负债表是里子，现金流量表是日子。能长期保持‘经营为正、投资为负、筹资为负’的奶牛型企业，才是普通人安心睡觉的摇钱树。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给每家备选公司画一张“五年现金流肖像”</strong>：把过去 5 年的三类现金流正负号列成表格，优先锁定长期稳定在 <strong>“+ − −”奶牛型</strong> 或 <strong>“+ + −”老母鸡型</strong> 的公司。</li>
+            <li><strong>警惕“经营现金流持续为负”的高成长故事</strong>：不管券商研报把故事讲得多动听，只要主业连续三年以上赚不到真现金，就不要用真金白银去赌。</li>
+            <li><strong>用自由现金流检验分红真实性</strong>：好公司的分红来自源源不断的自由现金流；如果一家公司自由现金流为负却借钱高分红，往往是为了大股东套现，不可持续。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="book-8-ch6" data-id="book-8-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch6" />
+          <label class="chapter-title" for="check-book-8-ch6">第 6 章：财报综合分析与杜邦分析（ROE、净利率、周转率、杠杆）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么巴菲特最看重 ROE（净资产收益率）？</h3>
+          <p>
+            查理·芒格曾说：“<strong>长期来看，一只股票的收益率几乎等于这家企业的净资产收益率（ROE）</strong>。”
+            ROE 的公式是 <code>ROE = 净利润 ÷ 净资产</code>，衡量的是<strong>股东每投入 100 元净资产，一年能赚回多少净利润</strong>。唐朝指出，长期保持 <strong>ROE 在 15%–20% 以上</strong>的公司，往往具备显著的竞争优势。
+            但只看 ROE 的高低还不够——同样是 20% 的 ROE，赚钱的路径可能天差地别，这就需要财务分析皇冠上的明珠：<strong>杜邦分析法</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、杜邦分析公式：一眼看穿生意的三种赚钱基因</h3>
+          <p>
+            杜邦分析把 ROE 拆解为三个核心因子的乘积：
+            <code>ROE = 销售净利率 × 总资产周转率 × 权益乘数（财务杠杆）</code>
+          </p>
+          <ul>
+            <li><strong>模式一：高净利率（茅台模式 / 奢侈品与强品牌模式）</strong>：
+              <br />核心靠<strong>产品极强溢价与厚利润</strong>赚钱（例如贵州茅台净利率长期高达 50% 左右，哪怕存货周转慢、几乎不加杠杆，ROE 依然轻松超过 25%–30%）。这种模式护城河最深、抗风险能力最强，是价值投资者的最爱。</li>
+            <li><strong>模式二：高周转率（沃尔玛/好市多/拼多多模式）</strong>：
+              <br />核心靠<strong>薄利多销、极致的运营与供应链效率</strong>赚钱（例如大型商超净利率只有 2%–3%，但货架商品一年周转七八次，照样能做出 20% 以上的 ROE）。这种模式极其考验管理层的精细化运营能力，一旦管理松懈极易被竞争对手抢走份额。</li>
+            <li><strong>模式三：高杠杆（银行/保险/传统房地产模式）</strong>：
+              <br />核心靠<strong>借别人的钱放大收益</strong>（权益乘数 = 总资产 ÷ 净资产；如银行权益乘数常在 10 倍以上，净利率虽高但资产周转极慢，全靠杠杆撑起 ROE）。这种模式风险最高，顺风时暴利，逆风时一旦流动性收紧或资产贬值，极易引发系统性崩盘（如恒大等高杠杆房企）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：防范“高 ROE 陷阱”</h3>
+          <ul>
+            <li><strong>警惕靠疯狂加杠杆堆出来的伪高 ROE</strong>：如果一家制造业公司净利率下滑、周转率变慢，全靠把资产负债率推高到 80% 才勉强维持 15% 的 ROE，这是极度危险的信号，此时应结合 <strong>ROA（总资产收益率 = 净利润 ÷ 总资产）</strong> 和 <strong>ROIC（投入资本回报率）</strong> 一起看，剥离杠杆干扰。</li>
+            <li><strong>警惕周期顶部的昙花一现</strong>：煤炭、钢铁、航运、猪周期等强周期行业，在景气最高点时 ROE 可能飙到 30%–50%，此时市盈率极低，但恰恰是<strong>最危险的买点</strong>；必须拉长看 <strong>5–10 年的完整周期平均 ROE</strong>。</li>
+            <li><strong>警惕“低净资产分母”幻觉</strong>：有些公司连续亏损或巨额分红/商誉减值把净资产亏薄了，某一年稍微赚点钱，算出来的 ROE 就会奇高无比。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “同样是 20% 的 ROE，靠厚利润赚来的最从容，靠快周转赚来的最辛苦，靠高杠杆赌出来的最危险。杜邦分析就是帮你分清，企业到底是在靠本事赚钱，还是在刀尖上舔血。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“5 年 ROE &gt; 15%”做初筛漏斗</strong>：在选股软件里筛选连续 5 年扣非 ROE 均大于 15% 且有息负债率低于 30% 的公司，能直接把 A 股 90% 以上的平庸公司过滤掉。</li>
+            <li><strong>对比同行找差异</strong>：做杜邦拆解时不要孤立看一家公司，把行业前三名并排对比——谁的净利率高？谁的周转快？谁的杠杆低？高下立判。</li>
+            <li><strong>优先选择“高净利率 + 低杠杆”组合</strong>：普通投资者缺乏对宏观周期和信贷风险的精准把控，选择低杠杆、高净利率的消费或垄断型龙头，容错率远高于高杠杆金融与周期股。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 7 章 -->
+      <article class="chapter-card" id="book-8-ch7" data-id="book-8-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch7" />
+          <label class="chapter-title" for="check-book-8-ch7">第 7 章：所有者权益变动表与财报附注</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、最常被忽略的第四张表：所有者权益变动表</h3>
+          <p>
+            很多新手只看三大表，直接跳过<strong>所有者权益变动表</strong>。其实这张表专门记录<strong>“股东的家底（净资产）这一年是怎么变多或变少的”</strong>。
+            净资产增加有两种完全不同的来源：一种是<strong>靠自己赚来的</strong>（净利润留存），另一种是<strong>向股东伸手要来的</strong>（定向增发、配股、IPO 融资）。同样是净资产翻倍，前者让你致富，后者可能一直在稀释你的股权。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、财报附注：魔鬼与宝藏都藏在细节里</h3>
+          <p>一份完整的年报动辄两三百页，三大表只占不到 10 页，剩下的核心干货几乎全在<strong>财务报表附注</strong>和<strong>管理层讨论与分析（MD&amp;A）</strong>里。唐朝强调，<strong>不看附注就等于没读财报</strong>，重点要翻查以下 6 处：</p>
+          <ul>
+            <li><strong>会计政策与会计估计变更</strong>：公司有没有偷偷修改折旧年限、坏账计提比例、存货计价方法或收入确认标准？任何让利润突然变好看的会计变更，都要打上一个大大的问号。</li>
+            <li><strong>重要科目的明细拆分</strong>：
+              <br />① <em>货币资金明细</em>：看有多少受限资金、多少存在财务公司或境外；
+              <br />② <em>应收账款账龄与前五大欠款方</em>：看是不是集中在某几个关联方或濒临破产的客户手里；
+              <br />③ <em>存货明细</em>：区分原材料、在产品、库存商品，如果原材料和在产品猛增而产成品少，往往说明订单火爆在加紧备货；反之产成品堆积如山，则是滞销预警。</li>
+            <li><strong>主营业务分产品、分地区构成</strong>：看公司到底靠哪款产品赚钱、哪块业务毛利率最高、哪个区域在增长，避免被模糊的合并总营收误导。</li>
+            <li><strong>前五大客户与前五大供应商</strong>：如果单一客户占比过高（如超过 30%–50%），说明公司命脉被别人捏在手里（如部分果链企业）；如果大客户或大供应商频频更换、甚至查无此人或与大股东存在隐蔽关联，极可能是虚构交易。</li>
+            <li><strong>关联方及关联交易</strong>：大股东有没有把劣质资产高价卖给上市公司？有没有用低价把上市公司产品卖给自己的私人公司？关联交易占比过大且定价不透明的公司，直接拉黑。</li>
+            <li><strong>承诺、或有事项与对外担保</strong>：藏在资产负债表之外的“表外炸弹”——比如为大股东或第三方提供巨额连带责任担保、未决重大诉讼、大股东高比例股权质押（质押率超 70% 极易引发爆仓和掏空动机）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：从“母公司报表”与“分红记录”看管理层人品</h3>
+          <p>
+            通过权益变动表与附注，还能检验管理层是否厚道：一家常年高比例现金分红、极少伸手向市场增发圈钱、实控人不搞花哨减持和质押的公司（如福耀玻璃、贵州茅台、长江电力），管理层大概率把小股东当成合伙人；反之，常年“铁公鸡”不分红却频繁定增圈钱的公司，本质上是把股市当提款机。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “三大报表只是财报的目录，附注才是真正的正文。所有精心伪装的财务地雷，最终都会在附注的字里行间露出马脚。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学会用 Ctrl+F 精准查附注</strong>：拿到 200 页的年报 PDF 不用逐字通读，直接搜索关键词：<code>受限</code>、<code>关联交易</code>、<code>担保</code>、<code>质押</code>、<code>诉讼</code>、<code>会计估计变更</code>、<code>商誉</code>，10 分钟就能完成深度扫雷。</li>
+            <li><strong>查一下“历史融资分红比”</strong>：在行情软件里看这家公司上市以来累计从股市圈了多少钱（IPO+定增+配股），又累计分红了多少钱。累计分红远大于累计融资的公司，通常质地极佳。</li>
+            <li><strong>警惕“管理层讨论”里的空话与推诿</strong>：对比过去三年的年报，看看管理层三年前吹过的牛（战略目标、产能规划）今天兑现了没有；如果年年找宏观环境当借口、从不反思自身，果断远离。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 章 -->
+      <article class="chapter-card" id="book-8-ch8" data-id="book-8-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch8" />
+          <label class="chapter-title" for="check-book-8-ch8">第 8 章：财报排雷与财务造假常见套路（存贷双高、虚增收入、藏匿费用等）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、财务造假的底层逻辑：造假永远逃不过“会计恒等式”</h3>
+          <p>
+            很多投资者害怕财报造假，觉得“既然能造假，那看财报还有什么用？”唐朝给出了极富洞见的答案：<strong>造假就像按葫芦浮起瓢，因为复式记账法和三张表互相勾稽，虚增了利润，就必然要在资产负债表的某个地方塞进“假资产”！</strong>
+            只要你懂得顺藤摸瓜去查那些莫名其妙膨胀的资产科目，绝大多数造假都会原形毕露。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、A 股六大经典财务造假与操纵套路拆解</h3>
+          <ul>
+            <li><strong>套路一：存贷双高（虚增货币资金）</strong>
+              <br /><em>手法</em>：账面上虚构巨额现金以掩盖造假虚增的利润，或现金已被大股东秘密质押/挪用，但日常经营没钱用，只能去银行高息借贷或发债。
+              <br /><em>照妖镜</em>：货币资金巨大 + 有息负债巨大 + 利息收入极低（年化不足 1%） + 利息支出极高。典型案例：<strong>康美药业、康得新、东旭光电</strong>。</li>
+            <li><strong>套路二：虚增收入与提前确认收入（塞进应收或预付）</strong>
+              <br /><em>手法</em>：向经销商强行压货、签订附带退货条款的“阴阳合同”、或者通过隐蔽关联方“左手倒右手”空转交易。
+              <br /><em>照妖镜</em>：营收暴涨，但<strong>应收账款增速远超营收</strong>、<strong>收现比远小于 1</strong>、或者通过“预付款项”把钱打出去再绕一圈当成销售回款转回来（资金闭环造假）。</li>
+            <li><strong>套路三：藏匿费用与成本（费用资本化、调节存货）</strong>
+              <br /><em>手法</em>：把本该计入当期的研发费用资本化为无形资产；把日常开支和利息藏进迟迟不转固的“在建工程”；或者故意少结转成本，让<strong>存货异常膨胀</strong>的同时毛利率离奇攀升。
+              <br /><em>照妖镜</em>：毛利率莫名远超行业龙头、研发资本化率远高于同行、在建工程长期挂账不转固、存货周转天数持续拉长。</li>
+            <li><strong>套路四：洗大澡（Big Bath）与跨期调节利润</strong>
+              <br /><em>手法</em>：趁着某一年业绩注定亏损或换新领导，故意把未来几年的存货跌价、坏账、商誉减值一次性全部计提，制造“巨亏”；等第二年轻装上阵，把之前多提的准备转回或享受低基数，制造“业绩反转大暴增”的假象来配合炒作或股权激励。</li>
+            <li><strong>套路五：体外循环与“大股东输血”</strong>
+              <br /><em>手法</em>：大股东或关联方在上市公司体外承担高额成本和费用（如替上市公司发工资、付广告费），或者高价采购上市公司产品，人为做高上市公司利润，待高位减持套现后一地鸡毛。</li>
+            <li><strong>套路六：难以核查的海外业务与生物性资产</strong>
+              <br /><em>手法</em>：历史上如<strong>银广夏</strong>（虚构德国出口萃取业务）、<strong>绿大地/獐子岛</strong>（苗木、水产存货难以清点）、<strong>瑞幸咖啡</strong>（海量小额个人现金/电子交易造假）。审计师难以跨境或下海盘点，成为造假重灾区。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：除了数字，还要看“非财务排雷信号”</h3>
+          <p>
+            财务造假往往伴随着明显的行为异常：① <strong>财务总监（CFO）或审计机构频繁辞职更换</strong>；② <strong>大股东高比例股权质押 + 疯狂减持套现</strong>；③ <strong>一边号称账上有几十亿现金，一边却发高息债券、甚至连几千万的员工工资或供应商货款都拖欠</strong>；④ <strong>经常改名蹭热点、频繁跨界并购</strong>（比如做餐饮的突然去买游戏公司或 AI 算力）。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “事出反常必有妖。投资不是破案比赛，你不需要拿到铁证去起诉它；只要一家公司的财报让你觉得‘哪里不对劲’，直接把它划掉，你就已经赢了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“造假体检表”贴在桌前</strong>：买任何个股前，花 5 分钟过一遍六大红线——存贷双高、应收/存货暴增、高商誉、长期净现比 &lt; 1、高比例大股东质押、非标审计意见，触碰任意一条直接放弃。</li>
+            <li><strong>远离“人迹罕至”的难盘点行业</strong>：农林牧渔、海外占比极高且无知名品牌背书的冷门外贸、高度依赖单一政府项目的工程类公司，对普通人而言排雷难度太大，尽量少碰。</li>
+            <li><strong>永远相信“现金比利润诚实，分红比故事诚实”</strong>：能连续十年拿出真金白银高比例分红的公司，几乎不可能靠长期虚构现金造假维持下去。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 章 -->
+      <article class="chapter-card" id="book-8-ch9" data-id="book-8-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-8-ch9" />
+          <label class="chapter-title" for="check-book-8-ch9">第 9 章：贵州茅台等 A 股实战财报阅读步骤与估值框架</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、唐朝实战心法：如何用 30 分钟读懂一家 A 股公司的年报？</h3>
+          <p>
+            全书以<strong>贵州茅台</strong>为贯穿始终的标杆案例，演示了普通投资者拿到一份真实 A 股年报时的标准操作流。不需要从第一页傻傻读到最后一页，按以下<strong>五步实战法</strong>即可高效看透一家公司：
+          </p>
+          <ul>
+            <li><strong>第一步：3 分钟一票否决（排雷）</strong>：查重要提示、审计意见、高管异议、大股东质押与减持记录。</li>
+            <li><strong>第二步：5 分钟看商业模式（利润表 + 现金流）</strong>：看近 5 年营收与扣非净利增速、毛利率（是否 &gt; 40%）、期间费用占毛利比例、收现比与净现比（是否持续 &gt; 1），以及现金流肖像（是否为“+ − −”奶牛型）。</li>
+            <li><strong>第三步：10 分钟验资产含金量（资产负债表）</strong>：核对货币资金与有息负债（排除存贷双高）、应收账款/存货/合同负债（判断上下游话语权）、固定资产与在建工程（判断轻重资产）、商誉与其他应收款（排除隐藏雷区）。</li>
+            <li><strong>第四步：7 分钟做杜邦拆解与同行对比</strong>：算出近 5 年 ROE 并拆解为净利率、周转率、权益乘数，与行业老二、老三横向对比，搞清楚它的护城河到底来自品牌溢价、成本优势还是渠道垄断。</li>
+            <li><strong>第五步：5 分钟精读附注与 MD&amp;A</strong>：浏览主营业务拆分、管理层对行业竞争的判断、未来资本开支计划以及分红政策，验证数字背后的商业逻辑是否自洽。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、标杆案例拆解：为什么贵州茅台是教科书级“完美财报”？</h3>
+          <ul>
+            <li><strong>资产端极度干净</strong>：账上趴着上千亿真实货币资金（且几乎零有息负债，财务费用常年为大额负数），应收账款几乎为零（先款后货），存货（基酒）不仅不会跌价反而越陈越香，商誉几乎为零。</li>
+            <li><strong>负债端全是“好负债”</strong>：负债主力是经销商提前打款的<strong>合同负债</strong>和应交税费，没有还本付息的财务压力。</li>
+            <li><strong>利润与现金流高度匹配</strong>：毛利率长期稳居 90% 以上，净利率高达 50% 左右，收现比和净现比常年大于 1，属于极致的“+ − −”奶牛型印钞机，常年保持高比例现金分红。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、唐朝极简估值框架：好公司还要配好价格</h3>
+          <p>
+            读懂财报只是完成了“选好公司”的前半程，<strong>再好的公司买贵了也会亏钱</strong>。唐朝提出了一套非常接地气的极简估值法（核心前提：<strong>利润为真、可持续、且维持盈利不需要大量资本开支</strong>）：
+          </p>
+          <ul>
+            <li><strong>核心锚点——无风险收益率的倒数</strong>：以长期国债收益率或稳健理财收益率（约 3%–4%）为基准，其倒数约为 <strong>25–33 倍市盈率（PE）</strong>，这就是优质永续企业的合理估值中枢参考。</li>
+            <li><strong>“三年后 15–25 倍 PE 买点法”</strong>：估算一家符合上述三大前提的优质企业<strong>三年后的净利润</strong>，乘以合理估值倍数（如 25 倍 PE）得出三年后的合理市值；<strong>当今天的市值低于三年后合理市值的一半（即打 5 折，留足安全边际）时买入</strong>，或者当价格对应当年/未来合理 PE 跌至 15 倍甚至更低、而基本面未恶化时分批介入。</li>
+            <li><strong>明确卖出条件（三选一）</strong>：① <strong>基本面发生根本性恶化</strong>（护城河被破坏、财报出现不可逆转的败象）；② <strong>价格极度高估</strong>（例如市盈率飙升至 50 倍以上，透支了未来五到十年的业绩）；③ <strong>发现了确定性更高、性价比明显更好的替代标的</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “用财报排除烂公司，用商业常识选出好公司，用安全边际等来好价格。投资不需要高难度的微积分，只需要扎实的常识和极致的耐心。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>亲手抄一遍茅台和一家同行公司的财报</strong>：看十遍教程不如自己动手做一次。去巨潮资讯网下载贵州茅台最新年报，按本章的“五步实战法”把关键数据填进 Excel，你会瞬间打通任督二脉。</li>
+            <li><strong>建立自己的“优质公司观察池”</strong>：把通过财报体检的 10–20 家好公司放进自选股，算好各自的合理买点价格，平时耐心等待，绝不在市场狂热高估时追高。</li>
+            <li><strong>财报是起点，不是终点</strong>：财报记录的是企业的“过去”，而投资买的是企业的“未来”。读完财报后，一定要结合行业格局、消费者体验和护城河变化，持续跟踪验证你的投资逻辑。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–9 章，共 9 节） · 《手把手教你读财报》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

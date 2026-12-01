@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《投资的四大支柱》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">威廉·伯恩斯坦（William J. Bernstein） · The Four Pillars of Investing</div>
+      <h1>《投资的四大支柱》共读笔记</h1>
+      <p>全书核心：想在金融市场长期胜出，必须同时立稳“投资理论、投资历史、投资心理学、投资行业”四大支柱，再将它们整合成低成本、分散化、可长期坚持的资产配置策略。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 14 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 14 章：四大支柱 + 投资策略）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-5-ch1">第 1 章：没有冒险，就没有回报</a>
+        <a class="toc-link" href="#book-5-ch2">第 2 章：衡量野兽的尺寸（戈登公式）</a>
+        <a class="toc-link" href="#book-5-ch3">第 3 章：市场比你想象的更聪明</a>
+        <a class="toc-link" href="#book-5-ch4">第 4 章：完美的投资组合</a>
+        <a class="toc-link" href="#book-5-ch5">第 5 章：顶峰：泡沫的历史</a>
+        <a class="toc-link" href="#book-5-ch6">第 6 章：谷底：萧条的解剖</a>
+        <a class="toc-link" href="#book-5-ch7">第 7 章：行为失当（心理误区）</a>
+        <a class="toc-link" href="#book-5-ch8">第 8 章：行为矫正与自我疗愈</a>
+        <a class="toc-link" href="#book-5-ch9">第 9 章：你的经纪人不是你的朋友</a>
+        <a class="toc-link" href="#book-5-ch10">第 10 章：基金公司与财经媒体</a>
+        <a class="toc-link" href="#book-5-ch11">第 11 章：你需要多少钱？</a>
+        <a class="toc-link" href="#book-5-ch12">第 12 章：构建个人资产配置组合</a>
+        <a class="toc-link" href="#book-5-ch13">第 13 章：落地执行：启动定投</a>
+        <a class="toc-link" href="#book-5-ch14">第 14 章：保持航向与定期再平衡</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- ==================== 支柱一：投资理论（第 1–4 章） ==================== -->
+
+      <article class="chapter-card" id="book-5-ch1" data-id="book-5-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch1" />
+          <label class="chapter-title" for="check-book-5-ch1">第 1 章：没有冒险，就没有回报（支柱一：投资理论）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心历史数据：风险与收益是硬币的两面</h3>
+          <p>
+            神经科医生出身的威廉·伯恩斯坦在全书开篇就立下了投资界的第一条铁律：<strong>风险与预期收益密不可分，它们就像热力学定律一样不可违背。</strong>
+            他回溯了 1926 年至 2001 年美国各类主要资产的历史表现（伊博森数据）：
+          </p>
+          <ul>
+            <li><strong>美国短期国库券（近似现金）</strong>：年化名义回报约 <strong>3.8%</strong>，扣除约 3.1% 的通胀后，实际购买力几乎停滞不前，但几乎没有短期波动。</li>
+            <li><strong>美国长期政府债券</strong>：年化名义回报约 <strong>5.3%</strong>，波动显著大于国库券，在利率飙升或高通胀年代（如 1970 年代）实际购买力也会缩水。</li>
+            <li><strong>美国大盘股（标普 500）</strong>：年化名义回报约 <strong>10.7%</strong>，长期复利惊人，但代价是频繁的熊市腰斩（例如 1929–1932 年暴跌超过 80%）。</li>
+            <li><strong>美国小盘股</strong>：年化名义回报高达约 <strong>12.5%</strong>，是长期回报最高的资产类别，但短期剧烈回撤与煎熬程度也最残酷。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么高风险必然伴随高预期收益？</h3>
+          <ul>
+            <li><strong>市场定价机制决定了“没有免费的高回报”</strong>：如果一种资产既像现金一样安全、又能稳定提供每年 12% 的回报，全世界所有资金都会瞬间冲进去抢购，把它价格买到极高——而买入价格一高，它未来的预期收益率就会立刻被压低到和现金差不多。</li>
+            <li><strong>你赚到的“风险溢价”，本质上是忍受煎熬的补偿</strong>：股票之所以长期比国债多赚 4%–6%（股权风险溢价），不是因为股票本身有魔法，而是因为在经济危机、战争和暴跌时，股票会让你寝食难安，你必须获得额外回报才愿意持有它。</li>
+            <li><strong>区分“短期风险（波动）”与“长期风险（购买力缩水）”</strong>：把钱全放银行活期或货币基金看似“零风险”，但在 20–30 年的维度下，通货膨胀会悄无声息地吃掉你一半以上的购买力——对长期资金而言，过度保守反而是最大的风险。</li>
+            <li><strong>“无风险高收益”只有两种可能</strong>：要么是隐藏了尚未爆发的尾部风险（如高息垃圾债、爆雷的 P2P/理财产品），要么干脆就是骗局。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资的世界里有一条不可撼动的铁律：高收益只能用高风险去换取；如果你想追求绝对的安全，就必须接受极低的回报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“风险收益对等”刻成反诈防火墙</strong>：今后只要看到任何宣称“保本保息、年化 10% 以上”的产品，不需要研究细节，直接判定为高风险陷阱或骗局。</li>
+            <li><strong>用“资金使用期限”匹配资产风险</strong>：1–3 年内要花的钱（买房首付、应急金）老老实实买国债、货基或定存；10 年以上不用的退休/教育金，必须配置相当比例的股票类资产对抗通胀。</li>
+            <li><strong>提前把波动写进预期</strong>：享受股票 8%–10% 的长期年化回报，前提是你在心理上已经签字同意“每隔几年账户就会浮亏 30%–50%”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch2" data-id="book-5-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch2" />
+          <label class="chapter-title" for="check-book-5-ch2">第 2 章：衡量野兽的尺寸（资产定价与戈登公式）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心公式直觉：贴现现金流（DCF）与戈登公式</h3>
+          <p>
+            金融资产到底值多少钱？伯恩斯坦搬出了现代估值理论的基石——欧文·费雪与约翰·伯尔·威廉姆斯（John Burr Williams）的<strong>未来现金流折现模型</strong>：任何资产的内在价值，等于它未来能带给你的所有现金流（债券利息、股票股息、房产租金）折算到今天的现值之和。
+          </p>
+          <p>
+            为了把复杂的数学变成普通人也能心算的武器，伯恩斯坦重点介绍了极简却威力惊人的<strong>戈登公式（Gordon Equation）</strong>：
+          </p>
+          <ul>
+            <li><strong>股票长期期望收益率 ≈ 当前股息率（Dividend Yield） + 股息/盈利长期增长率（Growth Rate）</strong></li>
+            <li><strong>举个直观例子</strong>：假设当前美股整体股息率是 <strong>2%</strong>，企业长期名义盈利与股息增速约 <strong>5%</strong>（大致跟随名义 GDP 增速），那么你在当前价格买入，未来几十年的合理年化名义回报大约就是 <strong>2% + 5% = 7%</strong>。</li>
+            <li>如果市场进入疯狂牛市，股价暴涨一倍，股息率被压低到 <strong>1%</strong>，而企业长期增长率依然是 5%，那么未来长期预期回报就会立刻掉到 <strong>6%</strong>（如果估值还要均值回归，实际回报会更惨）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：市场定价如何运转？价值股为何往往跑赢成长股？</h3>
+          <ul>
+            <li><strong>贴现率（Discount Rate）就是市场要求的风险回报</strong>：当人们对经济充满恐惧、不愿买股票时，市场会要求极高的贴现率，从而把股价砸得很低——此时买入的股息率极高，未来回报也最高；反之，当人人乐观时，贴现率被压得很低，股价贵得离谱，未来回报反而平庸。</li>
+            <li><strong>“好公司”不等于“好股票”</strong>：成长型明星公司（高市盈率、低股息率）人人皆知它前景好，市场早就在高股价里提前透支了未来 10 年的增长；而看起来平庸、甚至遭遇短期困境的<strong>价值股</strong>（低市盈率、低市净率、高股息率），因为市场定价极度悲观、贴现率极高，只要没倒闭，长期整体回报往往跑赢成长股。</li>
+            <li><strong>高通胀如何杀伤资产估值</strong>：通胀会抬高无风险利率与贴现率，对“久期长、现金流在遥远未来”的高估值成长股和长期国债杀伤力最大。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资回报的本质并非来自‘买到伟大的公司’，而是来自‘以低于其未来现金流折现值的价格买入资产’。用戈登公式算一算，你就能看穿大多数华尔街的乐观童话。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用戈登公式给市场做“体温计”</strong>：投资宽基指数前，看一眼指数的股息率和过去 10 年平均盈利增速，就能粗略算出未来 10 年的合理预期回报，避免在股息率极低、泡沫冲天时怀揣“年化 15%”的幻想入场。</li>
+            <li><strong>不要把“喜欢这家公司的产品”等同于“买入它的股票”</strong>：伟大的科技公司如果估值贵到天上，照样可能让你套牢十年；平庸但便宜的价值股指数，反而可能带来惊喜。</li>
+            <li><strong>学会用“逆向眼光”看暴跌</strong>：股价暴跌并没有消灭企业长期创造现金流的能力，它只是提高了你新买入资金的股息率和未来预期回报。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch3" data-id="book-5-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch3" />
+          <label class="chapter-title" for="check-book-5-ch3">第 3 章：市场比你想象的更聪明（长期回报测算与指数化逻辑）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心案例与数据：抛硬币大赛与主动基金的残酷算术</h3>
+          <p>
+            这一章中，伯恩斯坦用极其锋利的逻辑和数据拆穿了“靠选股或买明星主动基金轻松跑赢市场”的幻觉：
+          </p>
+          <ul>
+            <li><strong>全国抛硬币大赛的幸存者错觉</strong>：假设让 10,000 只猩猩一起抛硬币，连续 10 次都抛出正面的人大约会有 10 位。人们会把这 10 位尊为“抛硬币大师”并请上财经电视，但其实这纯粹是概率分布的必然结果。同理，全球数万名基金经理里，光凭运气也会诞生一批“连续 5 年跑赢大盘的明星”。</li>
+            <li><strong>长期回报测算的陷阱——“投机回报”不可持续</strong>：博格与伯恩斯坦指出，股市长期总回报 = <strong>基本面回报（股息率 + 盈利增长） + 投机回报（市盈率估值扩张/收缩）</strong>。1982–1999 年美股年化近 18% 的惊人涨幅中，有相当大一部分来自市盈率从 8 倍涨到 30 倍的“估值扩张”，这是不可重复的一次性红利。用过去 10 年的高涨幅直接外推未来，极其危险。</li>
+            <li><strong>主动管理的零和博弈（扣费后是负和博弈）</strong>：所有投资者合起来就是整个市场。在扣除费用之前，所有主动管理资金的平均回报必然等于市场平均回报；一旦扣掉每年 1.5%–2% 的管理费、交易佣金和买卖价差，<strong>绝大多数主动基金在 10–20 年的周期里注定跑输低成本指数基金</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么你很难战胜市场？</h3>
+          <ul>
+            <li><strong>你的对手盘不是菜鸟，而是武装到牙齿的顶级机构</strong>：当你觉得自己发现了某只股票的“低估秘密”并点击买入时，屏幕对面卖给你股票的人，很可能是拥有海量数据、行业专家和量化模型的华尔街大机构。</li>
+            <li><strong>过去业绩几乎无法预测未来冠军</strong>：大量实证研究表明，过去 3–5 年排名前 10% 的主动基金，在下一个 5 年里往往会迅速均值回归，甚至跌入后半段——因为资金蜂拥而入导致规模膨胀、策略失效，或者仅仅是风格轮动。</li>
+            <li><strong>投资费用是复利的白蚁</strong>：看似不起眼的每年 1.5% 额外费用，在 30 年复利周期里会吞噬掉你接近 <strong>35%–40%</strong> 的最终收益。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “市场并非永远绝对正确，但它几乎总是比你、比我、也比绝大多数试图战胜它的专业基金经理更聪明。投资不是奥运会跳水，没有难度系数加分——买下整个市场并把成本压到最低，就是普通人的最优解。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>以低成本宽基指数基金/ETF 作为核心底座</strong>：把 80%–100% 的权益仓位放在费率极低（如 0.03%–0.2%）、高度分散的宽基指数上，省心又省钱。</li>
+            <li><strong>测算未来收益时，剔除“估值泡沫期”的幻觉</strong>：不要看某只基金近 3 年年化 25% 就以为未来也是 25%，回归“股息率 + 盈利增速”的冷静测算。</li>
+            <li><strong>停止追逐“去年的冠军基金”</strong>：冠军榜单往往是风格周期见顶的反向指标，与其花时间挑明星经理，不如把时间花在提升本职收入和储蓄率上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch4" data-id="book-5-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch4" />
+          <label class="chapter-title" for="check-book-5-ch4">第 4 章：完美的投资组合（资产组合相关性与分散化）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心案例与理论直觉：马科维茨的“免费午餐”</h3>
+          <p>
+            伯恩斯坦用哈里·马科维茨（Harry Markowitz）的现代投资组合理论（MPT）揭示了金融界唯一真正的“免费午餐”——<strong>低相关性资产的组合分散化</strong>。
+          </p>
+          <p>
+            他构造了一个经典的思想实验：假设有资产 A 和资产 B，两者的长期预期年化收益都是 10%，波动率也一样大；但它们的走势<strong>相关性很低（甚至负相关）</strong>——A 涨的时候 B 往往在跌，B 涨的时候 A 在休息。如果你把资金各投 50% 到 A 和 B，并定期再平衡：
+          </p>
+          <ul>
+            <li><strong>结果令人惊叹</strong>：组合的波动率（风险）会<strong>大幅低于</strong>单独持有 A 或 B，而长期复利回报不仅没有降低，反而可能因为“波动率拖累（方差损耗）”的减少而<strong>略有提高</strong>！</li>
+            <li><strong>反面教训（伪分散）</strong>：如果你买了 10 只不同基金公司的“美国大型科技成长基金”，看似分散，实则它们的相关系数高达 0.95 以上，牛市同涨、熊市同崩，根本起不到保护作用。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：真正有效的分散化维度</h3>
+          <ul>
+            <li><strong>第一层分散（最核心）：股票 vs 高信用短期债券</strong>：股票提供长期增长引擎，高质量短期国债/短债充当组合的“减震器”和“压舱石”。在股市暴跌 40% 的危机中，优质国债往往纹丝不动甚至逆势上涨，为你保住本金和底气。</li>
+            <li><strong>第二层分散（跨地域）：本土股市 vs 国际发达市场 vs 新兴市场</strong>：没有任何一个国家的股市能永远领跑全球（例如日本股市在 1989 年见顶后沉寂了 30 多年，美国股市在 2000–2009 年也经历了“失落的十年”）。全球分散能避免把一生财富押注在单一国运上。</li>
+            <li><strong>第三层分散（跨风格/因子）：大盘成长 vs 小盘股 vs 价值股 + 房地产信托（REITs）</strong>：结合法玛-弗伦奇（Fama-French）三因子模型，适当加入低估值价值股、小盘股以及与股市相关性较低的 REITs，有助于在不同经济周期里平滑曲线。</li>
+            <li><strong>“完美组合”只在事后才知道</strong>：伯恩斯坦强调，没有人能提前算出未来 20 年收益最高的精确权重，我们追求的不是事后最优，而是<strong>在各种经济剧本（繁荣、衰退、通胀、通缩）下都能体面存活的“稳健组合”</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “你永远无法提前知道未来十年哪个资产类别会成为冠军。构建多元分散组合的真正意义，不是为了让你在某一年大赚特赚，而是为了确保你永远不会因为押错单一筹码而彻底出局。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>检查你的持仓是否属于“伪分散”</strong>：把持有的基金按底层资产合并，如果全是同一市场、同一风格的股票，立刻简化并补充低相关性资产（如短债、跨国宽基）。</li>
+            <li><strong>接受组合里“永远有一部分资产让你不爽”</strong>：真正分散到位的组合，永远不可能所有资产同时大涨；如果某块资产正在下跌而另一块在涨，说明你的分散化正在正常工作！</li>
+            <li><strong>不要为了追求理论上的“最优比例”陷入瘫痪</strong>：大方向（股债比例、全球分散、低费率）占了 90% 的胜负，具体配 15% 还是 20% 的小盘股并不决定生死。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================== 支柱二：投资历史（第 5–6 章） ==================== -->
+
+      <article class="chapter-card" id="book-5-ch5" data-id="book-5-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch5" />
+          <label class="chapter-title" for="check-book-5-ch5">第 5 章：顶峰：泡沫的历史（支柱二：投资历史）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、历史经典泡沫：从南海公司到互联网狂潮</h3>
+          <p>
+            伯恩斯坦提醒我们：<strong>不懂金融史的投资者，就像没看过天气预报就出海的水手。</strong>纵观 300 年金融史，泡沫的剧本几乎一模一样：
+          </p>
+          <ul>
+            <li><strong>1720 年南海泡沫（South Sea Bubble）</strong>：英国南海公司靠接管国债与虚无缥缈的南美贸易垄断权讲出惊天故事，股价半年内暴涨近 8 倍。连人类历史上最聪明的大脑之一——<strong>艾萨克·牛顿</strong>也在赚了一笔离场后，因受不了朋友继续暴富的诱惑而在山顶重仓杀回，最终亏掉了相当于今天数百万美元的毕生积蓄，留下名言：“我能算准天体的运行，却算不准人类的疯狂。”</li>
+            <li><strong>1929 年美股大狂热</strong>：汽车、无线电、电力等划时代新技术引发全民炒股，甚至允许仅用 10% 保证金（10 倍杠杆）融资买股，连擦鞋童都在推荐股票，随后迎来了长达 3 年、跌幅近 89% 的大崩盘。</li>
+            <li><strong>1999–2000 年互联网科技泡沫</strong>：只要公司名字加上 “.com”，哪怕毫无利润、只有点击量，股价就能翻十倍。纳斯达克指数暴涨至 5000 点后崩塌，跌去近 78%，整整花了 15 年才重新回到前高。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：伯恩斯坦总结的“超级泡沫四大必要条件”</h3>
+          <ul>
+            <li><strong>条件 1：一场足以改变世界的重大技术革命或金融创新</strong>（如海外贸易、铁路、电力、互联网、AI）——这让人们真切地相信“这次不一样（This time is different）”。</li>
+            <li><strong>条件 2：极度宽松的流动性与廉价信贷</strong>：低利率和泛滥的杠杆资金为火焰不断浇油，让投机者可以轻易借钱推高资产价格。</li>
+            <li><strong>条件 3：社会群体彻底遗忘了上一次大崩盘的惨痛教训</strong>：大约每隔 20–30 年（一代人时间），亲历过股灾的老投资者退场，没见过熊市的新一代冲进市场，狂热便卷土重来。</li>
+            <li><strong>条件 4：彻底抛弃传统估值方法，发明“新指标”</strong>：当市盈率、现金流和戈登公式已经无法解释天价股价时，华尔街和分析师就会发明“市梦率”“眼球数”“点击率”等荒诞指标来为泡沫辩护。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “金融史上最昂贵的四个字就是‘这次不一样’。技术确实每次都在改变世界，但人类在贪婪与狂热时的愚蠢行为，三百年来从未有过丝毫进步。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>记住泡沫的“社会学预警信号”</strong>：当平时从不理财的亲戚、出租车司机开始热切给你推荐某只热门股或主题基金，并且人们开始嘲笑“价值投资过时了”，立刻系好安全带，绝不加仓追高。</li>
+            <li><strong>区分“改变世界的技术”与“好投资”</strong>：航空业、汽车业、互联网都彻底改变了人类生活，但在泡沫高点冲进去的投资者，绝大部分都赔得血本无归。</li>
+            <li><strong>绝不在牛市狂热期修改自己的资产配置上限</strong>：牛市里股市涨多了，反而应该按纪律卖出超配部分、买回稳健资产，而不是眼红别人暴富去借钱满仓。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch6" data-id="book-5-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch6" />
+          <label class="chapter-title" for="check-book-5-ch6">第 6 章：谷底：萧条的解剖（极度恐慌中的历史机遇）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、历史至暗时刻：当所有人相信“世界末日来了”</h3>
+          <p>
+            与狂热顶峰相对的，是令人窒息的熊市谷底。伯恩斯坦带我们重返了历史上最让人绝望的几个冰点时刻：
+          </p>
+          <ul>
+            <li><strong>1932 年大萧条谷底</strong>：美国失业率飙升至 25%，银行成批倒闭，股市从高点跌去近 90%，股息率一度高达 <strong>10%–14%</strong>。在当时，买股票被视作疯子的行为；但敢于在 1932 年买入并拿住的人，迎来了人类历史上最丰厚的长期回报之一。</li>
+            <li><strong>1973–1974 年滞胀大熊市</strong>：石油危机、恶性通胀、水门事件交织，美股腰斩，扣除通胀后投资者整整十多年颗粒无收，养老金和散户纷纷彻底清仓离场。</li>
+            <li><strong>1979 年《商业周刊》传奇封面——《股票已死（The Death of Equities）》</strong>：杂志断言“通胀已经永久杀死了股票市场，年轻人再也不会买股票了”。结果就在这篇封面文章发表后的短短三年内，美股开启了长达 <strong>18 年的超级大牛市</strong>，标普 500 指数翻了超过 10 倍！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么最惨烈的绝望恰恰是回报最高的起点？</h3>
+          <ul>
+            <li><strong>市场情绪的极端摆动创造了超额安全边际</strong>：在极度恐慌的谷底，市场把所有坏消息（甚至比现实更糟的末日预期）全部折价进了股价里。根据戈登公式，此时股息率飙升、估值处于历史冰点，未来 10–20 年的预期回报反而达到顶峰。</li>
+            <li><strong>“知道底部便宜”和“真的敢在底部买入”隔着一道鸿沟</strong>：看历史 K 线事后诸葛亮很容易，但身处真实熊市谷底时，新闻里全是裁员、违约、破产和战争，你自己的工作可能也岌岌可危，周围所有人都在骂股市是骗局——没有提前的心理建设和现金/债券缓冲，正常人根本下不去手。</li>
+            <li><strong>不要幻想精准抄在“最低那一天”</strong>：历史底部往往不是一个“尖点”，而是一个漫长、磨人的“区间”。只要在估值极度悲观的区域分批定投、坚持不割肉，你不需要买在最低点就能大获全胜。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “当街头血流成河、财经杂志宣告‘股票已死’、连你自己的胃都在因恐惧而翻江倒海时——请记住，这往往正是未来十年最高预期回报诞生的时刻。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把熊市当成“打折季”而非“世界末日”</strong>：如果你正处于财富积累期（未来 10–20 年还要持续拿工资定投），股市大跌其实是大好事——同样的钱能买到更多优质企业的份额。</li>
+            <li><strong>靠“稳健债券仓位 + 应急现金”给你底部加仓的底气</strong>：只有确保家庭生活和现金流不受影响，你才能在别人恐慌割肉时冷静按计划买入或再平衡。</li>
+            <li><strong>学会反向解读极端悲观的媒体头条</strong>：当主流媒体集体宣称“某类宽基资产彻底完蛋、永无翻身之日”时，往往意味着抛压已经接近枯竭。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================== 支柱三：投资心理学（第 7–8 章） ==================== -->
+
+      <article class="chapter-card" id="book-5-ch7" data-id="book-5-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch7" />
+          <label class="chapter-title" for="check-book-5-ch7">第 7 章：行为失当（支柱三：投资心理学与主要误区）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心洞察：进化出来的“原始人大脑”不适合玩金融市场</h3>
+          <p>
+            为什么哪怕懂了投资理论和金融史，绝大多数人依然会高买低卖？伯恩斯坦指出，因为我们的大脑是在非洲大草原上为了<strong>躲避猛兽、抱团求生</strong>而进化出来的，这套求生本能在现代金融市场里几乎处处是反作用！他梳理了投资者最致命的心理误区：
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：毁掉普通人收益的七大心理陷阱</h3>
+          <ul>
+            <li><strong>1. 从众效应（Herding）</strong>：在原始草原上，跟着部落一起跑能活命；在股市里，跟着人群冲进热门板块（牛市山顶）和跟着人群恐慌逃跑（熊市谷底），恰恰是亏钱最快的方式。</li>
+            <li><strong>2. 过度自信（Overconfidence）</strong>：调查显示 80% 以上的司机觉得自己车技高于平均水平。同样，绝大多数散户都坚信自己能挑中牛股、躲开暴跌，结果导致高频交易、重仓押注单一资产。</li>
+            <li><strong>3. 近因偏差（Recency Bias）</strong>：人类天生习惯把过去 3–5 年的趋势线性外推到永远。某类资产连续涨了三年，我们就觉得它永远会涨；连续跌了三年，我们就觉得它彻底废了。</li>
+            <li><strong>4. 把“好公司”混同于“好股票”</strong>：大脑喜欢动听的故事和光鲜的品牌，容易为热门明星公司支付过高的估值溢价，却本能地厌恶看起来沉闷、乏味但估值便宜的价值资产。</li>
+            <li><strong>5. 追求刺激与娱乐感（Need for Entertainment）</strong>：真正有效的指数定投就像“看油漆变干、看草坪生长”一样无聊；很多人忍不住频繁盯盘、打听内幕、追涨杀跌，本质上是在拿自己的退休金买情绪刺激。</li>
+            <li><strong>6. 短视性亏损厌恶（Myopic Loss Aversion）</strong>：心理学发现，亏 1 万块钱带来的痛苦大约是赚 1 万块钱快乐的 2 倍。你看账户的频率越高（每天看 vs 每年看），看到绿盘亏损的概率就越大，情绪就越容易崩溃，最终在底部割肉。</li>
+            <li><strong>7. 心理账户（Mental Accounting）</strong>：把不同来源的钱贴上不同标签（比如把年终奖或炒股赚的钱当成“赌场筹码”随便挥霍冒险），忽视了所有钱合起来都是你自己的净资产。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在投资的战场上，你最大的敌人既不是华尔街，也不是美联储，而是每天早上你在镜子里看到的那个人。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>大幅降低看盘频率</strong>：把“每天盯盘”改成“每季度或每半年核对一次账户”，这是对抗短视性亏损厌恶最简单、成本为零的特效药。</li>
+            <li><strong>建立“情绪反向警报”</strong>：当你觉得“买这只资产太舒服、大家都在夸它、闭眼稳赚”时，高度警惕；当你觉得“买这只宽基资产心里发毛、周围没人看好”时，反而要多看一眼它的估值。</li>
+            <li><strong>用统一视角看家庭总资产</strong>：取消“工资钱谨慎、奖金钱瞎赌”的双重标准，把所有金融资产放进同一张资产配置表里统筹管理。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch8" data-id="book-5-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch8" />
+          <label class="chapter-title" for="check-book-5-ch8">第 8 章：行为矫正与自我疗愈（战胜人性的实操武器）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思路：不要试图用意志力硬扛人性，要用“系统”管住手</h3>
+          <p>
+            仅仅知道自己有心理偏差是不够的——就像你知道高糖食物不健康，但如果办公桌上随时摆着奶茶和蛋糕，你还是会忍不住吃。伯恩斯坦在这一章针对上一章的每一个心理陷阱，开出了一整套<strong>“行为矫正处方”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：伯恩斯坦的 5 剂行为矫正良方</h3>
+          <ul>
+            <li><strong>良方 1：像对待垃圾食品一样“断舍离”日常财经噪音</strong>：关闭手机行情弹窗，戒掉天天预测大盘明天涨跌的股评、短视频和财经直播。市场短期噪音不会给你任何有效信息，只会不断撩拨你的贪婪和恐惧。</li>
+            <li><strong>良方 2：白纸黑字写下《投资政策声明（IPS）》</strong>：在头脑清醒、市场平稳的今天，把你的目标股债比例、定投金额、再平衡规则、以及“大跌 30% 时绝不割肉”的承诺写在一张纸上并签字。以后市场剧烈波动时，不听大脑的，只照着纸上的纪律执行。</li>
+            <li><strong>良方 3：如果实在手痒，设立一个不超过 5% 的“娱乐账户”</strong>：伯恩斯坦非常体谅人性——如果你实在忍不住想买热门股、追热点、体验一把“股神”的感觉，可以划出总资产的 <strong>5% 以内</strong>放进单独账户随便折腾，但立下铁律：<strong>绝不从 95% 的核心指数配置账户里往外挪一分钱去补仓！</strong></li>
+            <li><strong>良方 4：把资产配置与定投彻底“自动化”</strong>：设置发薪日次日自动扣款定投宽基指数，减少人为干预和“我要不要等跌一点再买”的纠结时刻。</li>
+            <li><strong>良方 5：拥抱“无聊”，在其他地方寻找人生激情</strong>：去运动、阅读、旅行、陪伴家人或钻研主业，让你的投资组合像一个默默运转的后台程序一样平淡无奇。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你觉得自己的投资过程刺激又好玩，那你八成正在亏钱。好的投资应该像看草坪生长一样枯燥无味。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>今晚就写一份一页纸的《个人投资宪法》</strong>：写清你的股债比例、定投频率、再平衡日期，并在每次想冲动交易前强制重读一遍。</li>
+            <li><strong>物理隔离“核心养老钱”和“手痒娱乐钱”</strong>：最好放在两个不同的券商/基金 App 里，核心账户干脆卸载或藏进深层文件夹。</li>
+            <li><strong>把注意力从“预测市场”转向“可控变量”</strong>：市场明天怎么走你管不了，但你的储蓄率、持仓费率、资产分散度和持有耐心，100% 归你管。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================== 支柱四：投资行业（第 9–10 章） ==================== -->
+
+      <article class="chapter-card" id="book-5-ch9" data-id="book-5-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch9" />
+          <label class="chapter-title" for="check-book-5-ch9">第 9 章：你的经纪人不是你的朋友（支柱四：投资行业）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心真相：华尔街与普通投资者的根本利益冲突</h3>
+          <p>
+            伯恩斯坦毫不留情地撕开了金融服务业温情脉脉的面纱：<strong>证券经纪行业（券商、传统理财经理、销售型投顾）从商业模式上就和散户存在尖锐的利益冲突。</strong>
+          </p>
+          <p>
+            这并不是说从业者都是坏人，而是激励机制决定了行为：如果你是一个按交易佣金、产品销售提成拿奖金的经纪人，你的老板考核你的指标绝不是“客户十年后是否财务自由”，而是<strong>“你这个月促成了多少交易量、卖出了多少高佣金产品”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：经纪行业的 4 个隐形收割套路</h3>
+          <ul>
+            <li><strong>1. 诱导高频换仓（Churning）</strong>：客户买入低费率指数基金躺着不动，经纪人一分钱佣金都赚不到；只有不断打电话给客户推荐“最新热点”、劝客户“卖掉这个买那个”，券商的交易佣金和申赎费才会源源不断。</li>
+            <li><strong>2. 卖方研报的潜台词</strong>：大投行既要承销上市公司的股票和债券（赚巨额投行费），又要给散户写“研究报告”。结果显而易见：华尔街研报里“买入”评级的数量长期是“卖出”评级的几十倍，几乎没人敢得罪自己的金主客户。</li>
+            <li><strong>3. 包装复杂的高费率结构化产品</strong>：结构越复杂、条款越晦涩的理财产品（如带有高昂前端申购费、封闭期、挂钩衍生品的“明星私募/专户/万能险”），里面隐藏的销售返佣就越高。</li>
+            <li><strong>4. 为什么“免费咨询”往往最贵</strong>：当你没有直接向理财顾问支付咨询费（Fee-Only）时，你本人就不是客户，而是他们卖给基金公司和投行的“产品”。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “证券经纪人和你的关系，就像赌场荷官和赌客的关系——他们总是西装革履、笑容可掬，但整套商业系统的底层设计，就是为了把你口袋里的钱源源不断地转移到他们的口袋里。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>向任何向你推销金融产品的人问一个问题</strong>：“如果我买了这个产品，你和你的机构能拿到多少佣金、销售服务费或提成？”——看清对方的激励，你就看清了建议的含金量。</li>
+            <li><strong>远离银行/券商理财经理主推的“爆款新发基金”和复杂产品</strong>：好东西不需要靠高额返佣拼命推销；真正低费率的优质宽基指数基金，销售渠道往往懒得主动向你推荐。</li>
+            <li><strong>用自助低佣金渠道直接投资</strong>：普通投资者完全可以通过正规低费率平台自主购买宽基指数基金/ETF，把中间环节的抽水降到接近于零。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch10" data-id="book-5-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch10" />
+          <label class="chapter-title" for="check-book-5-ch10">第 10 章：基金公司与财经媒体也不是你的朋友</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心揭示：共同基金业的规模悖论与财经媒体的“注意力生意”</h3>
+          <p>
+            除了券商，普通投资者打交道最多的另外两大机构——<strong>公募基金公司</strong>和<strong>财经媒体</strong>，同样藏着巨大的结构性陷阱：
+          </p>
+          <ul>
+            <li><strong>基金公司的根本矛盾</strong>：绝大多数基金公司是营利性企业，股东要的是<strong>利润最大化（管理规模 × 管理费率）</strong>，而不是基民收益率最大化。基金规模越大，操作越笨重、超额收益越难做，但基金公司赚的管理费却越多！</li>
+            <li><strong>“基金孵化器”与幸存者偏差营销</strong>：基金公司私下悄悄成立 10 只不同风格的小基金，过几年把业绩惨淡的 7 只直接清盘或合并抹去记录，只把碰巧押中风口、业绩暴涨的那 1–2 只拿出来铺天盖地打广告吸引散户接盘。</li>
+            <li><strong>隐形摩擦成本远不止明面管理费</strong>：除了每年 1%–1.5% 的显性管理费，高换手率主动基金还会产生高昂的交易佣金、大资金买卖的<strong>市场冲击成本（Market Impact）</strong>以及应税账户里的资本利得税拖累，加起来每年可能吃掉 2%–3% 的真实回报。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：财经媒体的“财经色情”与先锋领航（Vanguard）的异类模式</h3>
+          <ul>
+            <li><strong>财经媒体的商业模式决定它必须制造焦虑</strong>：媒体靠点击率、收视率和金融广告商活着。如果杂志每期封面都印着“买低费率宽基指数、做好股债配置、然后去过好你的生活”，下个月就得倒闭。所以媒体必须天天炒作“明年十大翻倍牛股”“崩盘倒计时”“明星经理最新动向”——伯恩斯坦戏称其为<strong>“财经色情（Financial Pornography）”</strong>。</li>
+            <li><strong>先锋领航（Vanguard）为何是行业异类</strong>：约翰·博格创立的先锋领航采用独特的<strong>共同所有制（Mutual Structure）</strong>——基金公司本身归旗下基金的持有人共同所有，不向外部股东分红，所有规模效应节省下来的钱全部用来持续降低管理费率，从而在制度根源上消除了基金公司与投资者的利益冲突。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “财经媒体之所以每天给你喂食各种耸人听闻的市场预测和翻倍牛股故事，不是因为它们想帮你变富，而是因为平淡正确的投资真理卖不出广告。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>选基金时，把“总费率（管理费 + 托管费 + 销售服务费）”排在筛选标准第一位</strong>：费率是少数你能 100% 提前锁定、且与未来长期业绩高度负相关的硬指标。</li>
+            <li><strong>警惕在市场狂热期铺天盖地打广告的“明星主题基金”</strong>：广告打得最响的时候，往往是该赛道最拥挤、预期回报最低的时候。</li>
+            <li><strong>把财经新闻当成“娱乐消遣”而非“操作指令”</strong>：少看短期市场预测类自媒体和杂志，多读经得起时间检验的经典投资书籍和历史数据报告。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================== 投资策略（第 11–14 章） ==================== -->
+
+      <article class="chapter-card" id="book-5-ch11" data-id="book-5-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch11" />
+          <label class="chapter-title" for="check-book-5-ch11">第 11 章：你需要多少钱？（投资策略：退休与储蓄测算）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心测算直觉：安全提取率（4% 法则）与“25 倍年支出”</h3>
+          <p>
+            立稳了四大支柱之后，伯恩斯坦在最后四章把所有理论落地为一套人人可执行的投资蓝图。第一步，是算清楚一个最现实的问题：<strong>要实现体面退休或财务自由，你到底需要攒多少钱？</strong>
+          </p>
+          <ul>
+            <li><strong>安全提取率（Safe Withdrawal Rate）</strong>：基于历史数据（包含大萧条与 1970 年代滞胀等最恶劣周期），如果你拥有一个股债平衡的多元组合，退休后第一年提取资产总额的 <strong>4%</strong> 作为生活费（之后每年随通胀微调），资产支撑 30 年以上不耗尽的概率极高。反推过来，你的目标退休金大约是<strong>年生活支出的 25 倍</strong>（如果想要更稳妥或提前退休，伯恩斯坦建议按更保守的 <strong>3%–3.5%</strong>、即 28–33 倍年支出估算）。</li>
+            <li><strong>为什么不能只看平均收益率？警惕“回报顺序风险（Sequence of Returns Risk）”</strong>：同样是长期平均年化 7%，如果你刚退休头三年就碰上股市腰斩，同时还要不断卖资产取钱生活，本金会被迅速抽干，哪怕后面市场大涨也救不回来。因此退休前后的稳健配置与保守提取率至关重要。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：决定你能否达标的最强杠杆——储蓄率与时间</h3>
+          <ul>
+            <li><strong>“早开始 + 高储蓄”完胜“高收益率”</strong>：很多普通人把 90% 的精力花在琢磨“怎么多赚 2% 的年化收益”，却忽略了把储蓄率从 10% 提到 20% 的威力——前者充满不确定性且伴随高风险，后者直接让你的本金积累速度翻倍，同时还降低了你未来的生活开销基准（一正一反双重加速！）。</li>
+            <li><strong>扣除通胀后的“真实回报”才是真钱</strong>：做 20–30 年长期测算时，千万不要用 10% 的名义收益率去算，而应该按扣除通胀后的<strong>实际回报率（例如股债组合实际年化 3%–5%）</strong>来保守估算，才不会被通胀幻觉误导。</li>
+            <li><strong>把社保/养老金等确定性现金流纳入计算</strong>：先减去退休后能稳定领到的社保养老金，剩下的“年度生活费缺口”才需要靠你的投资组合乘以 25–30 倍来覆盖，这会让你的目标清晰且接地气得多。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你在年轻时不懂得储蓄，再高明的投资理论也救不了你；因为零乘以任何惊人的复利收益率，结果依然是零。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>今天就算出你的“财务自由/退休目标数字”</strong>：（预期退休后年开支 − 预计社保养老金）× 25（保守则 × 30），把模糊的焦虑变成清晰可拆解的进度条。</li>
+            <li><strong>用“实际收益率（3%–5%）”做保守规划</strong>：宁可现在多存一点、算得保守一点，也不要靠押注“未来年化 12%”来赌自己的晚年生活。</li>
+            <li><strong>越早启动越好，哪怕金额很小</strong>：25 岁开始每月定投 2000 元，往往比 40 岁才开始每月定投 5000 元更轻松，时间是复利最忠实的盟友。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch12" data-id="book-5-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch12" />
+          <label class="chapter-title" for="check-book-5-ch12">第 12 章：股票还是债券？构建个人资产配置组合</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心框架：如何决定你的“股债比例”？</h3>
+          <p>
+            资产配置中<strong>最重要、也最决定成败的单一决策，就是“股票（进攻资产）与债券（防守资产）”的整体比例</strong>。伯恩斯坦给出了极具实用价值的评估维度：
+          </p>
+          <ul>
+            <li><strong>1. 真实风险承受力测试（看最大亏损额而非百分比）</strong>：别只问“我能接受跌 30% 吗”，直接换成真金白银问自己：“如果我投入 100 万，明年账户直接蒸发 35 万，我还能睡得着觉、不割肉吗？”伯恩斯坦给出过一张经典的经验对照表：能承受约 40% 股票下跌对应约 80% 股票仓位，能承受约 30% 对应 60% 股票，能承受约 20% 对应 40% 股票，能承受约 10% 则对应 20% 股票。</li>
+            <li><strong>2. 你的“人力资本”是债券还是股票？</strong>：年轻时你未来几十年的工资收入（人力资本）是你最大的资产。如果你的工作极其稳定（如公务员、医生、教授），你的人力资本就像一份<strong>稳健的债券</strong>，金融资产可以适当多配股票；反之，如果你的收入高度依赖经济周期或股市（如投行、创业者、销售提成），你的人力资本本身就像<strong>高波动股票</strong>，金融资产就应该更保守、多配债券！</li>
+            <li><strong>3. 年龄与资金期限的粗略参考</strong>：经典的“年龄 ≈ 债券比例”只是一个起点，更重要的是结合你的储蓄充足度——“如果你已经赢得了游戏，就别再继续冒不必要的风险。”</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：伯恩斯坦的实用配置模板（从极简到进阶）</h3>
+          <ul>
+            <li><strong>极简版“三基金组合”（适合 90% 的普通人）</strong>：
+              <ul>
+                <li>本土全市场宽基股票指数（核心增长引擎）；</li>
+                <li>国际市场宽基股票指数（跨国分散风险）；</li>
+                <li>短期高质量政府/投资级债券指数（组合安全垫与流动性）。</li>
+              </ul>
+            </li>
+            <li><strong>进阶版“多因子分散组合”（适合有一定资金量且愿意细化的投资者）</strong>：在股票部分进一步细分大盘股、小盘股、大盘价值、小盘价值、国际发达市场、新兴市场及少量 REITs（房地产信托），追求长期价值溢价与小盘溢价，同时保持各板块低相关性。</li>
+            <li><strong>债券部分的铁律——“安全第一，绝不贪息”</strong>：伯恩斯坦反复强调，<strong>债券的使命是保本和在股市崩盘时充当压舱石，而不是去赚高收益！</strong>因此债券仓位应优先选择<strong>短期、高信用等级（如国债、政策性金融债、高评级短债）</strong>，远离高收益垃圾债和久期过长的债券——想冒风险，请去股票部分冒，别在防弹衣上偷工减料。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在构建投资组合时，承担风险的地方应该是股票，而不是债券。你的债券部分应该像瑞士银行金库一样沉闷、安全、毫无悬念。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先定大比例，再选具体基金</strong>：先确定股债比例（如 60/40 或 70/30），再在股票内部做国内外分散，不要本末倒置先去研究买哪只热门基金。</li>
+            <li><strong>宁可比自己想象的“稍微保守 10%”</strong>：绝大多数人在牛市里都会高估自己的风险承受力；少配 10% 股票也许长期只少赚零点几个百分点，却能在熊市里救你一命、防止你底部清仓。</li>
+            <li><strong>用高质量短债/货基守住防守底线</strong>：不要为了多赚 1% 的债券票息去买违约风险高的信用债或高波动可转债来冒充“防守仓位”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch13" data-id="book-5-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch13" />
+          <label class="chapter-title" for="check-book-5-ch13">第 13 章：落地执行：启动你的定投计划</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心实操：手头有一笔钱，该一次性投入还是分批定投？</h3>
+          <p>
+            设计好组合后，新手最常卡在“迈出第一步”上：现在大盘是不是太高了？我是该今天一把全投进去，还是分期慢慢买？伯恩斯坦给出了兼顾数学与心理的务实方案：
+          </p>
+          <ul>
+            <li><strong>数学视角</strong>：由于股市长期向上，历史上一次性投入（Lump Sum）在约 2/3 的情况下最终收益高于分批投入。</li>
+            <li><strong>心理视角（更重要！）</strong>：如果一次性把毕生积蓄投入后，第二个月就遭遇 30% 暴跌，绝大多数新手会心态彻底崩盘、永久告别股市。因此对于手头有大笔闲钱的新手，伯恩斯坦推荐采用<strong>定期定额分批建仓（Dollar-Cost Averaging, DCA）</strong>——比如分 12 到 24 个月，每月固定日期投入固定金额，用“轻微的预期收益折损”换取极大的心理安稳，防止踩雷在短期高点。</li>
+            <li><strong>工薪族的天然优势——价值平均法（Value Averaging）与定投</strong>：对于每月靠工资结余投资的上班族，发薪即定投本身就是最完美的 DCA；进阶投资者还可以了解“价值平均法”（市场跌时多买一点、涨时少买一点，让账户按固定目标路径增长）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：启动前的 3 项关键检查清单</h3>
+          <ul>
+            <li><strong>1. 账户与税务摆位（Asset Location）</strong>：如果你同时拥有税收优惠账户（如个人养老金账户、免税退休账户）和普通应税账户，把<strong>高换手、高股息、会产生频繁利息税的资产（如债券、REITs、价值股）</strong>优先放进税收优惠账户；把<strong>低换手、天然省税的宽基股票指数/ETF</strong>放在普通账户，能显著提升税后复利。</li>
+            <li><strong>2. 挑选低费率指数基金/ETF 的 4 个硬标准</strong>：跟踪主流宽基指数、总管理费率处于同类最低梯队、基金规模充足（避免清盘风险与流动性差）、跟踪误差小。</li>
+            <li><strong>3. 别在“完美的入场时机”上浪费几年光阴</strong>：很多人准备好了方案，却一直等“大盘跌到某某点位再买”，结果一等就是三年，白白错过复利。按计划小步启动，边走边感受市场波动，比纸上谈兵强一万倍。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “定期定额投资或许不是数学上绝对最优的建仓方式，但它是保护普通人免受‘买在山顶后心态崩盘’的最佳心理护盾。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把定投设为“全自动扣款”</strong>：发工资后 1–2 天自动买入预设比例的宽基指数与短债基金，绕开大脑每天的犹豫与择时冲动。</li>
+            <li><strong>大笔存量资金分 6–18 个月匀速入场</strong>：如果刚卖了房或拿到一大笔奖金，定好每月的建仓日历，严格按日历打入，不因涨跌临时改主意。</li>
+            <li><strong>先留足应急金，再启动投资</strong>：确保银行活期/货基里已经有 6 个月以上家庭生活费，然后再把超出部分的闲钱投入长期组合。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-5-ch14" data-id="book-5-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-5-ch14" />
+          <label class="chapter-title" for="check-book-5-ch14">第 14 章：保持航向：定期再平衡与坚持执行</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心机制：什么是“定期再平衡（Rebalancing）”？</h3>
+          <p>
+            假设你设定了 <strong>60% 股票 / 40% 债券</strong> 的目标配置。经过两年大牛市，股票大涨，你的实际仓位变成了 <strong>75% 股票 / 25% 债券</strong>——此时你的组合风险已经悄悄远超你原本能承受的上限！
+            <strong>再平衡</strong>就是强迫你卖出涨多了的 15% 股票，买回相对便宜的债券，把比例重新拉回 60/40；反之，如果股市暴跌导致比例变成 45/55，就卖出部分稳健债券，在低位加仓股票回到 60/40。
+          </p>
+          <ul>
+            <li><strong>本质是一套反人性的“自动高抛低吸”纪律</strong>：牛市狂热时强迫你落袋为安，熊市恐慌时强迫你逆向捡便宜。</li>
+            <li><strong>核心价值首先是“控制风险漂移”，其次才是“增厚再平衡红利”</strong>：它确保你的组合永远不会在市场见顶时变成激进高风险仓位，也不会在市场见底时变成胆小空仓。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：再平衡怎么操作最省心？如何坚持 30 年？</h3>
+          <ul>
+            <li><strong>再平衡频率不宜过勤（每年一次或按阈值触发即可）</strong>：太频繁（如每月一次）不仅增加交易费用和税负，还会过早截断趋势动量。伯恩斯坦建议<strong>每 1–2 年检查并再平衡一次</strong>，或者采用“阈值法”（当某类资产偏离目标权重超过 ±5% 时触发）。</li>
+            <li><strong>最优雅的“零摩擦再平衡”——用新增定投现金流调节</strong>：在财富积累期，每次发工资定投时，优先把新钱全部买进<strong>当前占比低于目标权重</strong>的那类资产（比如股市跌了就全买股票指数），往往不用卖出一分钱就能完成再平衡，既省手续费又免税！</li>
+            <li><strong>真正的终极考验：在漫长低谷里“保持航向（Stay the Course）”</strong>：伯恩斯坦在全书结尾提醒我们，搭建一套完美的四大支柱组合只需要一个周末，但坚持执行 20–30 年却需要一生的定力。当你的朋友靠押中妖股暴富时、当市场连续三年阴跌无聊透顶时、当媒体天天宣称危机来临时，能按兵不动、继续执行原计划的人，最终会拿走市场最丰厚的奖赏。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资策略的制定只是万里长征的第一步。真正区分最终赢家与输家的，不是谁的组合设计得更精妙，而是谁能在狂热与恐慌的惊涛骇浪中，始终牢牢守住自己的航向。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书读完后的 3 条落地启发</h3>
+          <ul>
+            <li><strong>在日历上设一个每年的“财务体检与再平衡日”</strong>（例如每年自己的生日或元旦后第一个交易日），平时不管市场风吹雨打，只在这一天打开表格做一次校准。</li>
+            <li><strong>优先用“增量定投”做再平衡</strong>：每月新增储蓄优先补齐落后于目标比例的资产，把交易摩擦降到最低。</li>
+            <li><strong>把四大支柱融为肌肉记忆</strong>：理论（风险收益与低成本分散）+ 历史（看淡泡沫与萧条）+ 心理（用纪律管住人性）+ 行业（远离高费率利益冲突）——四根柱子立稳，你就拥有了陪伴一生的财富护城河。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–14 章，共 14 章） · 《投资的四大支柱》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

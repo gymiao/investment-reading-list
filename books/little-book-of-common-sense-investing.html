@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《约翰·博格投资常识》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">约翰·博格（John C. Bogle） · The Little Book of Common Sense Investing</div>
+      <h1>《约翰·博格投资常识》共读笔记</h1>
+      <p>全书核心：不要在草堆里寻找那根针，直接买下整个草堆！用极低成本的宽基指数基金长期持有全市场企业，拿走属于你的全部市场回报。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 20 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 20 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-4-ch1">第 1 章：格托洛克家族与帮手</a>
+        <a class="toc-link" href="#book-4-ch2">第 2 章：理性繁荣与双回报公式</a>
+        <a class="toc-link" href="#book-4-ch3">第 3 章：与企业为伍与奥卡姆剃刀</a>
+        <a class="toc-link" href="#book-4-ch4">第 4 章：复利成本的暴政</a>
+        <a class="toc-link" href="#book-4-ch5">第 5 章：聚焦最低成本基金</a>
+        <a class="toc-link" href="#book-4-ch6">第 6 章：股息与费用的隐形吞噬</a>
+        <a class="toc-link" href="#book-4-ch7">第 7 章：大幻觉：资金加权回报</a>
+        <a class="toc-link" href="#book-4-ch8">第 8 章：税收也是致命成本</a>
+        <a class="toc-link" href="#book-4-ch9">第 9 章：当好光景不再</a>
+        <a class="toc-link" href="#book-4-ch10">第 10 章：挑选赢家如大海捞针</a>
+        <a class="toc-link" href="#book-4-ch11">第 11 章：均值回归的铁律</a>
+        <a class="toc-link" href="#book-4-ch12">第 12 章：警惕昂贵的投资顾问</a>
+        <a class="toc-link" href="#book-4-ch13">第 13 章：指数化投资的简约威严</a>
+        <a class="toc-link" href="#book-4-ch14">第 14 章：债券基金与货币基金</a>
+        <a class="toc-link" href="#book-4-ch15">第 15 章：ETF 的双刃剑</a>
+        <a class="toc-link" href="#book-4-ch16">第 16 章：Smart Beta 与新范式</a>
+        <a class="toc-link" href="#book-4-ch17">第 17 章：格雷厄姆与巴菲特的背书</a>
+        <a class="toc-link" href="#book-4-ch18">第 18 章：资产配置与股债平衡</a>
+        <a class="toc-link" href="#book-4-ch19">第 19 章：退休规划与终身配置</a>
+        <a class="toc-link" href="#book-4-ch20">第 20 章：经得起考验的坚守航道</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-4-ch1" data-id="book-4-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch1" />
+          <label class="chapter-title" for="check-book-4-ch1">第 1 章：寓言——格托洛克家族与“帮手”们（A Parable）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇经典寓言：沃伦·巴菲特笔下的格托洛克家族（Gotrocks Family）</h3>
+          <p>
+            博格借用了巴菲特在 2005 年伯克希尔股东信中讲过的著名寓言：很久以前，有一个极其富有的大家族——格托洛克家族，他们拥有全美国所有上市公司 100% 的股票。只要家族成员老老实实坐着不动，全家族每年就能稳稳拿走全美国企业的全部盈利和分红，人人财富以相同速度稳步增长。
+          </p>
+          <p>
+            但好景不长，一群自称能帮大家“跑赢其他亲戚”的<strong>“帮手（Helpers）”</strong>找上门来：先是股票经纪人鼓动亲戚之间互相买卖，抽走佣金；接着基金经理进场，声称可以帮一部分亲戚打败另一部分亲戚，抽走高额管理费；再后来，私募、对冲基金、理财顾问层层叠加，收走 2% 管理费外加 20% 业绩分成。结果几十年过去，整个家族创造的企业总利润并没有因为交易变多而增加一分钱，反而有<strong>相当大一块利润被“帮手们”瓜分殆尽</strong>，家族整体财富增长大幅缩水！最后，家族长老终于醒悟：辞退所有昂贵的帮手，重新平平安安持有全市场所有公司的股票。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：华尔街的“零和游戏”与“负和现实”</h3>
+          <ul>
+            <li><strong>扣费前的算术恒等式</strong>：把全市场所有投资者看作一个整体，大家共同拥有整个股市。因此，在扣除成本前，全体投资者的平均收益率必然<strong>精确等于</strong>市场平均收益率。有人买在低点，必然有人卖在低点。</li>
+            <li><strong>扣费后的残酷真相</strong>：一旦加上佣金、管理费、托管费、销售服务费和税负，所有主动交易者作为一个整体，<strong>在数学上注定跑输市场平均水平</strong>，而且交易越频繁、费用越高，跑输得越惨。</li>
+            <li><strong>帮手越多，留给你的越少</strong>：金融中介机构每年从投资者口袋里抽走数千亿美元的摩擦成本，这笔钱不会凭空消失，它直接来自于普通投资者的长期复利。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在股市里，你作为投资者获得的最终回报，等于企业创造的全部回报，减去华尔街‘帮手’们抽走的成本。别让昂贵的帮手把原本属于你的蛋糕吃光。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>认清“炒股打败别人”的集体陷阱</strong>：普通人进入股市的目标不是击败邻居或机构，而是老老实实分享优秀企业长期成长的红利。</li>
+            <li><strong>主动给自己的投资账户“辞退帮手”</strong>：尽量减少频繁换手、远离高费率理财产品和层层收费的代销渠道。</li>
+            <li><strong>把“拥有全市场”当作默认起点</strong>：通过低成本宽基指数基金，像醒悟后的格托洛克家族一样，用最低摩擦成本分享整个经济体的增长。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch2" data-id="book-4-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch2" />
+          <label class="chapter-title" for="check-book-4-ch2">第 2 章：理性繁荣——投资回报 vs 投机回报（Rational Exuberance）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、百年数据拆解：1900–2016 年美股 9.5% 的年化回报从哪来？</h3>
+          <p>
+            博格用跨越一个多世纪（1900–2016 年）的详实数据，揭示了股市收益的底层发动机。这 116 年间，美国股市的名义年化总回报率高达 <strong>9.5%</strong>（1 美元复利增长到超过 <strong>37,000 美元</strong>）。但驱动这 9.5% 的力量并不是神秘的 K 线或情绪，而是两个截然不同的部分：
+          </p>
+          <ul>
+            <li><strong>投资回报（Investment Return，基本面驱动）= 初始股息率 + 企业盈利年增长率</strong>：116 年间，美股平均股息率约 <strong>4.4%</strong>，企业盈利年均增长约 <strong>4.6%</strong>，两者相加合计贡献了 <strong>9.0%</strong> 的年化回报！</li>
+            <li><strong>投机回报（Speculative Return，估值情绪驱动）= 市盈率（P/E）的变化</strong>：市场情绪忽冷忽热，市盈率从 1900 年的约 12.5 倍上升到 2016 年的约 23.7 倍，拉长到 116 年平摊下来，每年仅贡献了微不足道的 <strong>+0.5%</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：短期看投票机（情绪），长期看称重机（盈利）</h3>
+          <ul>
+            <li><strong>短期市场由“投机回报”主导</strong>：在 1 年、3 年甚至 10 年的窗口里，估值扩张或收缩可以剧烈扭曲股价。例如 1990 年代互联网狂潮中，市盈率暴涨把股市年化收益推高到 18% 以上；而在 2000 年代泡沫破裂后，即便企业盈利仍在增长，市盈率腰斩却让股市经历“失落的十年”。</li>
+            <li><strong>长期市场几乎 100% 由“投资回报”决定</strong>：估值不可能无限膨胀，也不可能跌到零，它总是在历史区间内来回摆动。拉长到 20 年、30 年甚至更久，投机回报的噪音几乎相互抵消，决定你最终财富的只有<strong>股息和企业盈利增长</strong>。</li>
+            <li><strong>“理性繁荣”的真正含义</strong>：当股价上涨与企业真实盈利增长相匹配时，这是健康的“理性繁荣”；当股价脱离盈利、纯靠市盈率翻倍撑起时，就是危险的“非理性繁荣”。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “从长期来看，股市的回报几乎完全是由企业的基本面现实（股息率 + 盈利增长）创造的；公众的乐观与悲观情绪带来的投机回报，终究只是短期噪音。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“双回报公式”给市场降温</strong>：当某个板块或大盘短期暴涨 50% 以上时，先问一句：这是企业盈利真涨了 50%，还是大家疯狂把市盈率炒高了一倍？</li>
+            <li><strong>警惕高估值时期的收益透支</strong>：投机回报本质上是“向未来借收益”，在估值极高时盲目追高，未来几年很可能要还债。</li>
+            <li><strong>把目光锁定在长期基本面</strong>：只要一国或全球主流企业的整体盈利能力持续向上，长期定投宽基指数就有坚实的底座，不必为短期情绪起伏而惊慌失措。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch3" data-id="book-4-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch3" />
+          <label class="chapter-title" for="check-book-4-ch3">第 3 章：与企业为伍——奥卡姆剃刀与回归投资本质（Cast Your Lot with Business）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：奥卡姆剃刀定律与“股票的本质”</h3>
+          <p>
+            14 世纪哲学家奥卡姆的威廉提出著名的<strong>奥卡姆剃刀定律</strong>：“当一个问题存在多种解决方案时，最简单的那一个往往是最正确的。”博格将这把剃刀挥向了复杂臃肿的华尔街金融业：股票不是赌场里跳动的代码，而是<strong>活生生企业的所有权凭证</strong>。
+          </p>
+          <p>
+            历史上，标普 500 指数从 1957 年创立至今，成分股经历了翻天覆地的更替——当年的钢铁、铁路、百货巨头很多已衰落甚至消失，取而代之的是苹果、微软、亚马逊等新时代霸主。如果你买的是单一公司股票，可能踩中柯达、雷曼或安然的雷；但如果你买下<strong>整个市场指数</strong>，指数会自动优胜劣汰，让你永远与当下最强大的企业群体同行。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：把“市场先生”的干扰降到最低</h3>
+          <ul>
+            <li><strong>消除三大非系统性风险</strong>：投资全市场宽基指数基金，直接帮你彻底消除了<strong>个股暴雷风险、行业衰退风险、基金经理犯错或离职风险</strong>，只保留唯一的“市场整体风险”。</li>
+            <li><strong>从“猜价格”转向“享盈利”</strong>：每天盯盘猜测明天涨跌，是在和“市场先生”的躁郁症博弈；持有宽基指数基金不动，则是让成百上千家上市公司的管理层和数千万员工每天替你打工创造利润。</li>
+            <li><strong>标普 500 与全市场指数（Total Stock Market）</strong>：两者走势相关度高达 <strong>99%</strong> 以上。无论是标普 500 还是覆盖大中小盘的全市场指数，都能极高纯度地捕获企业整体的长期复利。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “不要在草堆里寻找那根针，直接把整个草堆买下来！”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“买草堆”替代“找金针”</strong>：与其耗费大量业余时间研究财报赌一两只个股，不如把核心仓位直接配置在覆盖面极广的宽基指数基金上。</li>
+            <li><strong>相信指数的自动新陈代谢机制</strong>：宽基指数会不断踢出衰落公司、纳入新兴龙头，让你无需亲自做艰难的行业切换。</li>
+            <li><strong>把简单当成优势而不是缺陷</strong>：不要因为指数基金听起来“太普通、不够高大上”就轻视它，在投资世界里，简约往往意味着高胜率。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch4" data-id="book-4-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch4" />
+          <label class="chapter-title" for="check-book-4-ch4">第 4 章：绝大多数投资者如何把赢家游戏变成输家游戏（复利成本的暴政）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、触目惊心的算术对比：复利收益的奇迹 vs 复利成本的暴政</h3>
+          <p>
+            博格在全书中最震撼人心的一组计算：假设股市长期年化回报率为 <strong>7%</strong>，你投入 <strong>10,000 美元</strong>，并持有 <strong>50 年</strong>（一个普通人从 25 岁工作到 75 岁退休后的完整投资生命周期）：
+          </p>
+          <ul>
+            <li><strong>如果成本接近 0%（如超低费率指数基金）</strong>：按 7% 复利滚动 50 年，10,000 美元将变成 <strong>294,570 美元</strong>（将近 30 倍！）。</li>
+            <li><strong>如果每年总成本为 2%（典型主动管理基金的显性+隐性费用）</strong>：你的实际净回报降至 5%，50 年后 10,000 美元只剩下 <strong>114,674 美元</strong>！</li>
+            <li><strong>惊人结论</strong>：你承担了 <strong>100% 的本金和 100% 的股市暴跌风险</strong>，但仅仅因为每年看起来微不足道的 2% 费用，50 年后<strong>超过 60% 的潜在复利收益被金融中介悄无声息地拿走了</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：主动基金的“冰山成本”远不止管理费</h3>
+          <ul>
+            <li><strong>显性费率（Expense Ratio）</strong>：基金合同上白纸黑字写着的管理费、托管费、销售服务费（传统主动基金通常在 1%–1.5% 以上）。</li>
+            <li><strong>隐性交易成本（换手率成本）</strong>：主动基金经理平均年换手率高达 70%–100% 甚至更高，频繁买卖产生的佣金、买卖价差（Bid-Ask Spread）和市场冲击成本，往往再吃掉 <strong>0.5%–1.0%</strong> 的收益，且不计入表面费率！</li>
+            <li><strong>现金拖累与申赎费</strong>：主动基金为了应对散户申赎不得不保留 5% 左右的现金头寸，在长期向上的股市中会持续拉低收益；再加上前端申购费（Sales Load），投资者一进场就先背上了沉重的沙袋。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在投资领域，复利收益的奇迹，正被复利成本的暴政所吞噬。这是一场你必须看清的残酷算术。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>绝不小看每年 1%–2% 的费率差</strong>：短期看 1% 无关痛痒，但在 20–40 年的复利长跑中，它决定你最终能拿回 100% 还是不到一半的财富。</li>
+            <li><strong>买基金前必查“总费用率 + 换手率”</strong>：远离动辄年费 1.5% 以上、换手率动辄几百趴的高频折腾型主动基金。</li>
+            <li><strong>牢记“成本是投资中唯一确定的变量”</strong>：未来市场涨跌没人知道，但你少交的每一分费用，都 100% 确定地留在了你的账户里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch5" data-id="book-4-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch5" />
+          <label class="chapter-title" for="check-book-4-ch5">第 5 章：聚焦最低成本基金——你没有付出的，就是你得到的（Focus on the Lowest-Cost Funds）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、硬核实证数据：晨星（Morningstar）与博格的 25 年四分位检验</h3>
+          <p>
+            在日常消费里，我们习惯“一分钱一分货”，花更多钱买更好的车、更好的手机。但在基金投资领域，这条常识完全颠倒了！博格将市场上数百只股票型共同基金按照费率从低到高分成四个档次，追踪它们长达 15–25 年的表现，结果惊人一致：
+          </p>
+          <ul>
+            <li><strong>最低成本组（前 25% 低费率基金）</strong>：长期年化净回报最高、波动风险反而更低、且基金存活率最高。</li>
+            <li><strong>最高成本组（后 25% 高费率基金）</strong>：长期年化净回报垫底，每年比最低成本组少赚约 <strong>1.5%–2.0%</strong>，且大量基金因为业绩太差被清盘或合并。</li>
+            <li><strong>晨星公司（Morningstar）官方研究也公开承认</strong>：在预测一只基金未来表现的所有指标中（包括晨星自己的五星评级），<strong>“费率越低”才是最可靠、最稳定的单一预测因子</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么高费率基金反而更容易冒险与跑输？</h3>
+          <ul>
+            <li><strong>费用是必须先翻越的“起跑栏杆”</strong>：假设一只基金综合成本 2%，一只指数基金成本 0.05%。高费率基金经理每年必须比市场多赚将近 2% 才能勉强打平，这在高度竞争的机构市场里难如登天。</li>
+            <li><strong>高成本倒逼高风险博弈</strong>：为了覆盖高昂的收费并博取眼球，高费率基金往往更容易集中押注热门赛道、提高换手率或买入高波动小盘股，结果在市场反转时回撤惨重。</li>
+            <li><strong>指数基金之间也要比费率</strong>：同样追踪标普 500 或沪深 300 指数，不同基金公司的管理费+托管费可能相差 3–10 倍！买追踪同一指数的产品，选费率最低的几乎是白捡的超额收益。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在基金投资中，你得到的不是你付出的，而是你<strong>没有</strong>付出的（You get what you don't pay for）。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“费率排序”设为选基第一道筛子</strong>：无论买宽基指数基金还是债券基金，直接先按管理费+托管费从低到高排序，直接淘汰高费率产品。</li>
+            <li><strong>警惕打着“指数增强”或“特色指数”名义的高费率包装</strong>：如果一只所谓的指数基金收费高达 0.8%–1.2%，它就已经失去了指数投资最核心的低成本护城河。</li>
+            <li><strong>注意区分 A 类与 C 类份额</strong>：长期持有（通常 1–2 年以上）优先选没有按日计提销售服务费、且申购费打折的 A 类或场内超低费率 ETF，避免 C 类隐形按年扣费。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch6" data-id="book-4-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch6" />
+          <label class="chapter-title" for="check-book-4-ch6">第 6 章：股息是投资者的挚友，但共同基金吞噬了太多股息（Dividends Are the Investor's Friend）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、令人震惊的数据：主动基金是如何把你的“分红”吃光的？</h3>
+          <p>
+            回顾第 2 章的百年数据：股息再投资贡献了股市长期复利回报的近一半！但博格揭示了一个大多数基民从未意识到的隐秘机制：<strong>基金的年度管理费和运营费，是优先从基金收到的企业股息里直接扣除的！</strong>
+          </p>
+          <ul>
+            <li>假设当前标普 500 指数的平均股息率约为 <strong>2.0%</strong>。</li>
+            <li>如果你买的是费率仅 <strong>0.05%</strong> 的低成本指数基金，企业发出来的 2.0% 股息，你有 <strong>1.95%</strong>（超过 97%）稳稳落袋，用来复利再投资。</li>
+            <li>但如果你买的是综合费率高达 <strong>1.5%–2.0%</strong> 的主动基金，企业辛辛苦苦赚来分给股东的股息，<strong>竟然有 75% 甚至 100% 直接被基金公司拿去发工资和交营销费了</strong>！你几乎颗粒无收，只能指望股价资本利得。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：股息在长期复利中的定海神针作用</h3>
+          <ul>
+            <li><strong>股价大起大落，但全市场股息稳步向上</strong>：即使在经济衰退和股市腰斩的年份，标普 500 成分股的整体分红降幅也远小于股价跌幅，且几乎每年都保持长期稳健增长。</li>
+            <li><strong>股息再投资是熊市里的“自动抄底机”</strong>：当你选择红利再投资时，市场越跌、股息买到的基金份额就越多，等到市场回暖时，这些低位攒下的份额会带来惊人的复利爆发。</li>
+            <li><strong>不要盲目迷信单一“超高股息陷阱”</strong>：博格也提醒，没必要为了追求高股息去赌几只衰退行业的高息个股，通过低成本宽基指数完整保留全市场的自然股息流，就是最稳健的策略。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “共同基金行业最令人痛心的现实之一，就是昂贵的运营费用几乎吞噬了投资者应得的全部股息收入——而股息本应是长期复利最可靠的基石。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 2 条落地启发</h3>
+          <ul>
+            <li><strong>把基金分红方式设为“红利再投资”</strong>：在财富积累期，不要把分红取出来花掉，让每一分股息自动滚入本金买更多份额，同时省去再次申购的手续费。</li>
+            <li><strong>对比费率与股息率的比例</strong>：当你看到一只股票基金费率高达 1.5% 时，在心里算一笔账：“这相当于把我每年大部分的企业分红直接送给了基金公司”，你就会瞬间清醒。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch7" data-id="book-4-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch7" />
+          <label class="chapter-title" for="check-book-4-ch7">第 7 章：大幻觉——基金收益与投资者真实收益的惊人鸿沟（The Grand Illusion）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典案例：为什么“基金赚钱，基民不赚钱”？</h3>
+          <p>
+            基金宣传海报上印着诱人的“过去 10 年年化收益 12%”，但普通投资者打开自己的账户，却发现不仅没赚到 12%，甚至还在亏钱。博格用著名的<strong>“时间加权回报（Time-Weighted Return）”与“资金加权回报（Dollar-Weighted Return）”</strong>之差，揭穿了这场“大幻觉”：
+          </p>
+          <ul>
+            <li><strong>案例 1：互联网泡沫时期的明星基金（如 PBHG Growth 等）</strong>：在 1990 年代末暴涨期间，某科技明星基金账面年化回报惊人，但实际上它在早期规模极小时赚了大钱，而在 1999–2000 年牛市最高点时才吸引来数十亿美元散户蜂拥买入。随后泡沫破裂暴跌 70%，尽管基金 10 年账面回报勉强为正，<strong>但投入其中的真实散户资金整体巨亏几十亿美元</strong>！</li>
+            <li><strong>案例 2：彼得·林奇的麦哲伦基金（Magellan Fund）</strong>：林奇掌舵期间创下年化 29% 的传奇，但据统计，由于大量基民总是在大涨后追高杀入、大跌时恐慌赎回，竟有相当比例的基民在麦哲伦基金上亏了钱。</li>
+            <li><strong>统计规律</strong>：在长达数十年的统计中，普通主动基金投资者因为“追涨杀跌（择时失误）”和“追逐热门行业（选基失误）”，实际到手的年化收益往往比基金本身的账面收益还要<strong>再低 1.5%–3.0%</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：三大代价叠加，让普通投资者血本无归</h3>
+          <ul>
+            <li><strong>第一层损耗（市场 → 主动基金）</strong>：昂贵的管理费和隐性换手成本，让主动基金整体跑输宽基指数。</li>
+            <li><strong>第二层损耗（主动基金 → 投资者真实到手）</strong>：基金公司在市场最疯狂时铺天盖地打广告、发新基金，诱惑散户在顶部重仓接盘；市场暴跌时情绪崩溃割肉离场。</li>
+            <li><strong>指数基金投资者的行为差距明显更小</strong>：数据显示，宽基指数基金由于波动相对温和、不靠“造星营销”吸引赌徒，其持有人的实际资金加权回报与基金账面回报的差距，远小于热门主动基金和主题基金。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “基金报告里的收益率只是纸面上的‘大幻觉’。因为投资者总是在狂热的高点蜂拥买入，在恐慌的低点狼狈出逃，最终毁掉了自己本可拥有的长期回报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>远离排行榜冠军和爆款新发主题基金</strong>：当你看到某只基金登上热搜、银行客户经理疯狂推销时，往往正是它最危险、即将高位站岗的时刻。</li>
+            <li><strong>用“定投纪律”对抗人性追涨杀跌</strong>：把买入动作自动化（每月固定日期扣款买宽基指数），剥夺情绪替你做择时决定的权力。</li>
+            <li><strong>警惕媒体与机构的营销诱导</strong>：记住，金融机构的营销预算永远在牛市顶部花得最猛，因为那时候最好卖，而不是那时候最赚钱。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch8" data-id="book-4-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch8" />
+          <label class="chapter-title" for="check-book-4-ch8">第 8 章：税收也是成本——不要向政府多交一分冤枉钱（Taxes Are Costs, Too）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、关键数据对比：税负如何成为复利的隐形黑洞？</h3>
+          <p>
+            在评估投资收益时，绝大多数人只看税前收益率，却忽略了<strong>税务摩擦</strong>（尤其在征收资本利得税和股息税的市场，如美股应税账户；在 A 股则体现为高频交易的印花税、红利差异化税率等）。博格统计了过去 25 年美国应税账户中主动基金与指数基金的对比：
+          </p>
+          <ul>
+            <li><strong>主动管理股票基金</strong>：因为基金经理频繁高抛低吸（年换手率常接近 100%），每年都会实现大量短期资本利得并强制分配给基民缴税，平均每年因税收额外损失高达 <strong>1.5%–2.0%</strong> 的回报！</li>
+            <li><strong>传统宽基指数基金</strong>：因为采取“买入并长期持有”策略，年换手率通常不到 <strong>3%–5%</strong>，几乎不产生短期已实现资本利得，税负拖累微乎其微（每年不到 0.5%）。</li>
+            <li><strong>双重暴击</strong>：叠加费率差距和税收差距后，在应税账户里，长期跑赢标普 500 指数基金的主动基金比例甚至跌至<strong>个位数</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：延迟纳税就是一笔“无息复利贷款”</h3>
+          <ul>
+            <li><strong>未实现收益的复利威力</strong>：只要你不卖出，账面浮盈就不用缴资本利得税，原本该交税的那部分钱可以继续留在市场里替你生钱，几十年下来复利差距极其惊人。</li>
+            <li><strong>高频交易的两面夹击</strong>：即便在没有股票资本利得税的市场（如中国 A 股），频繁短线买卖依然要缴纳印花税、过户费和券商佣金，同时还面临持股不足 1 个月或 1 年的高额股息红利税（20% / 10%），而长期持股超 1 年则免征股息税。</li>
+            <li><strong>善用免税/递延税收账户</strong>：博格强烈建议，普通人应优先用足国家提供的税收优惠账户（如美国的 401(k)、IRA，或中国的个人养老金账户等）来盛放长期资产。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “主动管理基金不仅通过高昂的费率侵蚀你的收益，更通过极其低效的高换手率，让你被迫提前向税务局交出大笔本可以继续复利的本金。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“低换手率”当成省税利器</strong>：少折腾、长期持有宽基指数基金，既省交易佣金和印花税，又能最大化享受延迟纳税或长期持股免税红利。</li>
+            <li><strong>先装满税收优惠账户</strong>：如果你所在的地区或体系提供退休免税/递延纳税账户，优先把长期定投资金配置在里面。</li>
+            <li><strong>资产税务摆放原则</strong>：如果在应税账户和免税账户同时投资，把税务效率极高的宽基股票指数放在应税账户，把每年产生大量利息的债券或高换手资产放在免税账户。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch9" data-id="book-4-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch9" />
+          <label class="chapter-title" for="check-book-4-ch9">第 9 章：当好光景不再——降低未来预期，但成本永远不变（When the Good Times No Longer Roll）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、冷静算账：为什么未来 10 年很难重演历史 10% 的高回报？</h3>
+          <p>
+            很多投资者习惯拿过去几十年的历史平均值（比如美股年化 9.5%–10%）直接外推未来。但博格运用第 2 章的“双回报公式”泼了一盆极其理性的冷水：
+          </p>
+          <ul>
+            <li><strong>初始股息率大幅下降</strong>：历史上美股平均股息率高达 4.4%，但如今已降至约 <strong>1.5%–2.0%</strong>，这直接让未来基础回报先天少了 2.5 个百分点。</li>
+            <li><strong>盈利增长率趋于温和</strong>：成熟经济体的名义 GDP 与企业盈利长期年增速大约在 <strong>4%–5%</strong> 左右，合计基本面投资回报约 <strong>6%</strong>。</li>
+            <li><strong>估值（P/E）处于历史偏高区间</strong>：如果未来十年市盈率从高位向历史均值温和回归，投机回报甚至可能是 <strong>-1% 到 -2%</strong> 的拖累，最终名义年化回报可能只有 <strong>4%–6%</strong>，扣除 2% 左右通胀后，真实回报更加有限。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：低回报时代，高费率会变得致命！</h3>
+          <ul>
+            <li><strong>高回报掩盖了费用，低回报放大了费用</strong>：在股市年化涨 15% 的黄金大牛市里，被主动基金抽走 2% 费用，你还能拿 13%，似乎不太痛；但在未来年化名义回报只有 5%–6%（扣除通胀后真实回报仅 3%–4%）的时代，如果依然被抽走 2% 的费用，<strong>你的真实收益瞬间被砍掉了一半甚至三分之二！</strong></li>
+            <li><strong>成本是刚性的，收益是波动的</strong>：不管市场是涨 10% 还是跌 20%，主动基金的管理费、托管费和销售费一分都不会少收。</li>
+            <li><strong>通货膨胀是另一位隐形窃贼</strong>：博格反复强调，投资者必须关注<strong>扣除通胀和费用后的真实购买力回报</strong>，而不是账面名义数字。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在预期回报率走低的未来十年里，你绝不能把本来就有限的市场收益拱手让给高成本的金融中介。成本控制不再是加分项，而是生死线。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>调低收益率幻想，提高储蓄率</strong>：做长期财务规划时，用保守的年化 5%–7% 来测算，靠多攒本金和拉长时间来达成目标，而不是靠幻想每年赚 20%。</li>
+            <li><strong>在低回报环境里死磕极低费率</strong>：当整体市场蛋糕变小时，把投资费率压到 0.1% 以下，相当于稳稳给自己加了一道最实在的“收益护城河”。</li>
+            <li><strong>远离承诺“稳健高息”的骗局</strong>：在无风险利率和股市预期回报普遍走低的时代，任何宣称无风险年化 10% 以上的产品，几乎 100% 藏着巨大风险或骗局。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch10" data-id="book-4-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch10" />
+          <label class="chapter-title" for="check-book-4-ch10">第 10 章：挑选长期赢家基金——犹如大海捞针（Selecting Long-Term Winners）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、46 年残酷大追踪：1970 年的 355 只基金，后来都去哪了？</h3>
+          <p>
+            总有人反驳博格：“我知道大多数主动基金跑不赢指数，但我只要挑出那少数最优秀的明星基金不就行了吗？”博格甩出了一份横跨 <strong>46 年（1970–2016）</strong> 的全样本残酷追踪数据，彻底击碎了这个幻想：
+          </p>
+          <ul>
+            <li>1970 年全美共有 <strong>355 只</strong>股票型共同基金。</li>
+            <li>46 年后，竟然有 <strong>281 只（将近 80%）彻底消失了</strong>（因业绩太差被清盘、合并或改名，这就是著名的<strong>“幸存者偏差”</strong>）。</li>
+            <li>在硕果仅存的 74 只基金中，绝大多数依然跑输标普 500 指数；<strong>真正能长期大幅跑赢标普 500（年化超额 2% 以上）的基金，46 年里仅仅只有 2 只</strong>！</li>
+            <li>也就是说，你在 1970 年闭着眼睛选到一只 46 年超级赢家的概率，不到 <strong>0.6%</strong>（比中彩票高不了多少）！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：就算真有传奇人物，你也很难提前选中并拿住</h3>
+          <ul>
+            <li><strong>传奇极其稀缺</strong>：沃伦·巴菲特、彼得·林奇、约翰·涅夫这样的投资大师，半个世纪里屈指可数。你不可能在他们刚出道时就精准识别出来。</li>
+            <li><strong>明星基金经理的“规模魔咒”与离职风险</strong>：一只基金业绩一旦爆火，资金如潮水般涌入，规模暴涨到百亿甚至千亿后，原本灵活的小盘选股策略彻底失灵；更常见的是，明星经理功成名就后跳槽、奔私或退休，留下接盘的基民独自在风中凌乱。</li>
+            <li><strong>基金公司的“藏拙游戏”</strong>：基金公司每年同时发行几十只不同风格的新基金，总有几只碰巧押中当年风口，于是公司大张旗鼓宣传这几只“冠军基金”，悄悄把另外几十只亏钱的基金合并清盘。你看到的排行榜，全是精心筛选过的幸存者。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “挑选能持续跑赢市场几十年的主动基金，就像在巨大的草堆里蒙着眼睛找两根针。既然如此，为什么不直接买下整个草堆呢？”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>永远不要用“近 1–3 年业绩排行榜”买基金</strong>：短期冠军往往只是风格踩中风口或重仓豪赌的结果，几乎不具备长期可预测性。</li>
+            <li><strong>看穿“幸存者偏差”</strong>：基金公司只给你看活下来且业绩最好的那几只，永远不会把清盘的失败案例写进宣传册。</li>
+            <li><strong>放弃“押注个人英雄”，拥抱“押注制度与整体”</strong>：明星基金经理会老去、会犯错、会离职，但代表一国核心经济实力的宽基指数永远不会退休。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch11" data-id="book-4-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch11" />
+          <label class="chapter-title" for="check-book-4-ch11">第 11 章：“均值回归”——牛顿万有引力定律统治着华尔街（Reversion to the Mean）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典陨落案例：比尔·米勒（Bill Miller）与“冠军魔咒”</h3>
+          <p>
+            金融史上最著名的“均值回归”案例之一，莫过于美盛价值信托（Legg Mason Value Trust）传奇基金经理<strong>比尔·米勒</strong>。从 1991 年到 2005 年，他创下了<strong>连续 15 年跑赢标普 500 指数</strong>的前无古人神迹，被华尔街奉为神明，无数投资者在 2005–2006 年疯狂涌入他的基金。
+          </p>
+          <p>
+            然而万有引力终究没有放过他：2006–2008 年间，他重仓抄底贝尔斯登、AIG、房利美等濒临破产的金融股，基金净值惨遭腰斩再腰斩，短短三年就把过去 15 年积累的相对超额收益几乎全部吐光，排名跌至全市场倒数第一！博格还统计了过去多个 5 年周期的“前 20 名明星基金”：<strong>在接下来的 5 年里，这些曾经的顶级冠军平均排名竟然大幅滑落到中下游甚至倒数！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么金融市场存在极强的“均值回归”？</h3>
+          <ul>
+            <li><strong>风格轮动不可避免</strong>：市场永远在大盘/小盘、价值/成长、科技/消费之间轮动。过去三年排名第一的基金，几乎必然重仓了过去三年最火的单一风格；一旦风格切换，它就会跌得最惨。</li>
+            <li><strong>运气成分被严重高估</strong>：在数千只基金同时抛硬币的游戏里，单靠纯粹的概率，也必然会出现几只连续多年正面朝上的“伪股神”。但硬币没有记忆，下一次抛掷依然回归 50/50（扣费后低于 50%）。</li>
+            <li><strong>晨星五星评级的魔咒</strong>：研究显示，投资者蜂拥买入过去业绩耀眼的“五星基金”后，这些基金在未来几年的表现平均反而跑输大盘，甚至不如被冷落的低星级低费率基金。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在金融市场里，牛顿的万有引力定律同样有效：今天冲上云霄的明星基金，明天往往会以惊人的速度跌回地面——这就是冷酷的均值回归。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看到“连续 3 年冠军”先踩刹车</strong>：把“过去 3 年大放异彩”当成风险预警信号，而不是买入冲锋号。</li>
+            <li><strong>不要频繁“追星换基”</strong>：卖掉跌惨的基金去买刚涨上天的热门基金，本质上是在替均值回归交学费——完美实现“低卖高买”。</li>
+            <li><strong>拥抱均值本身，反而立于不败之地</strong>：宽基指数基金从不试图冲到第一名，却凭借极低成本，在长跑中稳稳击败 80%–90% 起起落落的主动基金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch12" data-id="book-4-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch12" />
+          <label class="chapter-title" for="check-book-4-ch12">第 12 章：寻找投资建议——警惕利益冲突与昂贵顾问（Seeking Advice to Select Funds?）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、残酷研究：花钱请理财顾问帮你挑基金，真的值吗？</h3>
+          <p>
+            很多普通人觉得自己不懂金融，于是选择信任银行理财经理、券商投顾或第三方理财顾问，希望他们能帮自己挑出“好基金”。但博格引用哈佛商学院等权威机构的实证研究指出：<strong>由佣金驱动的经纪人和顾问推荐的基金，其平均表现不仅显著跑输指数，甚至还跑输投资者自己随便买的直销基金！</strong>
+          </p>
+          <ul>
+            <li><strong>原因一：双重收费</strong>：投资顾问通常会收取 <strong>1%</strong> 左右的年度顾问费（或高额申购佣金），如果他们再把你放进费率 1%–1.5% 的主动基金里，你的综合年成本直接飙升到 <strong>2%–2.5%</strong> 以上。</li>
+            <li><strong>原因二：根本性的利益冲突</strong>：靠销售提成（Commission）吃饭的销售人员，根本动力是把<strong>佣金返点最高、最好卖的新发基金</strong>推销给你，而不是把费率只有 0.05%、几乎没有佣金的宽基指数基金推荐给你。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：真正有价值的投资顾问应该帮你做什么？</h3>
+          <ul>
+            <li><strong>顾问最大的价值不在“挑出牛基”，而在“行为教练与财务规划”</strong>：帮你梳理家庭收支、制定合理的股债资产配置、优化税务筹划、以及在股市暴跌 30% 你吓得想清仓时按住你的手。</li>
+            <li><strong>区分“只收咨询费（Fee-Only）”与“拿销售回扣（Commission-Based）”</strong>：只有遵循受托人责任（Fiduciary Standard）、不从基金公司拿一分钱返点的独立顾问，立场才可能真正与你站在同一边。</li>
+            <li><strong>警惕“免费建议”</strong>：银行大堂或理财平台免费的“金牌资产诊断”，背后往往藏着最昂贵的代销返佣。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “当一个人靠卖给你高佣金产品为生时，你很难指望他会向你推荐几乎不收佣金的指数基金。永远先问清楚：你的顾问究竟是谁发工资的？”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>普通工薪族完全可以自己搞定极简配置</strong>：只要掌握了“宽基指数 + 纯债基金 + 定期再平衡”的常识，你根本不需要每年白白交 1% 的顾问费。</li>
+            <li><strong>如果确实需要专业顾问，坚持三条底线</strong>：只找按小时或固定费用收费的独立顾问、要求对方把你配置在超低成本指数基金中、明确拒绝任何隐形佣金返点。</li>
+            <li><strong>对“免费荐基/赎旧买新”说不</strong>：凡是频繁劝你卖掉老基金、认购新发基金的客户经理，本质上只是在替自己刷申购佣金 KPI。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch13" data-id="book-4-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch13" />
+          <label class="chapter-title" for="check-book-4-ch13">第 13 章：尽享指数化投资的简约与威严（Profit from the Majesty of Simplicity）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、40 年历史铁证：从“博格的蠢事”到改变全球金融业</h3>
+          <p>
+            1975 年，约翰·博格顶着全华尔街的嘲笑创立了世界上第一只面向个人投资者的指数基金——<strong>先锋第一指数投资信托</strong>（现先锋标普 500 指数基金）。当年华尔街同行讽刺它是<strong>“博格的蠢事（Bogle's Folly）”</strong>，甚至印海报抨击指数投资是“甘于平庸、反美主义”。
+          </p>
+          <p>
+            结果呢？在随后超过 40 年的实盘较量中，这只“平庸”的指数基金凭借超低费率、极低换手和全市场分散，<strong>击败了超过 85%–90% 的同类主动管理股票基金</strong>！更重要的是，博格还把指数投资的边界清晰地呈现出来：
+          </p>
+          <ul>
+            <li><strong>大盘宽基（如标普 500 / 沪深 300）</strong>：指数基金胜率极高。</li>
+            <li><strong>中小盘与海外国际市场</strong>：许多人以为“小盘股或新兴市场效率低，主动基金肯定容易跑赢”。但博格用 S&amp;P SPIVA 等长期数据狠狠打脸——在 10–15 年维度里，<strong>无论是美国小盘股、中盘股，还是欧洲、新兴市场，80% 以上的主动基金依然跑输对应的低成本宽基指数！</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：为什么“传统市值加权宽基指数”拥有无可匹敌的威严？</h3>
+          <ul>
+            <li><strong>极度简约，无需任何主观预测</strong>：不赌宏观、不赌行业、不赌基金经理状态，一切规则透明公开。</li>
+            <li><strong>天然的“搭便车”机制</strong>：市值加权指数自动让全市场最聪明的机构、分析师和交易员每天替你给所有上市公司免费定价，你只需坐享其成。</li>
+            <li><strong>极致的低成本与低税负</strong>：成分股按市值自然涨跌，无需因为股价上涨就频繁调仓买卖，换手率天然趋近于零。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “赢家投资策略的秘诀既不是高深莫测的算法，也不是华尔街的天才大脑，而是极其朴素的常识与简约的威严（The Majesty of Simplicity）。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>不要轻信“某个市场更适合主动基金”的神话</strong>：在扣除高昂管理费和交易摩擦后，绝大多数市场里的长期算术规律都站在低成本宽基指数这边。</li>
+            <li><strong>用 1–3 只核心宽基搭建主力仓位</strong>：例如美股全市场/标普 500、全球股票指数，或国内沪深 300/中证 A500/中证 500 等超低费率宽基，简单到一张便利贴就能写完。</li>
+            <li><strong>把省下来的时间和精力投向主业与生活</strong>：指数投资最大的隐藏红利，是让你不用每天盯盘焦虑，可以把精力用来提升工作收入和陪伴家人。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch14" data-id="book-4-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch14" />
+          <label class="chapter-title" for="check-book-4-ch14">第 14 章：债券基金与货币基金——同样逃不过成本的铁律（Bond Funds）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、关键数据对比：为什么债券基金比股票基金更怕高费率？</h3>
+          <p>
+            很多投资者只知道买股票要选指数基金，但买债券基金和货币基金时却满不在乎费率。博格一针见血地指出：<strong>在固定收益领域，成本的杀伤力比股票市场还要恐怖得多！</strong>
+          </p>
+          <ul>
+            <li>假设当前国债和优质投资级债券的整体到期收益率（YTM）只有 <strong>3.0%–4.0%</strong>。</li>
+            <li>如果你买一只费率高达 <strong>0.8%–1.0%</strong> 的主动债券基金，费用直接吃掉了你 <strong>25%–33% 的全部利息收益</strong>！</li>
+            <li>如果你买一只费率仅 <strong>0.05%–0.15%</strong> 的低成本债券指数基金（如全市场债券指数基金 Total Bond Market Index），你就能保留 <strong>95% 以上</strong>的债券利息。</li>
+            <li>在货币市场基金（Money Market Funds）领域更是如此：所有货币基金买的基本都是同质化的短期高信用票据，<strong>谁的费率最低，谁的长期收益率就几乎 100% 最高！</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：警惕主动债基为了覆盖高费率而悄悄“信用下沉”</h3>
+          <ul>
+            <li><strong>主动债基的隐藏陷阱</strong>：为了弥补高管理费、做出好看的“高票息”，许多主动债券基金经理会偷偷拉长久期，或大量买入低信用评级垃圾债（高收益债）、可转债甚至夹带股票仓位。</li>
+            <li><strong>危机时刻的致命背叛</strong>：平时风平浪静时，这些高风险债基看起来多赚了 1%；但一旦遇到股市暴跌或经济衰退，垃圾债和股票会<strong>同步暴跌</strong>，原本买债券是为了当“安全垫/压舱石”，结果关键时刻它反而跟着股市一起踩雷！</li>
+            <li><strong>债券的唯一使命是“稳健防守”</strong>：博格主张，配置债券的核心目的是降低整个组合的波动、保住本金，要赚高收益请老老实实去股票仓位里赚，绝不要在债券仓位里刀口舔血。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在债券和货币基金的世界里，费用几乎是决定长期输赢的唯一因素。为了那点微薄的额外利息去承担高信用风险，是最不划算的买卖。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>债券仓位坚持“低费率 + 高信用等级”</strong>：优先选择追踪国债、政金债或高等级综合债的低费率纯债指数基金（或超低费率利率债/优质纯债基）。</li>
+            <li><strong>拒绝把“垃圾债/二级债基”当成无风险现金替代</strong>：买债基前一定要看持仓明细，确认它没有为了冲业绩而塞满低评级信用债或高比例股票。</li>
+            <li><strong>货币基金只看两点：安全性 + 最低费率</strong>：把应急现金放在规模大、流动性好、费率最低的货币基金或短债工具里即可。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch15" data-id="book-4-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch15" />
+          <label class="chapter-title" for="check-book-4-ch15">第 15 章：交易所交易基金（ETF）——交易者之友，还是长期投资者之敌？（The ETF）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、博格的经典比喻：ETF 就像一把“极其锋利的散弹枪”</h3>
+          <p>
+            很多人误以为“指数基金之父”博格肯定无条件支持所有 ETF。恰恰相反，博格对 ETF 保持着极其清醒的审慎态度。他把 ETF 比喻为一把散弹枪：<strong>用来防身（长期持有宽基指数）非常好用，但也很容易让人不小心走火打伤自己（频繁日内短线炒作）！</strong>
+          </p>
+          <ul>
+            <li><strong>惊人的换手率对比</strong>：传统场外标普 500 指数基金的年换手率极低，持有者大多安心定投；而全球最大的标普 500 ETF（SPY）的年均换手率竟一度高达 <strong>数千百分比（平均持股仅几天）</strong>！</li>
+            <li><strong>ETF 的变异</strong>：最初的 ETF（1993 年的 SPY）是纯正的宽基指数工具；但后来华尔街发现宽基太难赚大钱，于是疯狂发行了数千只<strong>窄基行业 ETF、主题 ETF、2 倍/3 倍杠杆 ETF、反向做空 ETF</strong>，把原本用于长期持有的指数工具彻底改造成了短线赌场筹码！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：ETF vs 传统场外指数基金的真实利弊</h3>
+          <ul>
+            <li><strong>宽基 ETF 的真正优势</strong>：费率极低、盘中实时定价、税务效率极高（在美股市场通过实物申赎机制几乎不分配资本利得税）。如果买的是<strong>宽基 ETF 并长期锁仓不动</strong>，它和传统宽基指数基金一样优秀！</li>
+            <li><strong>ETF 对普通人的三大隐性诱惑与陷阱</strong>：
+              <ul>
+                <li><strong>盘中实时跳动的报价</strong>：诱惑你每天盯盘、忍不住高抛低吸做波段，最终毁掉复利；</li>
+                <li><strong>交易佣金、买卖价差与折溢价</strong>：频繁小额定投 ETF 可能产生不必要的摩擦成本；</li>
+                <li><strong>细分赛道与杠杆 ETF 陷阱</strong>：买错细分行业（如追高新能源、元宇宙、单国小众 ETF）依然会惨亏，且杠杆 ETF 存在严重的波动率损耗，绝不适合长期持有。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “ETF 本身是一个伟大的金融创新，但华尔街把它变成了鼓动短线投机的工具。如果你买一只宽基 ETF 并坚持永远不交易它，那很棒；但如果你拿它来炒波段，它就是你的敌人。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用 ETF，但只买“超低费率宽基 ETF”且管住手</strong>：绝不碰 2 倍/3 倍杠杆 ETF、反向 ETF 和被媒体热炒的窄基概念 ETF。</li>
+            <li><strong>容易手痒盯盘的人，优先用“场外指数联接基金 + 自动定投”</strong>：场外基金一天只有一个收盘净值，无法盘中秒买秒卖，这种“适度不方便”反而能救你一命。</li>
+            <li><strong>场内买 ETF 时注意流动性与折溢价</strong>：选择规模大、成交活跃、费率最低的头部宽基 ETF，避免在溢价率过高时盲目追买。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch16" data-id="book-4-ch16">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch16" />
+          <label class="chapter-title" for="check-book-4-ch16">第 16 章：承诺超越传统指数的“新范式”——基本面指数与 Smart Beta</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、揭穿华尔街的新包装：Smart Beta 与“基本面指数”真的更聪明吗？</h3>
+          <p>
+            随着传统市值加权指数基金势不可挡，华尔街为了重新收取高额管理费，发明了各种听起来极其高大上的“改良指数”——比如<strong>基本面加权指数（Fundamental Indexing）、等权重指数、红利因子、低波动因子、价值/小盘因子（统称 Smart Beta / 聪明贝塔）</strong>，宣称自己能系统性打败传统市值加权指数。
+          </p>
+          <p>
+            博格用锋利的手术刀剖开了这些“新范式”的真实底色：
+          </p>
+          <ul>
+            <li><strong>本质上只是“披着指数外衣的主动风格押注”</strong>：所谓基本面加权或 Smart Beta，绝大多数其实就是在组合里刻意超配了<strong>价值股（Value）</strong>和<strong>小盘股（Small-Cap）</strong>。</li>
+            <li><strong>历史回测永远完美，实盘往往平庸</strong>：金融公司总是在电脑里跑几百组因子，挑出过去 20 年回测曲线最漂亮的那一组拿来发产品（数据挖掘偏差）；但一旦实盘发行，扣除更高的管理费、更高的定期调仓换手成本和税负后，往往难以持续跑赢简单的标普 500 或全市场指数。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：市值加权指数不可替代的底层优势</h3>
+          <ul>
+            <li><strong>只有市值加权指数才是真正的“市场本身”</strong>：所有非市值加权策略（Smart Beta）都必须定期卖掉涨得好的股票、买入跌得多的股票，这必然带来更高的换手率与交易税费。</li>
+            <li><strong>因子也会经历长达 10 年以上的失效期</strong>：历史上，价值因子、小盘因子都曾连续 5–10 年大幅跑输大盘成长股。绝大多数散户根本熬不过因子失效的低谷期，往往在黎明前割肉离场。</li>
+            <li><strong>费率陷阱</strong>：传统宽基指数费率已低至 0.03%–0.15%，而很多 Smart Beta 产品收费却高达 0.3%–0.6% 甚至更高，先把确定性的优势拱手让人。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “所谓的‘新范式’或 Smart Beta，不过是华尔街给主动选股和风格押注换上的新马甲。它或许能短期领先，但也可能连续十年落后，而你为此付出的高昂费用和换手成本却是实打实的。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 2 条落地启发</h3>
+          <ul>
+            <li><strong>核心仓位坚守“纯正市值加权宽基指数”</strong>：不要被炫酷的量化名词和完美的回测图表忽悠，把 80%–100% 的股票核心仓位稳稳放在最纯粹、费率最低的市值加权宽基上。</li>
+            <li><strong>如果真想尝试红利或价值等因子策略，严格控制比例与费率</strong>：最多作为卫星仓位小比例配置，且只选费率极低、逻辑清晰透明的产品，并做好可能连续几年跑输大盘的心理准备。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch17" data-id="book-4-ch17">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch17" />
+          <label class="chapter-title" for="check-book-4-ch17">第 17 章：本杰明·格雷厄姆怎么看指数投资？（价值投资之父与巴菲特的背书）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、跨世纪的思想共鸣：格雷厄姆晚年的惊人转变</h3>
+          <p>
+            许多人把“价值投资”和“指数投资”当成水火不容的对立面，但博格翻出了<strong>价值投资之父本杰明·格雷厄姆（Benjamin Graham）</strong>在 1976 年去世前不久的最后一次公开访谈。这位写了《证券分析》和《聪明的投资者》、培养出沃伦·巴菲特的一代宗师，晚年竟极其坦诚地宣告：
+          </p>
+          <ul>
+            <li>随着华尔街机构化程度越来越高、信息越来越透明，<strong>靠精细财务分析去寻找被严重低估的个股，对绝大多数投资者（甚至专业机构）来说已经越来越难覆盖研究成本了</strong>。</li>
+            <li>格雷厄姆明确指出：对于没有时间、精力或非凡天赋的“防御型投资者”，<strong>直接投资一个复制整个市场表现的低成本指数组合，不仅是最明智的选择，而且在长期能轻松战胜绝大多数专业基金经理！</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：沃伦·巴菲特的十年赌局与“90/10 遗嘱”</h3>
+          <ul>
+            <li><strong>巴菲特的十年百万美元赌局（2008–2017）</strong>：巴菲特公开向全华尔街对冲基金叫板，赌一只极低费率的<strong>先锋标普 500 指数基金</strong>在 10 年内能跑赢顶级对冲基金专家精挑细选的 5 只母基金（FOF）。结果 10 年期满，标普 500 指数基金暴涨 <strong>125.8%</strong>（年化约 8.5%），而收费极其昂贵的顶级对冲基金组合平均仅涨了 <strong>36%</strong> 左右，巴菲特以碾压级优势完胜！</li>
+            <li><strong>巴菲特写给妻子的遗产配置指令</strong>：巴菲特在 2013 年股东信中明确交代，自己百年之后，给妻子留下的信托资金<strong>不要买主动基金、不要请昂贵顾问</strong>，直接将 <strong>90% 投入极低成本的标普 500 指数基金，10% 投入短期美国国债</strong>。</li>
+            <li><strong>为什么价值投资宗师集体力挺指数？</strong>因为指数投资与价值投资共享最底层的三大铁律：<strong>把股票当企业所有权、忽略市场先生短期情绪、严控成本与安全边际</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “通过定期投资指数基金，一个什么都不懂的业余投资者，竟然往往能够战胜绝大多数专业投资专家。” —— 沃伦·巴菲特（引自本书）
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 2 条落地启发</h3>
+          <ul>
+            <li><strong>不要把“选股大师”当成普通人的模仿模板</strong>：连巴菲特自己都反复提醒，普通人（包括他的家人）最该照抄的作业不是他早年的个股挖掘，而是他极力推荐的<strong>低成本宽基指数基金</strong>。</li>
+            <li><strong>建立坚不可摧的信念底座</strong>：当你读懂了格雷厄姆、巴菲特、保罗·萨缪尔森和约翰·博格这群百年来最顶尖头脑的共同结论，你在熊市里就再也不会轻易动摇。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch18" data-id="book-4-ch18">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch18" />
+          <label class="chapter-title" for="check-book-4-ch18">第 18 章：资产配置 I——股票与债券的平衡之道（Asset Allocation I）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典法则：决定投资组合 90% 长期波动的是“资产配置”</h3>
+          <p>
+            多项学术研究表明，一个投资组合的长期风险与回报特征，<strong>大约 90% 以上取决于你在“股票、债券、现金”之间的配置比例</strong>，而不是你具体挑了哪只个股或什么时候进场。博格给出了极其朴素、人人都能立刻上手的<strong>股债平衡原则</strong>：
+          </p>
+          <ul>
+            <li><strong>博格经典经验法则（“债券比例 ≈ 你的年龄”）</strong>：作为一个简单起点，比如你 30 岁，可以考虑 <strong>70% 股票指数 + 30% 债券指数</strong>；到了 60 岁临近退休，逐步调整为 <strong>40% 股票指数 + 60% 债券指数</strong>（如果包含社保/养老金等隐形类债券资产，股票比例可适当放宽）。</li>
+            <li><strong>格雷厄姆的“25%–75% 黄金护栏”</strong>：无论市场多疯狂，股票比例不超过 75%（留足债券防止暴跌崩盘）；无论市场多悲观，股票比例不低于 25%（留足股票抵御长期通胀）。对大多数人来说，<strong>50/50 或 60/40 的股债平衡组合</strong>就足以跨越几乎所有牛熊周期。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：动态再平衡（Rebalancing）——天然的“高抛低吸”机器</h3>
+          <ul>
+            <li><strong>为什么要定期再平衡？</strong>假设你设定了 60% 股票 + 40% 债券。经过一轮大牛市，股票大涨变成 75%，债券降到 25%，你的组合风险已经悄然失控。此时执行再平衡，卖掉一部分涨高的股票、买入相对便宜的债券，重新恢复 60/40。</li>
+            <li><strong>熊市里的反人性护盾</strong>：当股市腰斩，股票占比跌到 45%、债券升到 55% 时，再平衡会迫使你卖掉稳如泰山的债券、在底部加仓打折的股票——<strong>无需任何预测，机械完成“低买高卖”！</strong></li>
+            <li><strong>再平衡的频率</strong>：不需要每天或每月折腾，<strong>每年一次（如每年底或生日当天）</strong>，或者当偏离目标比例超过 5% 时微调即可；在定投期，甚至可以直接用每月的<strong>新增储蓄资金</strong>去补仓占比偏低的那一类资产，连卖出交易费和税负都省了！</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票为你创造长期财富的增长引擎，而债券则是狂风暴雨中稳住船身的压舱石。没有压舱石的船，往往在看到彼岸之前就已经翻覆。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>根据“风险承受能力 + 风险承受意愿”定好股债比</strong>：年轻、收入稳定、用钱周期 10 年以上可偏重股票（如 70/30 或 80/20）；临近大额用钱或心态偏保守则提高债券比例（如 50/50 或 40/60）。</li>
+            <li><strong>把社保/养老金纳入大盘子考虑</strong>：如果你未来有稳定的国家退休金，它本质上相当于一份庞大的长期债券，这让你的个人投资组合可以比“年龄法则”稍微多配一点股票。</li>
+            <li><strong>设一个年度固定日历提醒做再平衡</strong>：比如每年元旦花 10 分钟检查股债比例并恢复原位，其余 364 天该干嘛干嘛。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch19" data-id="book-4-ch19">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch19" />
+          <label class="chapter-title" for="check-book-4-ch19">第 19 章：资产配置 II——退休规划与终身理财策略（Retirement Investing）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、人生两个截然不同的财富阶段：积累期 vs 提取期</h3>
+          <p>
+            博格提醒投资者，理财不是一成不变的静态游戏，你必须清晰区分人生的两大财务阶段，并用不同的思维应对：
+          </p>
+          <ul>
+            <li><strong>积累期（Accumulation Phase，20–55 岁）</strong>：你有持续的工资现金流，是股票的<strong>净买入者</strong>。在这个阶段，<strong>股市暴跌其实是你最好的朋友</strong>！因为同样的月定投金额，可以在低位买到多得多的便宜份额。此时应保持较高比例的低成本股票宽基指数，尽情享受时间与复利。</li>
+            <li><strong>退休提取期（Distribution Phase，退休后）</strong>：工资停止，你变成资产的<strong>净卖出者</strong>。此时最致命的风险是<strong>“回报顺序风险（Sequence of Returns Risk）”</strong>——如果在刚退休的头两年碰上股市腰斩，你又被迫割肉卖股换生活费，本金可能永远无法恢复。因此退休期必须保有充足的优质债券和现金缓冲。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：退休后的安全提取与“一站式目标日期基金”</h3>
+          <ul>
+            <li><strong>合理的年度提取率（参考“4% 法则”及其审慎调整）</strong>：传统研究认为，股债均衡组合每年提取初始本金的 4%（并随通胀微调），大概率能支撑 30 年退休生活。但博格结合第 9 章的低回报预期提醒大家：<strong>尽量保持适度保守（例如 3%–4% 灵活提取），且股市大跌年份适当缩减非必要开支</strong>，能极大提高退休金的安全性。</li>
+            <li><strong>极简替代方案：低成本目标日期基金（Target-Date Funds）与平衡型指数基金</strong>：如果你连每年一次手动股债再平衡都嫌麻烦，博格认可超低费率的<strong>全市场目标日期指数基金</strong>（自动随你年龄增长，逐年把股票比例平滑调低、债券比例调高）或<strong>60/40 平衡指数基金</strong>，真正做到“买一只基金，管一辈子”。</li>
+            <li><strong>把“趣味账户（Funny Money）”严格锁在 5% 以内</strong>：博格非常懂人性——如果你实在手痒想炒几只个股、追一把热点或买只主动明星基，可以专门划出不超过总资产 <strong>5%</strong> 的“娱乐账户”去过瘾，<strong>核心 95% 绝不许动</strong>！过几年对比两个账户的收益，市场自然会给你上最生动的一课。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “退休规划的核心不是追求账户数字最大化，而是确保你在停止工作后的几十年里，拥有一条永不断裂、能够抵御通胀的安稳现金流。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>尽早开始、持续定投，哪怕金额不大</strong>：25 岁开始每月定投 2000 元，到了 60 岁积累的财富，往往远超 40 岁才开始每月定投 6000 元的人。</li>
+            <li><strong>管不住手痒时，善用“95% 严肃仓 + 5% 趣味仓”隔离法</strong>：用 5% 的小钱满足折腾的欲望，守住 95% 家庭核心财富的安全。</li>
+            <li><strong>临近退休前 5 年，提前搭建“2–3 年生活费现金/短债缓冲池”</strong>：确保退休后哪怕遇到超级大熊市，也有底气几年不卖一股股票，从容等市场回暖。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-4-ch20" data-id="book-4-ch20">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-4-ch20" />
+          <label class="chapter-title" for="check-book-4-ch20">第 20 章：经得起时间考验的投资建议——永远坚守航道（Stay the Course）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书终极收束：博格留给普通投资者的“常识十诫”</h3>
+          <p>
+            在全书最后一章，约翰·博格将自己跨越 65 年华尔街实战与创办先锋领航（Vanguard）的毕生智慧，浓缩为几条朴素却坚如磐石的终极法则，送给每一位渴望实现财务自由的普通人：
+          </p>
+          <ul>
+            <li><strong>1. 铭记均值回归</strong>：今天的冠军往往是明天的输家，永远不要追逐昨日的明星业绩。</li>
+            <li><strong>2. 时间是你的朋友，冲动是你的敌人</strong>：让复利默默工作几十年，绝不要在恐慌或贪婪中打断它。</li>
+            <li><strong>3. 买得对，然后死死拿住（Buy Right and Hold Tight）</strong>：选定合理的股债配置和极低成本宽基指数后，任凭风浪起，稳坐钓鱼台。</li>
+            <li><strong>4. 保持现实的收益预期</strong>：记住双回报公式（股息 + 盈利增长），不被高回报幻想诱入陷阱。</li>
+            <li><strong>5. 忘掉那根针，买下整个草堆</strong>：彻底消除个股风险、行业风险与基金经理风险。</li>
+            <li><strong>6. 把金融中介的抽成降到最低</strong>：费率、换手成本、税负和销售佣金，每一分省下来的成本都是 100% 确定的收益。</li>
+            <li><strong>7. 风险无法完全消除，但可以通过股债平衡来驾驭</strong>：接受短期波动，拒绝高杠杆和赌博。</li>
+            <li><strong>8. 警惕打着创新旗号的金融噪音</strong>：面对五花八门的新基金、热门 ETF、财经专家预测，多用常识反问一句“这到底对谁有利？”</li>
+            <li><strong>9. 投资没有捷径，唯有常识与纪律</strong>：你不需要比华尔街更聪明，只要比华尔街更有耐心、更省成本。</li>
+            <li><strong>10. 永远坚守航道（Stay the Course!）</strong>：这是博格一生最常说、也最重要的一句话——<strong>无论市场如何狂热或崩盘，永远不要偏离你的长期航道！</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “成功的投资其实非常简单：把你的钱投入覆盖全市场的极低成本指数基金，根据年龄配好债券压舱石，屏蔽所有噪音，然后——永远坚守航道（Stay the Course）！”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>二、全书读完后的 3 步立刻行动清单</h3>
+          <ul>
+            <li><strong>第一步：体检现有持仓</strong>：打开你的基金/股票账户，列出每只产品的年度总费率（管理费+托管费+销售服务费），看看有多少高费率主动基金或跟风买的主题基金正在悄悄吞噬你的复利。</li>
+            <li><strong>第二步：设计你的极简“2–3 只基金组合”</strong>：确定你的股债比例（例如 70% 低成本宽基股票指数 + 30% 低成本纯债/利率债基金），开启每月自动定投和红利再投资。</li>
+            <li><strong>第三步：签一份“坚守航道承诺书”</strong>：把你的投资原则写下来，贴在显眼处——下次大盘暴跌 30% 或全民疯狂追高时，拿出来重读一遍，守住你的长期复利。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–20 章，共 20 节） · 《约翰·博格投资常识》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

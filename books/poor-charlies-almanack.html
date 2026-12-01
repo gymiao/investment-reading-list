@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《穷查理宝典》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">查理·芒格（Charlie Munger） / 彼得·考夫曼 编 · Poor Charlie's Almanack</div>
+      <h1>《穷查理宝典》共读笔记</h1>
+      <p>全书核心：掌握跨学科的“多元思维模型”与“人类误判心理学”，用逆向思维避开愚蠢，以常识、耐心与诚信构建一生受用的普世智慧。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 15 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（前置 4 章 + 11 篇经典演讲，共 15 节）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-10-ch1">1. 芒格传略与人生哲学</a>
+        <a class="toc-link" href="#book-10-ch2">2. 生活与学习方法</a>
+        <a class="toc-link" href="#book-10-ch3">3. 芒格主义精华</a>
+        <a class="toc-link" href="#book-10-ch4">4. 投资原则与评估框架</a>
+        <a class="toc-link" href="#book-10-ch5">第 1 讲：如何过上痛苦生活</a>
+        <a class="toc-link" href="#book-10-ch6">第 2 讲：普世智慧格栅模型</a>
+        <a class="toc-link" href="#book-10-ch7">第 3 讲：商业与投资管理</a>
+        <a class="toc-link" href="#book-10-ch8">第 4 讲：可口可乐 2 万亿推演</a>
+        <a class="toc-link" href="#book-10-ch9">第 5 讲：跨学科技能</a>
+        <a class="toc-link" href="#book-10-ch10">第 6 讲：慈善基金投资实践</a>
+        <a class="toc-link" href="#book-10-ch11">第 7 讲：慈善圆桌与财务丑闻</a>
+        <a class="toc-link" href="#book-10-ch12">第 8 讲：2003 金融大灾难</a>
+        <a class="toc-link" href="#book-10-ch13">第 9 讲：学术经济学九大缺陷</a>
+        <a class="toc-link" href="#book-10-ch14">第 10 讲：南加大法学院演讲</a>
+        <a class="toc-link" href="#book-10-ch15">第 11 讲：人类误判心理学（25 种倾向）</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-10-ch1" data-id="book-10-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch1" />
+          <label class="chapter-title" for="check-book-10-ch1">第 1 章：查理·芒格传略与人生哲学</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、书名渊源：致敬本杰明·富兰克林</h3>
+          <p>
+            《穷查理宝典》（<em>Poor Charlie's Almanack</em>）的书名直接致敬美国建国元勋本杰明·富兰克林的《穷理查年鉴》。在芒格心中，富兰克林是“最接近完美”的通才：集科学家、发明家、作家、外交家与企业家于一身，一生追求真理、节俭自律、乐于分享。芒格一生都在践行这种<strong>“实用理性 + 跨学科通才 + 道德自律”</strong>的古典智慧。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、从奥马哈到伯克希尔：在逆境中淬炼的斯多葛精神</h3>
+          <ul>
+            <li><strong>早年经历</strong>：1924 年生于内布拉斯加州奥马哈，少年时曾在巴菲特祖父的杂货店打工（每周 6 天、每天 12 小时，报酬 2 美元），早早体会了勤奋与节俭。二战期间入伍学习气象学，战后凭借极强推理能力被哈佛法学院破格录取并以优等生毕业。</li>
+            <li><strong>人生至暗时刻与绝不自怜</strong>：29 岁时遭遇离婚，净身出户；不久后 9 岁长子泰迪患白血病离世，芒格经常一边抱着垂死的儿子一边在帕萨迪纳街头痛哭；中年后又因白内障手术失误导致左眼失明。面对接连重创，他践行<strong>爱比克泰德（Epictetus）式的斯多葛哲学</strong>——“自怜（Self-pity）是最无用、最有毒的情绪；每次厄运降临，都是检验你品格与学习新事物的机会。”</li>
+            <li><strong>与巴菲特的世纪搭档</strong>：1959 年两人在奥马哈晚宴上一见如故。芒格从律师转型做房地产开发和投资合伙人（1962–1975 年间复合年化近 20%），最终在 1978 年成为伯克希尔·哈撒韦副董事长。巴菲特坦言：“<strong>查理用思想的力量，拓展了我的视野，让我以非同寻常的速度从猩猩进化到了人类。</strong>”</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、芒格的核心人生底色</h3>
+          <ul>
+            <li><strong>追求财务自由不是为了炫耀，而是为了独立</strong>：财富真正的价值在于让你拥有“说不”的底气——拒绝愚蠢的老板、拒绝违背良心的客户、按自己的节奏思考和生活。</li>
+            <li><strong>配得上你想要的东西</strong>：“要得到你想要的某样东西，最可靠的办法，是让你自己配得上它。”无论是理想伴侣、顶级合作伙伴还是投资回报，皆是如此。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “永远不要自怜，因为自怜只会让事情变得更糟。每当你觉得某个厄运正在毁掉你的人生时，你真正毁掉自己的是你的态度。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“财务独立”设为理财第一目标</strong>：积累资产的核心目的不是买奢侈品，而是买断你对时间与尊严的自主权。</li>
+            <li><strong>建立“反自怜”心理防线</strong>：当投资亏损或遭遇人生低谷时，迅速从“抱怨运气”切换到“复盘系统错误 + 寻找下一步最优解”。</li>
+            <li><strong>主动寻找你的“精神偶像与优质伙伴”</strong>：像芒格“与已故的伟人交朋友”一样多读伟人传记，同时在现实中只与诚信、理性、让你变好的人合作。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch2" data-id="book-10-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch2" />
+          <label class="chapter-title" for="check-book-10-ch2">第 2 章：芒格的生活、学习与决策方法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、终生学习机器：“长着两条腿的书”</h3>
+          <p>
+            芒格的孩子们曾戏称父亲是一本“长着两条腿的书”。芒格认为，靠你现有的知识远远不够走完一生，你必须每天起床时都争取比昨天更聪明一点点。<strong>复利不仅适用于金钱，更适用于知识与认知</strong>——持续几十年的高质量阅读和跨学科思考，会让你在关键决策时拥有压倒性的认知优势。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格的四大核心思维工具</h3>
+          <ul>
+            <li><strong>1. 逆向思维（Invert, Always Invert）</strong>：源自德国数学家雅可比的名言“反过来想，总是反过来想”。很多正面难以解决的复杂问题，反过来思考立刻豁然开朗。想知道如何获得幸福，先研究什么会让人痛苦；想知道如何投资成功，先研究哪些蠢事会导致永久性亏光本金，然后坚决避开它们。</li>
+            <li><strong>2. 能力圈（Circle of Competence）</strong>：知道自己知道什么固然重要，但<strong>更关键的是清楚地知道自己不知道什么</strong>。芒格与巴菲特把所有投资机会分成三个筐：“可以做”“不能做”和“太难理解（Too Hard）”。他们把 95% 以上的项目直接扔进“太难理解”筐里，绝不在不擅长的领域勉强挥棒。</li>
+            <li><strong>3. 检查清单（Checklist）</strong>：像民航飞行员起飞前必须逐项核对清单一样，再聪明的人也会因压力、情绪或疏忽而犯低级错误。把重要学科的原则和投资评估要点做成书面检查清单，每次重大决策前逐条核对，能大幅降低犯错概率。</li>
+            <li><strong>4. 警惕“铁锤人倾向”</strong>：马克·吐温说“在手里拿着铁锤的人看来，世界就像一颗钉子”。单一学科专家往往习惯用自己唯一熟悉的工具去强行解释所有现实问题。唯有掌握多学科的“思维模型工具箱”，才能看清事物全貌。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、双轨分析法（Two-Track Analysis）</h3>
+          <p>
+            面对任何重大商业或投资决策，芒格坚持同时走两条轨道：<strong>第一轨，理性分析决定现实利益的客观因素</strong>（商业模式、供需结构、现金流、护城河）；<strong>第二轨，分析在潜意识层面影响决策的心理因素</strong>（包括管理层、市场参与者以及我们自己可能陷入的偏见）。两条轨道互相印证，才能避开绝大多数盲区。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “如果我知道我会死在哪里，我就永远不去那个地方。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给自己的投资建一个“太难理解”垃圾桶</strong>：看不懂的行业、算不清的商业模式、听不懂的金融衍生品，果断跳过，不因“怕错过”而硬上。</li>
+            <li><strong>做重大买入前执行“事前验尸（Pre-mortem）”</strong>：用逆向思维写下“假设 3 年后这笔投资亏了 50%，最可能是什么原因导致的？”，逐一排查致命漏洞。</li>
+            <li><strong>制作一页“个人买入检查清单”</strong>：包含估值、负债率、现金流、竞争格局、自己是否受从众情绪影响等 5–8 条硬标准，达不到就不下单。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch3" data-id="book-10-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch3" />
+          <label class="chapter-title" for="check-book-10-ch3">第 3 章：芒格主义——伯克希尔与威斯科的智慧精华</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、避免愚蠢，比追求聪明更重要</h3>
+          <p>
+            本章汇集了芒格在伯克希尔·哈撒韦和威斯科金融公司历年股东大会上最犀利、最幽默的即兴问答。贯穿其中的第一条铁律就是：<strong>长期致胜的秘诀，不是比别人更聪明，而是持续做到不愚蠢。</strong>就像网球业余赛和围棋对局，大多数人不是被对手的神来之笔打败，而是死于自己的非受迫性失误。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格主义的五大处世与商业箴言</h3>
+          <ul>
+            <li><strong>1. 拥有“摧毁自己最爱观念”的勇气</strong>：芒格强调：“如果我不能比世界上最聪明的人更能反驳这个观点，我就不配拥有这个观点。”大多数人把观点当成身份认同，一被质疑就本能防卫；真正的理性者每年都要主动推翻至少一个自己深信不疑的旧观念。</li>
+            <li><strong>2. 构建“无缝信任之网”</strong>：文明社会效率最高的运行方式不是层层繁琐的官僚审计，而是<strong>只和值得信赖的人打交道</strong>。伯克希尔总部只有二十多人，却管理着数百家子公司，核心就在于极高标准的品格筛选与充分授权，大幅降低了交易与监管成本。</li>
+            <li><strong>3. 永远不要低估激励机制的力量</strong>：联邦快递（FedEx）曾因按小时付薪导致夜班分拣工故意磨洋工、包裹总误点；改成“按班次付薪，分拣完就能提前下班”后，问题一夜解决。凡是可以用利益解释的行为，就不要归咎于蠢或坏。</li>
+            <li><strong>4. 对极端意识形态保持高度警惕</strong>：极端的政治、宗教或投资教条会像“卷心菜一样把大脑锁死”。一旦年轻人过早公开宣扬某种极端立场，一致性倾向会迫使他一辈子为这个错误立场辩护。</li>
+            <li><strong>5. 忍受波动的心理素质</strong>：“如果你无法在 100 年内泰然面对 2–3 次 50% 的股价下跌，那你就不适合当普通股股东，活该拿到平庸的回报。”</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “像我们这样的人，之所以能获得如此巨大的长期优势，是因为我们一直在努力做到不愚蠢，而不是努力变得非常聪明。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>做投资决策前，强迫自己写一段“反方辩护词”</strong>：如果你说不出看空某家公司最有力的 3 个理由，说明你还没真正看懂它。</li>
+            <li><strong>看透金融机构的激励机制</strong>：基金经理赚管理费、券商赚佣金、理财顾问赚提成——永远先问“对方是怎么赚钱的”，再决定是否采纳他的建议。</li>
+            <li><strong>把“承受 50% 回撤”写进预期</strong>：提前在心理和仓位上做好准备，不加杠杆、不用短期急用钱炒股，才能在暴跌中活下来。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch4" data-id="book-10-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch4" />
+          <label class="chapter-title" for="check-book-10-ch4">第 4 章：芒格的投资原则与评估框架</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、关键跃迁：从“捡烟蒂”到“以合理价格买伟大企业”</h3>
+          <p>
+            早年巴菲特深受导师格雷厄姆影响，热衷于买价格极低、但质地平庸的“烟蒂股”（便宜到还能免费吸最后一口）。但随着资金规模扩大，“烟蒂策略”越来越难施展。<strong>芒格推动了巴菲特一生最重要的一次进化</strong>：说服他放弃平庸的便宜货，转向<strong>“以合理的价格买入伟大的企业，远胜于以便宜的价格买入平庸的企业”</strong>。
+          </p>
+          <p>
+            经典分水岭案例是 1972 年收购<strong>喜诗糖果（See's Candies）</strong>：当时伯克希尔以 2500 万美元买下它（3 倍净资产，在当年看来“很贵”），但喜诗糖果凭借强大的品牌溢价、极低的资本再投入和源源不断的自由现金流，几十年间为伯克希尔贡献了超过 20 亿美元的税前利润，直接重塑了巴芒二人的投资哲学。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格的“好生意”四大筛选标准</h3>
+          <ul>
+            <li><strong>1. 我们能理解的业务</strong>：处于能力圈内，商业逻辑简单透明，未来 10 年的竞争格局大概率清晰可预测。</li>
+            <li><strong>2. 拥有持久竞争优势（宽护城河）</strong>：具备强大的品牌心智（可口可乐、喜诗糖果）、极低的成本优势（好市多 Costco、盖可保险 GEICO）、网络效应或高转换成本，能长期获得远超资本成本的高 ROE（净资产收益率）。</li>
+            <li><strong>3. 诚实且能干的管理层</strong>：把股东当合伙人而非提款机，在资本配置上理性克制，不盲目并购、不粉饰报表。</li>
+            <li><strong>4. 具有吸引力的合理价格（安全边际）</strong>：再好的公司如果买价离谱也会变成糟糕的投资，必须耐心等待市场先生犯错或短期利空给出的合理击球区。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、集中投资与“坐等投资法（Sit-on-Your-Ass Investing）”</h3>
+          <ul>
+            <li><strong>极度集中，拒绝平庸分散</strong>：芒格认为，普通人一辈子真正能遇到的绝佳投资机会屈指可数。把资金分散在 50–100 只平庸股票上是“无知的保护伞”；当你深度研究并遇到赔率极高、确定性极强的机会时，就应该下重注。</li>
+            <li><strong>坐等屁股功夫（Sit-on-Your-Ass）</strong>：好公司买进之后，只要护城河和基本面没坏，最好的操作就是<strong>什么都不做</strong>。频繁买卖不仅产生摩擦成本和税收损耗，更会让你错失长期复利的爆炸阶段。“赚大钱不是靠买和卖，而是靠等待。”</li>
+            <li><strong>警惕“资本支出黑洞”</strong>：芒格极度讨厌那种账面有利润、但每年必须把所有现金再投回买新机器才能勉强维持生存的生意（例如早年的伯克希尔纺织厂）。他更偏爱年底能把真金白银现金直接放进股东口袋的轻资产高回报生意。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “宏观是我们必须接受的，微观才是我们可以有所作为的。以合理的价格买一家伟大的公司，然后屁股坐稳，享受复利。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“20 次打孔卡”约束交易频率</strong>：假设你一辈子只能做 20 次重大投资决定，每买一次就打一个孔，这会瞬间逼着你过滤掉 99% 的冲动交易。</li>
+            <li><strong>学会看“自由现金流”而非只看净利润</strong>：分辨哪些公司是真正能生金蛋的“喜诗糖果”，哪些是需要不断烧钱续命的“纺织厂”。</li>
+            <li><strong>耐心等待“好球带”</strong>：市场没有规定你必须每天挥棒，拿住现金或宽基指数耐心等待，等真正看懂且价格合理的机会出现再果断出手。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch5" data-id="book-10-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch5" />
+          <label class="chapter-title" for="check-book-10-ch5">第 1 讲：哈佛学校毕业典礼演讲（1986）——如何保证过上痛苦的生活</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、演讲背景：强尼·卡森的逆向神来之笔</h3>
+          <p>
+            1986 年 6 月，芒格受邀在洛杉矶哈佛学校（他儿子就读的中学）毕业典礼上演讲。他借鉴了著名脱口秀主持人强尼·卡森的创意：<strong>我不打算老生常谈地告诉你们如何获得幸福，而是用逆向思维，告诉你们如何百分百保证过上极其痛苦的生活。</strong>这篇简短却犀利的演讲，是逆向思维在人生规划中最经典的示范。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格总结的“保证痛苦”七大秘方</h3>
+          <ul>
+            <li><strong>1. 服用化学物质改变心智（酗酒与吸毒）</strong>：这是摧毁健康、理智、家庭与事业最快、最可靠的捷径。</li>
+            <li><strong>2. 嫉妒（Envy）</strong>：巴菲特和芒格反复强调，在七宗罪里，嫉妒是唯一一种<strong>既没有半点乐趣、又会持续折磨自己</strong>的愚蠢情绪。“驱动世界前进的不是贪婪，而是嫉妒。”</li>
+            <li><strong>3. 怨恨与记仇（Resentment）</strong>：紧紧抱住过去的委屈和仇恨不放，相当于自己喝下毒药，却指望别人难受。</li>
+            <li><strong>4. 反复无常、不可信赖</strong>：不要信守承诺。只要你习惯性爽约、推诿、不靠谱，很快就会被所有优质的人脉、机会和合作圈子永久拉黑。</li>
+            <li><strong>5. 只从自己的直接经验学习，拒绝向他人和历史学习</strong>：世界那么大，陷阱那么多，如果每个坑都要亲自跳进去摔断腿才长记性，人生根本不够摔。聪明人从自己的错误中学习，真正有智慧的人从别人和历史的错误中学习。</li>
+            <li><strong>6. 遭遇挫折就彻底躺平、一蹶不振</strong>：人生必然充满逆风，一旦在第一次或第二次重大打击后就放弃挣扎、沉溺自怜，你就能确保后半生永远困在泥潭里。</li>
+            <li><strong>7. 忽视“逆向思维”</strong>：从不反过来想问题，只凭直觉和一厢情愿行事，自然会在人生关键路口精准踩雷。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “反过来想，总是反过来想。如果你把这些必定导致痛苦的蠢事全部避开，你的生活大概率会过得非常幸福而成功。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>写一张自己的“投资绝不做清单”</strong>：比如“绝不借钱炒股、绝不碰看不懂的高息理财、绝不听内幕消息满仓押注”，守住底线就已经跑赢 80% 的人。</li>
+            <li><strong>戒掉投资中的“嫉妒心”</strong>：看到别人靠币圈或妖股暴富时，提醒自己“那不是我的钱”，嫉妒引发的 FOMO（错失恐惧）是接盘亏损的最大推手。</li>
+            <li><strong>多读金融泡沫与破产史</strong>：用别人的真金白银和血泪教训（如 1929 崩盘、LTCM 爆仓、2000 互联网泡沫）替自己交学费。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch6" data-id="book-10-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch6" />
+          <label class="chapter-title" for="check-book-10-ch6">第 2 讲：论基本的、普世的智慧（1994）——多元思维模型与格栅理论</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：什么是“思维模型的格栅（Latticework of Mental Models）”？</h3>
+          <p>
+            1994 年在南加州大学商学院的这场演讲，是芒格思想体系最著名、最具奠基性的一篇。芒格指出：孤立的事实毫无用处，如果你不能把事实挂在一个<strong>跨学科的理论框架（格栅）</strong>上，它们就无法被真正理解和调用。你不需要精通所有学科的细枝末节，只需要掌握各个基础学科中真正重要的<strong> 80–90 个核心思维模型</strong>（其中最重要的不过十几二十个），就能看透 90% 的商业与投资本质。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、必须掌握的跨学科核心思维模型</h3>
+          <ul>
+            <li><strong>数学（复利、排列组合、决策树）</strong>：必须把初等数学和费马-帕斯卡概率论内化为本能，学会用期望值与赔率思考，而不是凭感觉下注。</li>
+            <li><strong>会计学</strong>：商业的通用语言，但必须看透它的局限性——会计只能记录历史成本和静态数字，无法自动衡量品牌商誉、研发护城河或管理层造假动机。</li>
+            <li><strong>工程学（冗余备份与临界点）</strong>：桥梁设计要留足安全冗余，这在投资中就是格雷厄姆的<strong>安全边际</strong>；同时理解“断裂点”和“核反应临界质量”概念。</li>
+            <li><strong>生物学与进化论</strong>：商业生态就像自然界，企业不断竞争、适应、占据生态位（如微软、可口可乐），一旦生态剧变（如技术颠覆），无法进化的物种就会灭绝。</li>
+            <li><strong>心理学</strong>：理解人类大脑的认知捷径与系统性误判（如激励、从众、社会认同、巴甫洛夫条件反射），这是防止自己犯错和看懂消费品牌的钥匙。</li>
+            <li><strong>微观经济学（规模优势与细分市场）</strong>：理解规模经济带来的成本碾压、信息优势、品牌心智、学习曲线，以及“过度竞争如何摧毁全行业利润”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、股市就像赛马场的“彩池系统（Pari-mutuel System）”</h3>
+          <p>
+            芒格用赛马场做了一个绝妙类比：在赛马彩池中，<strong>一匹显而易见的快马，赔率极低；一匹不被看好的慢马，赔率极高</strong>。人人都能看出谁是好公司，但股市价格已经把大家的共识计入赔率了。投资的真正诀窍不是“只买好公司”，而是<strong>寻找“被市场错误定价的赔率”</strong>——耐心观察，只在真正出现“胜率高、赔率也高”的错杀机会时重拳出击。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “你必须知道重要学科的重要理论，并经常使用它们——要全部都用上，而不是只用几种。大多数人都只使用学过的一个学科的思维模型，比如说经济学，试图用一种方法来解决所有问题。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>打破“只看财报或 K 线”的单一视角</strong>：分析一家公司时，同时用心理学（消费者为何复购）、微观经济学（竞争壁垒在哪）和数学（估值赔率是否划算）交叉验证。</li>
+            <li><strong>区分“好公司”和“好投资”</strong>：用彩池思维提醒自己——哪怕是全世界最好的公司，在估值透支未来 10 年增长时买入，依然可能是糟糕的投资。</li>
+            <li><strong>有意识地收集自己的“核心模型笔记”</strong>：每读完一门基础学科（物理、生物、心理、经济），提炼 3–5 个最底层的规律，并刻意在日常决策中练习使用。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch7" data-id="book-10-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch7" />
+          <label class="chapter-title" for="check-book-10-ch7">第 3 讲：论基本的、普世的智慧（修订版，1996）——商业与投资管理</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、演讲深化：从理论框架走向商业实战与华尔街真相</h3>
+          <p>
+            1996 年在斯坦福法学院的演讲中，芒格进一步拆解了商业世界的底层竞争规律，并毫不留情地剖析了现代投资管理业的制度性弊端。他指出，商业世界最核心的秘密在于<strong>规模优势与品牌心智的叠加</strong>，以及看清“技术进步究竟造福了股东，还是只造福了消费者”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、商业世界的五大硬核规律</h3>
+          <ul>
+            <li><strong>1. 规模优势的几何学本质</strong>：油罐的体积与半径的三次方成正比，而建造所需的钢材面积只与半径的二次方成正比——越大越省成本。在商业中，电视广告覆盖、全国物流网络、零售仓储（如沃尔玛、好市多）都存在显著的规模优势。</li>
+            <li><strong>2. 信息优势与社会认同</strong>：当一家品牌家喻户晓时，消费者无需花时间研究就能放心购买，这种“降低用户选择成本”的心智垄断是最稳固的护城河之一。</li>
+            <li><strong>3. 警惕“技术升级陷阱”</strong>：芒格以伯克希尔早年经营的纺织厂为例：当市场上出现效率翻倍的新型织布机时，纺织厂老板们陷入了囚徒困境——不买会被淘汰，大家都买了之后产能过剩、布价大跌，<strong>最终节省下来的成本全部让利给了消费者，股东一分钱没赚到</strong>。</li>
+            <li><strong>4. 寡头垄断 vs. 恶性竞争</strong>：像航空业、早期电脑制造业那样产品高度同质化、资本开支巨大的行业，几乎注定毁灭股东价值；而像箭牌口香糖、可口可乐、评级机构等拥有垄断定价权的领域，才能持续产生超额回报。</li>
+            <li><strong>5. “癌症手术式”管理法则</strong>：当企业内部出现局部腐烂或亏损业务时，必须像外科医生切除肿瘤一样果断止损，绝不能姑息拖延。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、戳破投资管理业的“收费悖论”</h3>
+          <p>
+            芒格尖锐指出：整个主动投资管理行业加在一起，扣除高额管理费、交易佣金和冲击成本后，<strong>作为一个整体必然跑输市场平均（指数）</strong>。但无数基金经理为了保住饭碗，依然每天忙碌地频繁换手、迎合短期业绩考核，陷入“看似勤奋实则损耗客户财富”的怪圈。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在竞争激烈的商品化行业里，技术进步带来的所有好处，最终几乎全部流向了消费者，而不是公司股东。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>优先选择“赢家通吃或寡头格局”的行业</strong>：避开那种产品无差异、只能靠打价格战和不断买新设备续命的重资产苦生意。</li>
+            <li><strong>警惕高费率主动基金的“伪勤奋”</strong>：如果自己没有深度选股能力，低成本宽基指数基金就是绕开华尔街收费陷阱的最佳选择。</li>
+            <li><strong>买股票时问一句“新技术出现会帮它还是害它”</strong>：分清哪些公司能把技术红利留给自己，哪些只是被迫不断追加资本开支的打工仔。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch8" data-id="book-10-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch8" />
+          <label class="chapter-title" for="check-book-10-ch8">第 4 讲：关于现实思维的现实思考（1996）——可口可乐 2 万亿美元商业推演</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、一场震撼商界的思想实验</h3>
+          <p>
+            这篇演讲是芒格展示“如何运用多元思维模型做现实商业推演”的巅峰之作。他设定了一个假设场景：<strong>现在是 1884 年的亚特兰大，你手里只有 200 万美元启动资金，目标是到 2034 年（150 年后）打造一家市值 2 万亿美元、且中途累计分红数千亿美元的非酒精饮料帝国——你会怎么设计这家公司？</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、用五大基本原则一步步推演出“可口可乐”</h3>
+          <ul>
+            <li><strong>原则 1：先算数学账，确保市场天花板足够大</strong>：2 万亿美元市值意味着必须覆盖全球数十亿人口、高频日常复购（每天喝水是刚需），且单份售价极低但毛利极高（糖水成本极低）。</li>
+            <li><strong>原则 2：彻底锁死商标与配方，防止山寨分流</strong>：不能卖散装无品牌糖水，必须注册强辨识度商标（Coca-Cola）和独特瓶身，同时通过特许装瓶体系让本地装瓶商出钱建厂铺渠道，自己牢牢掌控核心浓缩糖浆配方与品牌定价权。</li>
+            <li><strong>原则 3：调动心理学“操作性条件反射 + 巴甫洛夫联想”</strong>：
+              <ul>
+                <li><strong>生理奖励</strong>：用糖分（能量）、咖啡因（轻度成瘾与提神）、气泡与冰爽口感（在炎热天气下提供强烈感官愉悦）形成高频复购习惯；</li>
+                <li><strong>情感联想</strong>：持续砸巨资把品牌与奥运会、圣诞老人、阳光沙滩、俊男美女和快乐团聚绑定在一起，让消费者一看到红色标志就自动联想到快乐；</li>
+                <li><strong>社会认同</strong>：做到“触手可及（随处可见）”，人人都在喝，新消费者自然跟着喝。</li>
+              </ul>
+            </li>
+            <li><strong>原则 4：利用“Lollapalooza 效应”实现自我强化</strong>：不是靠单一优势，而是让<strong>生理成瘾 + 巴甫洛夫情感联想 + 社会认同 + 全球规模分销 + 极低成本 + 强商标保护</strong>六股力量同向共振，形成几乎无法被竞争对手攻破的超级护城河。</li>
+            <li><strong>原则 5：用逆向思维预判并避开毁灭性错误</strong>：绝不随便改变深入人心的经典口味（1985 年“新可乐”惨败就是反面教材）；绝不因贪婪而把价格涨到让竞争对手有机可乘；绝不放松对全球品控与分销网点的投入。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “通过这种逆向与跨学科的现实思考，我们可以清楚地看到：一家真正伟大的消费品企业，本质上是多种心理学力量、规模经济学和商业纪律共同叠加产生的 Lollapalooza 奇迹。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学会拆解“超级大牛股”的底层共振因素</strong>：不要只看单季营收增速，试着像芒格拆解可口可乐一样，画出一家公司的护城河清单——它是否同时具备心理黏性、规模优势和定价权？</li>
+            <li><strong>警惕“单一因素驱动”的脆弱生意</strong>：只靠短期流量红利或单一爆款支撑的公司很难穿越周期，真正伟大的企业往往是多股力量相互加强。</li>
+            <li><strong>重视企业的“资本分配与品牌自律”</strong>：观察管理层是否在主业足够强大时乱搞盲目多元化，或为了短期利润透支品牌信誉。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch9" data-id="book-10-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch9" />
+          <label class="chapter-title" for="check-book-10-ch9">第 5 讲：专业人士需要更多跨学科技能（1998）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、痛批现代教育的“学科孤岛（Silos）”弊端</h3>
+          <p>
+            1998 年在加州大学圣塔芭芭拉分校的演讲中，芒格直指现代大学与职业教育的最大结构性缺陷：<strong>学术界为了评职称和发论文，把知识切成了互不相通的狭窄孤岛</strong>。经济学家不学心理学，法学家不懂基础数学和会计学，医生只看局部器官而忽视系统影响，结果培养出大量手里只握着一把锤子的“狭隘专家”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、为什么复杂现实问题必须靠跨学科思维解决？</h3>
+          <ul>
+            <li><strong>现实世界从不按大学系别划分问题</strong>：你遇到的任何真实商业、投资或社会难题，往往同时牵涉财务核算、组织激励、人类心理、法律制度与物理约束。只用单一学科的视角看问题，必然盲人摸象。</li>
+            <li><strong>“跨过篱笆”偷师的威力</strong>：芒格认为，虽然学术界厌恶外行“越界”，但真正最容易摘取的智慧果实，恰恰长在学科交叉的边界上。把物理学里的临界质量、生物学里的自然选择、心理学里的认知偏误引入商业分析，往往能降维打击只懂本行套路的同行。</li>
+            <li><strong>通才如何避免“样样通、样样松”？</strong>：芒格强调“重点抓大放小”——你不必在每个学科都拿博士学位，只需扎实掌握每个基础学科中<strong>最核心、最经得起时间检验的底层大原理</strong>，并知道在面对超出能力圈的深水区时及时请教或避开。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “现实世界的问题不会因为你只学过经济学，就乖乖地只用经济学规律来运行。如果你想成为一个真正称职的思考者，你必须勇敢地跨越学科的篱笆。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给自己的阅读书单做“跨学科配比”</strong>：不要只读股票 K 线和财报书，每年固定读几本心理学、历史传记、科普物理/生物学和微观经济学经典。</li>
+            <li><strong>警惕“单一领域权威”的跨界预测</strong>：诺贝尔物理学奖得主炒股照样会亏光（如牛顿在南海泡沫中破产），名牌大学教授也可能在现实商业中栽跟头——独立核验逻辑，而非盲信头衔。</li>
+            <li><strong>用“多学科滤镜”复盘一次失误</strong>：下次遇到工作或投资失误，试着分别从“激励机制”“心理偏差”“概率数学”三个维度各写一条复盘原因。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch10" data-id="book-10-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch10" />
+          <label class="chapter-title" for="check-book-10-ch10">第 6 讲：一流慈善基金的投资实践（1998）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、机构投资界的“愚蠢常规”</h3>
+          <p>
+            1998 年，芒格受邀在基金会财务官会议上发言，毫不客气地揭露了大型慈善基金、大学捐赠基金和养老金在投资管理上的普遍乱象：这些机构手里握着最适合做超长期价值投资的永久资金，却因为<strong>怕担责、从众、迷信金融顾问</strong>，把钱分散交给几十家收费高昂、频繁换手的外部基金经理，结果扣除费用后常年跑输简单的指数基金。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格为长期资金开出的四剂良方</h3>
+          <ul>
+            <li><strong>1. 彻底警惕“投资顾问与基金管理层的双重收费黑洞”</strong>：如果市场长期名义回报只有 7%–8%，而投资顾问、基金经理、交易摩擦和托管费合计吃掉 2%–3%，复利几十年后，金融中介就合法地拿走了你一半以上的终端财富。</li>
+            <li><strong>2. 摆脱“机构从众心理（Institutional Imperative）”</strong>：很多基金会受托人遵循“只要我按行业常规亏钱，我就不会被开除；如果我特立独行亏钱，我就会被问责”。这种防御性从众直接扼杀了独立思考和超额收益。</li>
+            <li><strong>3. 集中配置真正极少数卓越标的，或直接低成本指数化</strong>：要么像伯克希尔和耶鲁捐赠基金那样，找到极少数真正具备长期护城河、低换手、品格端正的投资管理人/伟大企业（如芒格盛赞的好市多 Costco）集中长期持有；如果找不到，<strong>直接买入极低费率的指数基金</strong>，比雇佣一群平庸的昂贵专家明智得多。</li>
+            <li><strong>4. 用“所有者心态”管理资金</strong>：把每一分钱都当成自己家族的血汗钱，关心长期真实购买力增长，而不是季度净值波动或同业排名。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在投资管理领域，最讽刺的现实是：你付给华尔街的费用越高，你最终得到的回报往往越低。但人类天生习惯相信‘越贵的东西越好’，这在金融业是个代价高昂的错觉。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>算清你持仓基金的“真实总费率”</strong>：把管理费、托管费、申购赎回费和隐性换手交易成本加起来看，长期投资必须死磕低费率。</li>
+            <li><strong>警惕“伪分散”的基金拼盘</strong>：同时买十几只风格趋同的主动基金，既交了高昂管理费，又拿到了接近指数的平庸结果，不如直接定投宽基指数。</li>
+            <li><strong>不要用“过去 1 年业绩排名”挑基金或股票</strong>：机构和散户最常犯的错误就是在高位追买去年冠军，在低谷割肉今年垫底。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch11" data-id="book-10-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch11" />
+          <label class="chapter-title" for="check-book-10-ch11">第 7 讲：慈善圆桌会议早餐会演讲（2000）——商业道德、财务丑闻与激励扭曲</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、互联网泡沫巅峰期的清醒警钟</h3>
+          <p>
+            2000 年 11 月，正值美国互联网科技泡沫达到狂热顶点并开始破裂之际。芒格在这场演讲中深度剖析了牛市狂热如何一步步腐蚀商业道德、会计准则与投资理性，并预言了随后爆发的一系列巨型企业财务丑闻。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、牛市狂热背后的三大道德与财务毒瘤</h3>
+          <ul>
+            <li><strong>1. “财富效应（Wealth Effect）”制造的消费与盈利幻觉</strong>：当股市泡沫让数以百万计的人账面暴富时，他们会疯狂借债消费，进而推高企业短期利润，让企业看起来像是“业绩高速增长”，从而进一步推高股价——这是一种典型的<strong>反身性泡沫幻觉</strong>，一旦股价逆转，消费和利润会双双塌方。</li>
+            <li><strong>2. 股票期权激励的会计造假（不计入成本的荒唐规则）</strong>：当年美国大量科技公司给高管派发天量股票期权，却在会计准则游说下<strong>不把期权价值计入公司费用</strong>，人为虚增了巨额账面利润。芒格怒斥这种行为是“公开的偷窃与腐败”——为了抬高短期股价方便自己套现，高管们不惜编造故事、掏空公司长期价值。</li>
+            <li><strong>3. “大家都这么干”的道德滑坡</strong>：芒格引用“偷窃会传染”的心理学规律：一旦行业里有人靠财务造假、夸大业绩大赚特赚却不受惩罚，原本诚实的竞争对手也会被迫跟进，最终导致整个行业的诚信体系崩溃。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果某项制度设计允许人们在不受惩罚的情况下，通过篡改数字和讲故事轻松暴富，那么人性中阴暗的一面迟早会把整栋大楼烧成灰烬。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看财报时重点核查“股权激励费用”与“自由现金流”</strong>：如果一家公司账面净利润很漂亮，但大额股权激励不断稀释老股东、且经营现金流长期低于净利润，务必拉响警报。</li>
+            <li><strong>在全民狂热时保持逆向警觉</strong>：当身边从未买过股的人都在讨论暴富故事、靠炒股浮盈升级消费时，往往意味着“财富效应泡沫”已接近尾声。</li>
+            <li><strong>把“管理层诚信”作为一票否决项</strong>：凡是有财务造假前科、频繁画大饼减持套现的公司，无论估值看起来多便宜都坚决不碰。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch12" data-id="book-10-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch12" />
+          <label class="chapter-title" for="check-book-10-ch12">第 8 讲：2003 年的金融大灾难（2000 预言性演讲）——衍生品与会计腐败</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、惊人的先知式寓言</h3>
+          <p>
+            2000 年，芒格以“回顾 2003 年发生的虚构金融大灾难”为叙事框架发表了这篇极具前瞻性的演讲。短短一两年后，<strong>安然（Enron）、世通（WorldCom）倒闭、安达信会计师事务所解体</strong>，乃至 2008 年由复杂衍生品引爆的全球次贷危机，几乎一字不差地应验了芒格当年的每一个警告！
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、引爆金融系统性灾难的四大核心病灶</h3>
+          <ul>
+            <li><strong>1. 场外金融衍生品的“大规模杀伤性武器”属性</strong>：复杂的金融衍生品（如长期互换、信用违约掉期）让金融机构可以在合同签订当天，就利用自编的乐观数学模型把未来 20 年虚无缥缈的“预期利润”提前确认为当期利润，交易员立刻拿走巨额现金奖金，而把绵延数十年的隐性爆雷风险留给股东和纳税人。</li>
+            <li><strong>2. 会计审计独立性的彻底崩塌</strong>：本该担任资本市场“看门人”的大型会计师事务所，同时向被审计公司兜售高额管理咨询服务。为了保住肥厚的咨询费大单，审计师对客户的激进会计做账睁一只眼闭一只眼，沦为造假帮凶。</li>
+            <li><strong>3. 金融工程模型里的“黑天鹅盲区”</strong>：华尔街热衷于用正态分布（高斯分布）给高杠杆金融资产定价，却无视极端危机下所有资产相关性瞬间趋近于 1 的现实（如 1998 年长期资本管理公司 LTCM 的惨败）。</li>
+            <li><strong>4. 杠杆叠加不透明资产负债表</strong>：当极高杠杆遇上无法准确估值的衍生品敞口，哪怕市场出现微小流动性紧缩，也会引发连环保证金追缴和雪崩式踩踏。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “把复杂的衍生品合约、按模型估值的激进会计准则，以及按当年虚增利润发放巨额奖金的激励机制混在一起，就像往装满汽油的地下室里扔火柴。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>坚决远离看不懂的复杂金融衍生品</strong>：雪球结构、高杠杆期权、多层嵌套信托等产品，一旦说明书读三遍还不明白收益和风险从哪来，一律不买。</li>
+            <li><strong>投资金融股时把“资产负债表透明度与风控文化”放第一位</strong>：银行、保险和券商是天然高杠杆行业，宁可放弃高增长噱头，也要选拨备充足、风控保守的机构。</li>
+            <li><strong>警惕“按未来预期提前确认利润”的商业模式</strong>：无论科技股还是金融股，真金白银落袋为安的现金流，永远比模型算出来的纸面利润可靠。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch13" data-id="book-10-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch13" />
+          <label class="chapter-title" for="check-book-10-ch13">第 9 讲：学术经济学的九大缺陷（2003）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么经济学很重要，但学术界却走了弯路？</h3>
+          <p>
+            2003 年在加州大学圣塔芭芭拉分校，芒格发表了对主流学术经济学最系统、最犀利的批判。他高度认可亚当·斯密的自由市场、分工、比较优势等核心洞见，但严厉批评当代学院派经济学为了追求“伪精确的数学优雅”，严重脱离了真实世界的人性与商业规律。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格总结的学术经济学“九大缺陷”</h3>
+          <ul>
+            <li><strong>1. 致命的自我封闭（拒绝跨学科）</strong>：经济学把其他基础学科（心理学、生物学、工程学、历史学）拒之门外，沉溺在孤立的“铁锤人”世界里。</li>
+            <li><strong>2. “物理学嫉妒（Physics Envy）”</strong>：妄图把充满人性变数和复杂反馈的经济学，塞进像牛顿力学一样严丝合缝的纯数学公式里，结果追求到了“精确的错误”，而丢掉了“模糊的正确”。</li>
+            <li><strong>3. 忽视心理学与非理性行为</strong>：死守“绝对理性经济人”假设，无视人类普遍存在的误判倾向、羊群效应、嫉妒心和巴甫洛夫联想（直到行为经济学兴起才略有改观）。</li>
+            <li><strong>4. 对“微观经济学与宏观经济学”的人为割裂</strong>：忽视宏观现象本质上是由无数微观个体、企业与制度互动涌现的结果，过度迷信宏观数学预测模型。</li>
+            <li><strong>5. 忽视“二次及高阶效应”与非线性突变</strong>：像工程学和生态学一样，经济系统充满连锁反应和临界点，只算一阶直接影响往往得出南辕北辙的政策结论。</li>
+            <li><strong>6. 过度迷信“有效市场假说（EMH）”的极端版本</strong>：把市场当成时刻完全理性的机器，无视极端泡沫和恐慌错杀的存在（芒格笑称：如果市场完全有效，我和巴菲特早就去街头流浪了）。</li>
+            <li><strong>7. 忽视“美德、诚信与社会信任资本”的经济价值</strong>：纯数学模型算不出一个社会里“高度诚信”能省下多少法律、审计与摩擦成本，但它恰恰是经济繁荣的基石。</li>
+            <li><strong>8. 忽视“路径依赖”与规模效应的现实威力</strong>：传统教科书假设“边际收益递减”，但在现实商业（如互联网、品牌消费品、零售巨头）中，常常出现“强者恒强、赢家通吃”的规模报酬递增。</li>
+            <li><strong>9. 忽视会计腐败、激励扭曲与制度漏洞</strong>：不深入研究真实企业财报和公司治理中的代理人道德风险，导致理论模型对安然式危机和金融泡沫束手无策。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “宁要模糊的正确，不要精确的错误。经济学家患上了严重的‘物理学嫉妒’，总想把复杂多变的人类行为塞进漂亮的微分方程里。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>不要迷信任何“精确到小数点后两位”的目标价预测</strong>：企业估值是一门结合商业洞察的艺术，给出一个保守的安全边际区间（模糊的正确）远比复杂 DCF 模型靠谱。</li>
+            <li><strong>用“有效市场”与“非有效市场”的辩证视角看股市</strong>：市场大多数时候是相对有效的（所以很难靠天天短线赚快钱），但在极端恐慌或狂热时又会明显失效（这正是价值投资者的好球带）。</li>
+            <li><strong>关注“规模报酬递增”的护城河企业</strong>：在评估商业模式时，重点寻找那些规模越大、成本越低、用户黏性越强的行业龙头。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch14" data-id="book-10-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch14" />
+          <label class="chapter-title" for="check-book-10-ch14">第 10 讲：南加州大学法学院毕业典礼演讲（2007）——一生受用的普世智慧清单</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、八十三岁智者的人生总复习</h3>
+          <p>
+            2007 年 5 月，83 岁的芒格在南加州大学法学院毕业典礼上发表了这篇温暖、坦诚且极具穿透力的演讲。它没有复杂的金融术语，而是芒格用毕生阅历提炼出的<strong>人生成功与幸福的极简原则清单</strong>，被誉为全书最适合反复朗读的一篇。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格赠予年轻人的九大人生铁律</h3>
+          <ul>
+            <li><strong>1. 要得到你想要的，最可靠的办法是让自己配得上它</strong>：这是一个极其简单的黄金法则——想找到好伴侣、好工作、好合伙人，先把自己打磨成那样的人。</li>
+            <li><strong>2. 正确的爱应该以仰慕为基础</strong>：不仅爱身边的亲友，也要学会去爱和仰慕人类历史上那些已经逝去的伟大灵魂（科学家、思想家、哲学家），向他们汲取营养。</li>
+            <li><strong>3. 成为终生学习机器</strong>：如果一个人停止学习，世界很快就会把他甩在身后。每天坚持阅读和反思，哪怕每天只进步一点点，拉长几十年也会产生惊人的复利。</li>
+            <li><strong>4. 坚持使用“多元思维模型”与逆向思考</strong>：掌握基础学科的核心原理，遇到难题时永远先反过来想一想。</li>
+            <li><strong>5. 像“文明的最高境界”那样建立无缝的信任之网</strong>：远离那些不可信赖、爱占小便宜的人；同时确保你自己永远言出必行、把别人的信任当成最高资产。</li>
+            <li><strong>6. 永远把“客观理性”当成一种道德义务</strong>：不要在情绪上头、偏见蒙蔽双眼时做决定；主动寻找反驳自己的证据，避免成为盲从极端意识形态的狂热分子。</li>
+            <li><strong>7. 绝不向“自怜”低头</strong>：遇到厄运时，把它当成锻炼心智的磨刀石，而不是沉溺于受害者心态。</li>
+            <li><strong>8. 避免贪婪、嫉妒和怨恨</strong>：管好欲望，量入为出，保持财务与精神上的双重独立。</li>
+            <li><strong>9. 保持极致的耐心、专注与决断力</strong>：在绝大多数时间里耐心等待、持续准备，一旦真正看准一生难遇的良机，就毫不犹豫地果断行动。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “我这辈子遇到的聪明人（来自各行各业的聪明人）没有不每天阅读的——没有，一个都没有。沃伦读书之多，我读书之多，可能会让你感到吃惊。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>建立每天至少 30 分钟的“深度阅读仪式”</strong>：用优质书籍和年报替代碎片化短视频与股评噪音，这是普通人门槛最低、回报最高的自我投资。</li>
+            <li><strong>用“仰慕标准”筛选你的合作圈子与投资标的</strong>：只与你打心底尊重、信任的人共事，也只投资那些你真正欣赏其产品与文化的优秀企业。</li>
+            <li><strong>把“配得上”落实到能力建设上</strong>：想在股市赚到超额收益，就先付出配得上超额收益的研究深度与心理定力；如果不愿付出，老老实实买宽基指数也是极大的智慧。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-10-ch15" data-id="book-10-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-10-ch15" />
+          <label class="chapter-title" for="check-book-10-ch15">第 11 讲：人类误判心理学（2005 修订版）——25 种人类心理倾向与 Lollapalooza 效应</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书皇冠上的明珠：为什么芒格要自己重写心理学清单？</h3>
+          <p>
+            《人类误判心理学》（<em>The Psychology of Human Misjudgment</em>）是芒格历时数十年打磨、于 2005 年最终定稿的集大成之作。芒格认为，现代心理学教科书往往零散晦涩、缺乏实用整合，于是他结合进化生物学、认知心理学与自己几十年商界投资实战，系统提炼出<strong> 25 种深刻支配人类大脑的心理倾向</strong>。这些倾向在原始社会曾帮助人类高效生存，但在复杂的现代金融与商业社会中，却常常让我们做出极其荒谬的误判。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、完整拆解：芒格的 25 种人类心理倾向</h3>
+          <ul>
+            <li><strong>1. 奖励和惩罚超级反应倾向（Reward and Punishment Superresponse Tendency）</strong>：永远不要低估激励机制的力量。人们会毫不犹豫地按照激励方向行动，甚至扭曲道德底线（如“联邦快递按班次付薪”的正面案例，以及“收银机防盗”“理财顾问赚佣金推烂产品”的负面案例）。<em>防范</em>：设计好制度，别在用奖励诱导人作恶的同时指望靠道德说教管住他。</li>
+            <li><strong>2. 喜欢/热爱倾向（Liking/Loving Tendency）</strong>：人类天生爱屋及乌，会对自己喜欢的人、品牌或观点产生盲目偏爱，自动忽略其致命缺点，甚至为了讨好对方而扭曲事实（如盲目崇拜某位明星基金经理或“爱上自己重仓的股票”）。</li>
+            <li><strong>3. 讨厌/憎恨倾向（Disliking/Hating Tendency）</strong>：与上一条相反，一旦讨厌某个人、行业或国家，就会对其一切优点视而不见，甚至扭曲事实去妖魔化对方，错失客观判断与绝佳机会。</li>
+            <li><strong>4. 避免怀疑倾向（Doubt-Avoidance Tendency）</strong>：大脑讨厌悬而未决的不确定感，在焦虑或时间压力下会急于草率做出决定以求心理安定（如市场暴跌时急着胡乱割肉，或听信小道消息立刻满仓）。<em>防范</em>：像法官和陪审团一样刻意延迟判断，戴上“审慎面具”。</li>
+            <li><strong>5. 避免不一致性倾向（Inconsistency-Avoidance Tendency）</strong>：大脑为了节省能量，极度抗拒改变既有习惯、信仰和公开立场。一旦你公开宣称看好某只股票，哪怕基本面已经彻底恶化，你也会拼命找借口为自己辩护。<em>防范</em>：少公开晒单吹票，养成“像达尔文一样专门记录反面证据”的习惯。</li>
+            <li><strong>6. 好奇心倾向（Curiosity Tendency）</strong>：人类天生爱探索，适当的好奇心驱动科学进步与终生学习，是抵御愚蠢和无聊最好的良药。</li>
+            <li><strong>7. 康德式公平倾向（Kantian Fairness Tendency）</strong>：人类普遍追求“己所不欲，勿施于人”的公平感（如高速路并道时大家自觉交替通行）。当人们感到遭到严重不公时，往往会产生激烈敌意甚至不惜两败俱伤。</li>
+            <li><strong>8. 艳羡/嫉妒倾向（Envy/Jealousy Tendency）</strong>：进化刻在骨子里的攀比基因。看到邻居或同事买币、炒妖股暴富时内心抓狂，极易诱发失去理智的追高接盘。</li>
+            <li><strong>9. 回馈倾向（Reciprocation Tendency）</strong>：以德报德、以怨报怨的强烈本能。哪怕极小的恩惠（如销售送的小礼品、请的一顿饭），都会在潜意识里迫使你回报更大利益（买下不划算的产品）；反过来，情绪对抗也很容易升级为毁灭性冲突。<em>防范</em>：拒绝无故恩惠，遇到挑衅时延迟反应。</li>
+            <li><strong>10. 受简单联想影响的倾向（Influence-from-Mere-Association Tendency）</strong>：巴甫洛夫条件反射的延伸。仅仅因为两件事同时出现，大脑就会把情感自动迁移——所以奢侈品和饮料都爱请顶流明星拍广告；更可怕的是<strong>“波斯信使综合征”</strong>（国王把报坏消息的信使杀掉），导致企业高层再也听不到真话。<em>防范</em>：主动奖励第一个报坏消息的人。</li>
+            <li><strong>11. 简单的、避免痛苦的心理否认（Simple, Pain-Avoiding Psychological Denial）</strong>：当现实太残酷让人难以承受时，大脑会直接选择“视而不见”（如明知重仓股已成骗局却拒不打开交易软件，或亲人病危仍拒绝面对现实）。</li>
+            <li><strong>12. 自视过高的倾向（Excessive Self-Regard Tendency）</strong>：90% 的司机都觉得自己车技高于平均水平；人们天然高估自己的选股能力、过高评价自己已经拥有的东西（禀赋效应）。<em>防范</em>：用客观概率和过往真实账单给自己降温。</li>
+            <li><strong>13. 过度乐观倾向（Overoptimism Tendency）</strong>：正如古希腊哲人德摩斯梯尼所言：“一个人想要什么，就会相信什么。”投资者总是高估牛市持续时间和好项目的成功率，低估黑天鹅风险。<em>防范</em>：始终用费马-帕斯卡概率思维和安全边际做压力测试。</li>
+            <li><strong>14. 被剥夺超级反应倾向（Deprival-Superreaction Tendency）</strong>：人们对“失去已拥有（或即将到手）的东西”的痛苦感，远大于“得到同等东西”的快乐（损失厌恶）。赌徒输钱后疯狂加倍下注想翻本、股民死扛腰斩烂股不愿割肉，皆源于此。</li>
+            <li><strong>15. 社会认同倾向（Social-Proof Tendency）</strong>：在拿不准主意或面临压力时，人们会自动观察周围多数人的行为并照做（羊群效应）。这既是消费品牌的助力，也是股市泡沫顶峰全民疯狂接盘、熊市底部集体踩踏的元凶。</li>
+            <li><strong>16. 对比错误反应倾向（Contrast-Misreaction Tendency）</strong>：大脑感知的是“相对变化”而非绝对值。就像温水煮青蛙，或是房产中介先带你去看一栋极其破烂的高价房，再带你去看一栋普通但价格略高的房子，后者立刻显得“超值”。在股市里，跌去 50% 的高估垃圾股常因“比高点便宜一半”的对比错觉吸引散户抄底。</li>
+            <li><strong>17. 压力影响倾向（Stress-Influence Tendency）</strong>：适度压力提升效率，但极端高压（如高杠杆濒临爆仓、巨额亏损）会让大脑瞬间失灵甚至崩溃，做出平时绝不会做的蠢事。</li>
+            <li><strong>18. 错误衡量易得性倾向（Availability-Misweighing Tendency）</strong>：大脑天生给“容易想起、生动鲜活、近期发生”的信息赋予过高权重，而忽视沉默的统计数据（如刚看过空难新闻就不敢坐飞机，刚听完朋友买某基金翻倍就冲进去）。<em>防范</em>：使用书面检查清单，重视基础概率（Base Rate）。</li>
+            <li><strong>19. 不用就忘倾向（Use-It-or-Lose-It Tendency）</strong>：任何技能和思维模型如果长期不刻意练习就会迅速退化。芒格每天坚持阅读和复盘，就是为了保持思维格栅的锋利。</li>
+            <li><strong>20. 化学物质错误影响倾向（Drug-Misinfluence Tendency）</strong>：酒精、毒品等成瘾性物质会直接破坏大脑判断力与人生轨迹，必须零容忍远离。</li>
+            <li><strong>21. 衰老—错误影响倾向（Senescence-Misinfluence Tendency）</strong>：年龄增长必然伴随认知衰退，但持续高频的深度思考、阅读和保持好奇心，能极大延缓大脑退化（芒格本人活到 99 岁仍思维犀利就是最佳证明）。</li>
+            <li><strong>22. 权威—错误影响倾向（Authority-Misinfluence Tendency）</strong>：人类天生习惯服从权威（经典“米尔格拉姆电击实验”和副机长因不敢纠正机长失误导致的空难）。在投资中，盲信大 V、知名分析师、经济学家或公司 CEO 的头衔，而不自己核查事实，往往损失惨重。</li>
+            <li><strong>23. 废话倾向（Twaddle Tendency）</strong>：人类爱说空话、套话、废话，消耗宝贵时间并掩盖核心问题。芒格极度推崇直奔主题、言简意赅的沟通，远离爱在会议室里兜圈子的人。</li>
+            <li><strong>24. 重视理由倾向（Reason-Respecting Tendency）</strong>：人类天生爱问“为什么”，只要你给出一个理由（哪怕很普通），别人配合你的概率就会大幅提高。反过来，骗子和推销员也最擅长编造听起来冠冕堂皇的假理由来忽悠你。</li>
+            <li><strong>25. Lollapalooza 倾向（数种心理倾向共同作用造成极端后果的倾向）</strong>：这是芒格最著名、最核心的原创概念——当多种心理倾向朝<strong>同一个方向同时发力</strong>时，它们不是简单的线性相加（1+1=2），而是产生核爆级的非线性放大效应！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深度拆解：Lollapalooza 效应的经典正反案例</h3>
+          <ul>
+            <li><strong>经典案例 1：公开喊价拍卖会（买家为何频频出天价？）</strong>：一场精心设计的拍卖会同时引爆了<strong>社会认同</strong>（别人在抢说明好）+ <strong>回馈与面子</strong> + <strong>被剥夺超级反应</strong>（眼看到手的宝贝要被抢走）+ <strong>避免怀疑/时间压力</strong>（拍卖师倒数三二一）+ <strong>自视过高</strong>。五股力量共振，让理性人当场失控举牌（芒格和巴菲特因此原则上尽量不参加公开竞拍）。</li>
+            <li><strong>经典案例 2：特百惠（Tupperware）家庭派对销售</strong>：同时调动了<strong>回馈倾向</strong>（女主人免费请客吃点心）+ <strong>喜欢倾向</strong>（女主人是你的熟人朋友）+ <strong>社会认同</strong>（在场闺蜜都在买）+ <strong>一致性倾向</strong>。多种力量共振让极其普通的塑料盒卖出了暴利与商业奇迹。</li>
+            <li><strong>经典案例 3：股市泡沫顶峰的散户接盘</strong>：同时叠加了<strong>社会认同</strong>（身边人都在买）+ <strong>嫉妒倾向</strong>（别人赚了钱我没赚）+ <strong>过度乐观与易得性偏差</strong>（满屏涨停暴富新闻）+ <strong>权威误导</strong>（券商研报一致看多）+ <strong>激励扭曲</strong>（销售狂推新基金）。认清这五股力量的共振，你就能在市场最疯狂时全身而退。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “当两三种、甚至四五种心理倾向朝同一个方向共同作用时，就会产生极其惊人的 Lollapalooza 效应——它既能造就伟大的商业奇迹，也能制造毁灭性的金融灾难与人生悲剧。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把这 25 种心理倾向当成“防骗与防错雷达”</strong>：每次遇到让你心跳加速、迫不及待想立刻掏钱的机会（抢购、跟风买热点股、高息理财），立刻暂停 24 小时，对照清单检查自己是不是中了 Lollapalooza 圈套。</li>
+            <li><strong>刻意建立“反向心理防御制度”</strong>：不公开晒仓位（对抗一致性倾向）、不看实时涨跌弹窗（对抗被剥夺超级反应和易得性偏差）、买入前写书面检查清单（对抗避免怀疑与过度乐观）。</li>
+            <li><strong>用 25 种倾向反向寻找“超级好生意”</strong>：站在商业分析角度，去寻找那些能正向、合法、可持续地利用人类心理倾向（如品牌联想、社会认同、习惯复购）为消费者创造价值并构筑深厚护城河的伟大企业。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（前置 4 章 + 11 篇经典演讲，共 15 节） · 《穷查理宝典》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

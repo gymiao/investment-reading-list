@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《小狗钱钱》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">博多·舍费尔（Bodo Schäfer） · A Dog Called Money</div>
+      <h1>《小狗钱钱》共读笔记</h1>
+      <p>全书核心：借由 12 岁女孩吉娅与会说话的拉布拉多“钱钱”的故事，用最通俗的语言讲透梦想、行动、自信、债务、养鹅与基金投资的底层法则。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 16 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 16 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-1-ch1">第 1 章：白色的拉布拉多猎犬</a>
+        <a class="toc-link" href="#book-1-ch2">第 2 章：梦想储蓄罐和梦想相册</a>
+        <a class="toc-link" href="#book-1-ch3">第 3 章：达瑞，一个很会挣钱的男孩</a>
+        <a class="toc-link" href="#book-1-ch4">第 4 章：表哥的挣钱之道</a>
+        <a class="toc-link" href="#book-1-ch5">第 5 章：钱钱以前的主人</a>
+        <a class="toc-link" href="#book-1-ch6">第 6 章：债务——吉娅父母的错误</a>
+        <a class="toc-link" href="#book-1-ch7">第 7 章：在陶穆太太家</a>
+        <a class="toc-link" href="#book-1-ch8">第 8 章：陶穆太太的秘密</a>
+        <a class="toc-link" href="#book-1-ch9">第 9 章：冒险经历</a>
+        <a class="toc-link" href="#book-1-ch10">第 10 章：在地下室里</a>
+        <a class="toc-link" href="#book-1-ch11">第 11 章：爸爸妈妈不明白</a>
+        <a class="toc-link" href="#book-1-ch12">第 12 章：陶穆太太归来</a>
+        <a class="toc-link" href="#book-1-ch13">第 13 章：大危机</a>
+        <a class="toc-link" href="#book-1-ch14">第 14 章：投资俱乐部</a>
+        <a class="toc-link" href="#book-1-ch15">第 15 章：演讲</a>
+        <a class="toc-link" href="#book-1-ch16">第 16 章：终成正果</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-1-ch1" data-id="book-1-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch1" />
+          <label class="chapter-title" for="check-book-1-ch1">第 1 章：白色的拉布拉多猎犬</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            12 岁的小女孩<strong>吉娅（Kira）</strong>非常渴望养一只小狗，但家里背负着沉重的房贷和账单，父母经常因为缺钱而争吵、唉声叹气，家里气氛十分压抑。一天，一只受伤的白色拉布拉多猎犬意外出现在吉娅家门口，一家人收留并照料了它，给它取名<strong>“钱钱”（Money）</strong>。
+          </p>
+          <p>
+            一次在河边散步时，吉娅差点滑落河中，钱钱奋力救了她。更令吉娅震惊的是，钱钱竟然开口说话了！它告诉吉娅，自己以前的主人是一位极其富有且智慧的金融家，自己耳濡目染学会了许多关于财富的秘密，并愿意做吉娅的理财导师——但前提是吉娅必须保守秘密，并且真正付诸行动。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>直面金钱，而非逃避金钱</strong>：吉娅的父母代表着绝大多数普通家庭——平时极力回避谈钱，仿佛谈钱很庸俗，结果却在账单逼近时被金钱牵着鼻子走，甚至破坏家庭关系。</li>
+            <li><strong>金钱是中性的放大器</strong>：钱本身没有善恶，但缺乏管理金钱的能力，会剥夺一个家庭的选择权与好心情。建立健康财富观的第一步，是承认“学好理财和吃饭睡觉一样重要”。</li>
+            <li><strong>改变的起点是“渴望 + 虚心学习”</strong>：吉娅虽小，但她没有像大人一样用“反正我们家就是穷”来认命，而是愿意听进去真正懂钱的人的建议。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “金钱有一些秘密和规律，要想了解这些秘密和规律，前提条件是：你自己必须真的有这个愿望。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>给自己的金钱观做一次体检</strong>：写下你从小到大听过的关于钱的负面话语（如“钱是万恶之源”“有钱人都不善良”），意识到这些潜意识信念可能正在暗中阻碍你攒钱。</li>
+            <li><strong>把家庭财务摆到桌面上</strong>：不要等到信用卡逾期或突发变故才谈钱，和伴侣或自己定期做一次平静的财务盘点。</li>
+            <li><strong>寻找靠谱的“钱钱”（理财导师/经典书单）</strong>：在理财领域，向已经拿到结果、且逻辑自洽的经典书籍和理性投资者学习，远胜过听信身边的道听途说。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch2" data-id="book-1-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch2" />
+          <label class="chapter-title" for="check-book-1-ch2">第 2 章：梦想储蓄罐和梦想相册</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            钱钱给吉娅布置了第一项核心作业：拿出纸笔，写下 <strong>10 个“为什么我想变得富有”的理由（愿望清单）</strong>。吉娅写完后，钱钱让她从中圈出最重要的 <strong>3 个愿望</strong>：明年夏天去美国旧金山当交换生、买一台笔记本电脑、帮父母还清债务。
+          </p>
+          <p>
+            接着，钱钱教给吉娅两个极其经典的具象化工具：
+          </p>
+          <ul>
+            <li><strong>梦想相册</strong>：搜集与这 3 个核心愿望相关的照片贴进相册，每天拿出来看几遍，想象自己已经实现它们时的喜悦画面。</li>
+            <li><strong>梦想储蓄罐</strong>：为最重要的愿望准备专门的储蓄罐（比如在罐子上写上“旧金山之旅”“笔记本电脑”），把省下来的每一笔零花钱放进去，让攒钱变成一件看得见进度、充满期待的快乐事。</li>
+          </ul>
+          <p>
+            当吉娅习惯性地说“我试试看吧”时，钱钱立刻严厉打断了她：<strong>“不要说‘试试看’，要么做，要么不做！”</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>为什么大多数人存不下钱？</strong>因为“我要变有钱”太抽象，大脑感受不到情绪驱动力；一旦遇到眼前打折的衣服或奶茶，大脑就会选择即时满足。梦想相册和梦想储蓄罐的本质，是把<strong>抽象的未来收益视觉化、情感化</strong>，对抗人类的短视本能。</li>
+            <li><strong>聚焦原则（10 选 3）</strong>：人的精力和金钱都是有限的。贪多求全只会什么都实现不了，把火力集中在最渴望的 2–3 个核心目标上，执行力才会质变。</li>
+            <li><strong>警惕“试试看”的逃避心理</strong>：当你说“我试试看”时，潜意识已经在为日后放弃预留退路和借口。真正能成事的人，会把目标转化为明确承诺。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你只是带着试试看的心态，那么你最后只会以失败告终，你会一事无成。‘尝试’纯粹是一种借口，你还没有做，就已经给自己想好了退路。不能试验，你只有两个选择：做，或者不做。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>今晚就写一份“10 选 3”愿望清单</strong>：写下 10 个你想通过理财实现的画面，圈出未来 1–3 年最想达成的 3 个，存成手机壁纸或相册，每天看一眼。</li>
+            <li><strong>建立专款专用的“梦想账户”</strong>：在银行或理财 App 里开设不同子账户（如“旅行基金”“换车基金”“提前退休基金”），给冰冷的数字贴上温暖的梦想标签。</li>
+            <li><strong>把口头禅从“我试试”改成“我决定”</strong>：哪怕是一个很小的理财动作（比如本月记账 30 天），也用确定的语气对自己做出承诺。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch3" data-id="book-1-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch3" />
+          <label class="chapter-title" for="check-book-1-ch3">第 3 章：达瑞，一个很会挣钱的男孩</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            看着空空的梦想储蓄罐，吉娅犯了难：“我只是个 12 岁的孩子，零花钱少得可怜，怎么可能攒够去美国的钱呢？”钱钱没有讲大道理，而是给她讲了一个真实男孩<strong>达瑞（Darryl）</strong>的故事：
+          </p>
+          <p>
+            达瑞 8 岁时想看电影买糖但没钱，于是他想办法帮人送报纸。但他没有像普通报童一样随便把报纸扔在门口，而是细心地把报纸塞进每家人的门缝里，解决了居民下雨天出门捡湿报纸的烦恼，迅速赢得了大批客户。后来他雇其他孩子送报、创办儿童报纸、写书卖给孩子们……到了 17 岁，他就已经拥有了几百万美元。
+          </p>
+          <p>
+            听完故事后，吉娅深受触动，决定去向自己虽然有点爱吹牛、但一直很会赚钱的表哥<strong>马塞尔（Marcel）</strong>请教。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>赚钱的本质是“为别人解决难题”</strong>：财富从来不是凭空掉下来的，也不是靠苦苦省吃俭用就能无限变大的。你帮多少人解决了多痛的问题，市场就会回报你多少钱。</li>
+            <li><strong>聚焦“已知、已会、已有”</strong>：大多数人行动不起来，是因为总盯着自己“没有”的东西（没背景、没本钱、没学历、没时间）。真正的破局点，是盘点自己<strong>已经知道的、已经会的、已经拥有的资源</strong>，从手边就能做的事切入。</li>
+            <li><strong>开源与节流并重</strong>：光靠省钱很快会遇到天花板（你不可能省出比收入更多的钱），学会创造价值、拓展收入来源，才是财富加速的引擎。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “第一，为别人解决一个难题，那么你就能赚到许多钱；第二，把精力集中在你知道的、你会的和你拥有的东西上。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>做一次“个人优势盘点”</strong>：拿出一张纸，分别列出“我知道什么领域”“我擅长做什么事”“我目前拥有什么资源/人脉”，看看三者交集处藏着什么变现或晋升机会。</li>
+            <li><strong>用“痛点雷达”观察日常工作和生活</strong>：工作中同事最头疼的重复任务是什么？行业里客户最不满意的环节是什么？主动多走一步去解决它，你的不可替代性和收入就会同步提升。</li>
+            <li><strong>戒掉“等我准备好了再开始”的借口</strong>：先用现有条件做出最小可行版本（MVP），在实践中边干边升级。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch4" data-id="book-1-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch4" />
+          <label class="chapter-title" for="check-book-1-ch4">第 4 章：表哥的挣钱之道</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            表哥马塞尔向吉娅展示了自己的“商业头脑”：他帮邻居周日早上送新鲜面包圈赚取跑腿费，还准备把这项服务做大。他同样提醒吉娅：别总想着自己缺什么，要看自己喜欢什么、擅长什么。吉娅灵光一闪——自己最喜欢狗、也很懂怎么和狗相处，完全可以帮没时间的邻居遛狗！
+          </p>
+          <p>
+            可真要出门找客户时，吉娅又怯场了，想着“要不改天再去”。钱钱立刻抛出著名的<strong>72 小时法则</strong>，催促她马上行动。吉娅鼓起勇气敲开了邻居<strong>汉内坎普先生（Mr. Hanenkamp）</strong>的门，成功接到了第一份工作：每天帮他遛狗比利，每次报酬 2 马克，而且每教会比利一个新本领，还能额外获得 20 马克！
+          </p>
+          <p>
+            这一天，钱钱还教给吉娅另一件陪伴她终生的法宝——写<strong>“成功日记”</strong>：准备一个漂亮本子，每天至少写下 5 件自己做成的事（不管多小），任何能证明自己有能力、有进步的小事都可以记下来。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>72 小时法则</strong>：当你决定做一件事时，必须在 <strong>72 小时之内</strong>迈出第一步，否则你 99% 永远不会去做。人的热情会迅速衰减，拖延越久，大脑编造出来的恐惧和借口就越多。</li>
+            <li><strong>成功日记的心理学原理</strong>：赚钱和投资都需要极强的自信与心理韧性。但普通人往往只盯着自己的失误和不足，越想越自卑。每天记录 5 件小胜利，本质上是在<strong>给大脑做正向复利训练</strong>，重塑“我是一个能把事做成的人”的自我认同。</li>
+            <li><strong>把兴趣升级为专业服务</strong>：遛狗只是基础体力劳动（2 马克），但“训练狗狗学会新技能”就是高附加值服务（20 马克）。哪怕在最普通的领域，提升专业度也能让单位时间收入翻 10 倍。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “当你决定做一件事情的时候，你必须在 72 小时之内完成它，否则你很可能就永远不会再做了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>立刻启动你的“成功日记”</strong>：在手机备忘录或纸质本子上，从今天睡前开始，每天记录 3–5 件自己做得不错的小事（例如：忍住没冲动消费、读完一章书、认真完成了一项工作）。</li>
+            <li><strong>用 72 小时法则消灭“收藏夹吃灰”</strong>：每当你读到一个好方法（比如开立基金定投账户、整理家庭资产负债表），立刻在 72 小时内完成第一步动作。</li>
+            <li><strong>在自己的主业里寻找“20 马克的附加值”</strong>：不要满足于机械完成基础工作，思考如何多提供一层专业洞察或省心体验，换取更高的溢价。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch5" data-id="book-1-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch5" />
+          <label class="chapter-title" for="check-book-1-ch5">第 5 章：钱钱以前的主人</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            吉娅在公园遛狗时，意外遇到了一位气质儒雅的先生——他一眼就认出了拉布拉多钱钱！原来，他就是钱钱以前的主人、大名鼎鼎的富翁<strong>金先生（Mr. Goldstern）</strong>。之前金先生遭遇车祸住院，钱钱从车里跑了出来，才阴差阳错流落到吉娅家。
+          </p>
+          <p>
+            吉娅本以为要失去钱钱了，非常难过。但金先生看到吉娅把钱钱照顾得极好，而且了解到吉娅正在认真写成功日记、看梦想相册、靠自己努力遛狗攒钱，十分欣赏她。金先生决定继续把钱钱托付给吉娅照看，并且每天支付给她照看费用，还承诺在未来随时愿意在理财和人生规划上给予吉娅指点。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>打破对富人的刻板偏见</strong>：很多影视剧把有钱人塑造成贪婪冷酷的反派，导致普通人潜意识里排斥变富。金先生的形象展示了真正成熟财富拥有者的特质：<strong>慷慨、守信、懂得欣赏努力的年轻人、愿意为优质服务大方付费</strong>。</li>
+            <li><strong>贵人相助的前提是“你先动起来”</strong>：金先生之所以愿意帮助吉娅，不是因为吉娅可怜，而是因为她展现了行动力、责任心和成长潜力。财富世界里，<strong>自助者天助之</strong>。</li>
+            <li><strong>把每一次小任务做到超预期</strong>：吉娅原本只是出于爱心认真照顾一只流浪狗，没有功利心，却意外链接到了改变她命运的人生导师。做好手头的小事，往往是好运降临的入口。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “一个人觉得最引以为自豪的事情，往往是那些做起来最艰难的事情。你越是把注意力放在自己已经做到的事情上，就越有力量去迎接新的挑战。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>主动向优秀的人靠拢</strong>：不要嫉妒或疏远比你更有钱、更懂投资的人，真诚观察他们的思维方式、时间分配和决策习惯。</li>
+            <li><strong>用“靠谱”建立个人信用资产</strong>：无论帮人做事还是职场协作，做到件件有着落、事事有回音，好口碑会为你带来源源不断的机会。</li>
+            <li><strong>坚持复利习惯，静待机缘</strong>：继续写成功日记、坚持阅读和攒钱，当你把内功练扎实，机会出现时你才接得住。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch6" data-id="book-1-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch6" />
+          <label class="chapter-title" for="check-book-1-ch6">第 6 章：债务——吉娅父母的错误</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            吉娅无意中听到父母的谈话，发现家里的财务危机远比想象中严重：父母为了买房和维持体面生活，借了高额贷款和消费贷，每个月几乎把所有工资都拿去还债，结果日常开销不够，又不得不继续借新债，甚至面临房子被银行收走的风险。
+          </p>
+          <p>
+            吉娅心急如焚，向钱钱请教如何摆脱债务泥潭。钱钱一针见血地指出：<strong>欠债的人最容易犯的错误，就是试图把所有剩余的钱都立刻拿去还债，却一分钱也不留给自己</strong>，结果一旦遇到突发支出只能再次借钱，陷入永无止境的恶性循环。为此，钱钱传授了著名的<strong>“摆脱债务的 4 条黄金原则”</strong>：
+          </p>
+          <ul>
+            <li><strong>原则 1：毁掉所有的信用卡</strong>（刷卡没有痛感，让人不知不觉花超预算；改用现金或借记卡，花钱时更有真实感）。</li>
+            <li><strong>原则 2：在银行许可的范围内，按最低的分期付款数额还款</strong>（留出喘息空间，避免资金链断裂而被迫借更高利息的新债）。</li>
+            <li><strong>原则 3：针对消费贷款，将扣除生活费后剩下钱的 50% 存起来，另外 50% 用于还债</strong>（最好的办法当然是根本不借消费贷款）。</li>
+            <li><strong>原则 4：在钱包里贴一张纸条，写上“这真的有必要吗？”</strong>（每次掏钱前强制冷静三秒）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>区分“良性负债”与“消费恶债”</strong>：用来买消费品（新款手机、奢侈品、过度装修、超前享乐）的消费贷，只会不断抽干你的未来现金流，是财富积累的头号毒药。</li>
+            <li><strong>为什么还债的同时还要存 50%？</strong>从纯数学角度看，先还高息债似乎更省利息；但从<strong>行为心理学</strong>看，如果一个人辛辛苦苦赚的钱 100% 都拿去填无底洞、账户余额永远是零，他很快就会感到绝望、自暴自弃，然后报复性消费或再次借债。留出 50% 存下来，既能建立应急防线（防止再借新债），又能让你看到资产增长的希望。</li>
+            <li><strong>用物理摩擦对抗冲动消费</strong>：把花呗、白条、信用卡设为停用或调低额度，在消费动作前增加“问自己有没有必要”的刹车机制，能瞬间砍掉 30% 以上不必要的开销。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “欠债的人应当毁掉所有的信用卡。每次掏钱之前，都先看一看钱包里的纸条，问自己一句：‘这真的有必要吗？’”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>彻底清算消费贷与分期</strong>：列出所有信用卡分期、花呗、白条、消费贷的余额和真实年化利率，立刻停止新增任何消费分期。</li>
+            <li><strong>给冲动消费加一道“48 小时冷静期”</strong>：遇到非必需的种草商品，先放进购物车等 48 小时再看，你会发现超过一半的东西其实根本不想买了。</li>
+            <li><strong>优先建立“防返贫应急金”</strong>：哪怕在还债期，也要先攒出一笔 3–6 个月基本生活费的应急资金，彻底斩断“一遇急事就借高息网贷”的恶性循环。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch7" data-id="book-1-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch7" />
+          <label class="chapter-title" for="check-book-1-ch7">第 7 章：在陶穆太太家</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            随着遛狗口碑传开，吉娅结识了一位住在漂亮大房子里的富有的老太太——<strong>陶穆太太（Mrs. Trump）</strong>。陶穆太太雇吉娅帮忙遛狗，并对这个勤奋又爱思考的小女孩刮目相看。她给吉娅讲了经典的寓言故事<strong>《下金蛋的鹅》</strong>：
+          </p>
+          <p>
+            一个农夫拥有一只每天能下一颗金蛋的鹅。起初他很开心，但渐渐变得贪婪，想一次性取出鹅肚子里所有的金蛋，于是把鹅杀了——结果鹅肚子里什么也没有，农夫再也得不到金蛋了。
+          </p>
+          <p>
+            陶穆太太和钱钱点破了寓言的理财真谛：<strong>你的本金就是那只“鹅”，本金产生的利息、分红和投资收益就是“金蛋”</strong>。如果你把赚到的钱全都花光，你就永远没有鹅；如果你把存下的本金取出来买车买房或消费掉，就等于亲手“杀死了鹅”。由此引出全书最核心的收入分配法则——<strong>50 / 40 / 10 分配法</strong>：
+          </p>
+          <ul>
+            <li><strong>50% 用来养“金鹅”</strong>：存入专门的“鹅账户”，<strong>永远不动用本金</strong>，只让它去钱生钱、不断长大。</li>
+            <li><strong>40% 放入“梦想储蓄罐”</strong>：用于实现中短期的具体梦想（如旅行、买电脑、学习深造）。</li>
+            <li><strong>10% 用于日常零花</strong>：满足当下的小确幸，让自己在努力的路上不觉得委屈。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>资产（鹅）与现金流（金蛋）的本质区别</strong>：穷人用时间换钱、再把钱全换成消耗品；富人用时间换钱、把钱换成能持续下金蛋的“生息资产”，最终靠金蛋覆盖生活开销，实现财务自由。</li>
+            <li><strong>为什么不是 100% 存起来？</strong>人性受不了长期的极端苦行。50/40/10 分配法精妙之处在于<strong>同时照顾了长期安全感（50% 养鹅）、中期正反馈（40% 梦想）和当下幸福感（10% 零花）</strong>，让你能心甘情愿坚持一辈子。</li>
+            <li><strong>成年人的灵活调整</strong>：对于已经独立生活的成年人，日常必要生活费占比较高，不需要死板套用 50% 养鹅，可以从<strong>每月结余（或总收入的 10%–30%）</strong>开始养鹅，随着收入增长再逐步提高养鹅比例。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “没有鹅，你就永远没有金蛋。而如果你有一只足够肥大的鹅，哪怕你不再拼命工作，它每天下的金蛋也足够你过上富足的生活。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>立刻开设一个“只进不出”的养鹅账户</strong>：专门用来定投宽基指数基金或优质生息资产，给自己立下死规矩：不到真正财务自由或极端救命时刻，绝不杀鹅取卵。</li>
+            <li><strong>发薪日自动三桶分流</strong>：发工资当天就按比例自动把钱分到“养鹅投资账户”“中期梦想账户”和“日常消费账户”，先养鹅，再花钱。</li>
+            <li><strong>把意外之财（年终奖、退税、兼职收入）的大头喂给鹅</strong>：日常开销保持稳定，把额外收入的 50%–70% 直接划入鹅账户，鹅会长大得飞快。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch8" data-id="book-1-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch8" />
+          <label class="chapter-title" for="check-book-1-ch8">第 8 章：陶穆太太的秘密</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            吉娅的遛狗事业越做越红火，可新的烦恼也随之而来：她的放学时间有限，一个人同时遛好几只狗已经忙不过来，而且如果遇到考试、下雨或生病，收入就会中断。她向好朋友<strong>莫妮卡</strong>分享了自己的烦恼，莫妮卡非常愿意帮她一起分担，吉娅学会了把一部分业务分给伙伴、自己拿管理分成，初步体会到了<strong>团队协作与时间杠杆</strong>。
+          </p>
+          <p>
+            与此同时，陶穆太太向吉娅揭开了自己富有的真正“秘密”：单靠把钱存在银行拿 2.5% 的微薄利息，鹅长得太慢了；如果能通过合理的投资拿到 <strong>12%</strong> 左右的长期回报，鹅下金蛋的速度会截然不同。陶穆太太告诉吉娅，她的大部分财富来自<strong>股票和基金投资</strong>，并提议和吉娅、莫妮卡、马塞尔一起成立一个<strong>“金钱魔法师”投资俱乐部</strong>，手把手教孩子们如何让钱为自己工作。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>突破“单人时间天花板”</strong>：每个人一天都只有 24 小时，只靠自己卖体力或卖时间，收入注定有上限。想突破天花板，必须借助两种杠杆：<strong>协作/系统杠杆</strong>（和伙伴分工合作）与<strong>资本杠杆</strong>（让钱替你 24 小时工作）。</li>
+            <li><strong>利率/收益率的巨大鸿沟</strong>：把钱放活期或低息存款，往往连跑赢通货膨胀都困难；学习权益类投资（如优质的长期股票基金），是普通人让“金鹅”真正肥壮起来的必经之路。</li>
+            <li><strong>抱团学习降低心理门槛</strong>：投资是一件反人性的事，一个人单打独斗很容易因为害怕而止步不前，或者在波动中迷失方向。成立高质量的共读/交流小组，能互相监督、共同成长。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你只是把钱放在银行里吃微薄的利息，你的鹅就永远只能是一只瘦小的雏鹅；只有学会正确投资，你的鹅才能长成一只每天下大金蛋的肥鹅。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>算清自己的“睡后收入”占比</strong>：盘点一下，如果明天停止工作，你的资产（利息、股息、租金、基金长期增值）能覆盖多少比例的生活费？把这个数字当成每年要提升的核心指标。</li>
+            <li><strong>停止把所有积蓄都趴在活期账户里</strong>：留足 3–6 个月应急现金后，其余长期不用的闲钱要开始学习配置到能长期跑赢通胀的资产中。</li>
+            <li><strong>找 1–2 位志同道合的理财学习伙伴</strong>：一起读书、分享笔记、复盘心态，但记住——只交流逻辑和方法，不互相推荐“内幕代码”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch9" data-id="book-1-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch9" />
+          <label class="chapter-title" for="check-book-1-ch9">第 9 章：冒险经历</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            陶穆太太外出旅行期间，吉娅照常去她家照看房子和花园，却意外撞见两名小偷潜入地下室，正企图撬开陶穆太太的大保险箱！面对突发险情，12 岁的吉娅虽然心里发抖，但她并没有被恐惧彻底击垮。
+          </p>
+          <p>
+            在钱钱的机智配合与勇敢护主下（钱钱悄悄发出警示、并在危急关头拖住小偷），吉娅冷静脱身并及时报警，最终成功抓获了小偷，保住了陶穆太太地下室里的财物。事后陶穆太太和金先生都非常佩服吉娅的沉着与勇气；而吉娅也惊讶地发现，这段时间坚持写“成功日记”和独立解决问题，早已悄悄锻造了她的心理韧性。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>风险管理是财富的“安全带”</strong>：这件事从侧面给所有理财者敲响了警钟——把大量现金或贵重物品放在家里保险箱，其实存在极高的被盗、火灾等物理风险；将资金放在受监管的正规金融机构和分散化资产中，安全性远高于“床底藏现金”。</li>
+            <li><strong>危机时刻拼的是平时的心理积淀</strong>：无论是在现实生活遇险，还是未来在金融市场遇到黑天鹅暴跌，能否保持冷静、不做出灾难性的本能反应，全靠平时日积月累的心智训练。</li>
+            <li><strong>勇敢承担责任的人，会赢得更深厚的信任</strong>：吉娅的真诚与担当，让她不仅保住了陶穆太太的财产，也赢得了长辈们彻底的信任，为后续开启真正的投资实践奠定了基础。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “一个人真正的勇敢，并不是心里毫无恐惧，而是在明知害怕的情况下，依然能保持冷静、做出正确的行动。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>给自己的家庭资产做一次“安全体检”</strong>：确认你的资金是否存放在正规持牌机构（银行、大型券商、正规基金平台），远离高息民间借贷和来路不明的理财 App。</li>
+            <li><strong>提前写好“危机应对预案”</strong>：不仅针对家庭突发意外（配置基础医疗险、意外险），也针对投资大跌——提前想好遇到极端情况时的应对步骤，临危才不会乱阵脚。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch10" data-id="book-1-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch10" />
+          <label class="chapter-title" for="check-book-1-ch10">第 10 章：在地下室里</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            小偷风波平息后，陶穆太太、吉娅、莫妮卡和马塞尔在地下室正式召开了<strong>“金钱魔法师”投资俱乐部</strong>的第一次正式会议。陶穆太太用最生动易懂的比喻，给孩子们上了人生第一堂权益投资启蒙课：
+          </p>
+          <ul>
+            <li><strong>什么是股票？</strong>如果一家大公司需要资金建新厂、拓展业务，就会发行股票。你买了它的股票，就成了公司的<strong>股东</strong>；公司赚了钱，不仅可能给你发<strong>红利（股息）</strong>，公司本身变值钱了，你的股票价格也会随之上涨。</li>
+            <li><strong>为什么不建议新手直接重仓单只股票？</strong>因为哪怕看起来再强大的单一公司，也可能因为经营失误或行业变迁而倒闭，把全部本金押在一家公司身上风险太高。</li>
+            <li><strong>什么是投资基金？</strong>陶穆太太把基金比作一个<strong>“大锅”</strong>——成千上万的投资者把钱放进这口大锅里，由专业的基金经理拿着这笔大钱，同时买入几十家甚至上百家优秀大公司的股票。这样一来，哪怕其中一两家公司表现不好，其他几十家好公司的盈利也能稳稳托住整体收益。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>给股市彻底“祛魅”</strong>：很多人把股市当成赌场，每天盯着红绿 K 线猜涨跌。但股票的本质是<strong>企业的所有权凭证</strong>，长期投资股票赚的是人类社会进步和优秀企业盈利增长的钱。</li>
+            <li><strong>基金是普通人最友好的投资工具</strong>：普通人既没有时间逐家研究财报，也没有足够资金自己买齐 50 只优质股票。通过基金（尤其是低成本宽基指数基金），几百块钱就能一键成为全球或本国最顶尖一批企业的股东，完美实现<strong>低门槛 + 高分散</strong>。</li>
+            <li><strong>收益与风险相伴，时间能熨平风险</strong>：股票基金短期会上下波动，但只要投资标的足够分散且持有时间足够长（5–10 年以上），大概率能获得远高于银行存款的复利回报。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “基金就像一口大锅，许多没有时间、没有足够资金或者缺乏专业知识的投资者把钱放进这口大锅里，由专业人士分散投资到许多优秀公司的股票中，既安全又能分享高收益。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>树立“股东思维”，告别“筹码思维”</strong>：买基金或股票前，提醒自己买的不是跳动的代码，而是背后成百上千家真实企业在每天为你创造利润。</li>
+            <li><strong>新手优先从“分散型宽基基金”起步</strong>：不要一上来就听消息去炒单只热门个股或押注单一细分题材，先通过宽基指数基金（如沪深 300、标普 500 等）建立稳健的核心底仓。</li>
+            <li><strong>只用 5 年以上用不到的闲钱买股票基金</strong>：给你的“大锅”留出足够的时间去熬出复利，绝不用下个月要付房租或学费的钱去买权益基金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch11" data-id="book-1-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch11" />
+          <label class="chapter-title" for="check-book-1-ch11">第 11 章：爸爸妈妈不明白</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            吉娅兴奋地回到家，向爸爸妈妈宣布自己要和陶穆太太、朋友们一起成立投资俱乐部、把攒下来的钱拿去买股票基金。没想到，父母听完立刻大惊失色、坚决反对！在父母的观念里，“股票和基金就是投机和赌博”“只有大富豪才玩得起，普通人碰了肯定血本无归”。
+          </p>
+          <p>
+            吉娅委屈极了，觉得父母根本不愿花一分钟去了解真相。钱钱温柔地开导她：<strong>父母反对你，并不是不爱你，而是因为他们害怕自己不了解的东西，并且把自己的恐惧投射到了你身上</strong>。钱钱还告诉她一个极其深刻的道理：<strong>“幸运其实只是充分准备加上努力工作的结果。”</strong>
+          </p>
+          <p>
+            后来，德高望重的金先生亲自出面与吉娅的父母进行了一次坦诚深入的沟通，用专业和事实打消了他们的顾虑，父母才终于同意让吉娅用自己赚来的钱去尝试投资。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>最大的风险往往源于“无知”</strong>：很多人一听“投资”就本能排斥，以为把钱全放银行才最安全，却不知道长期通货膨胀正在悄悄吞噬存款的购买力。真正的风险不是市场波动，而是<strong>不懂装懂</strong>或<strong>因噎废食</strong>。</li>
+            <li><strong>应对身边人的质疑：别靠嘴吵，靠结果说话</strong>：当你开始学习理财、改变消费习惯时，身边的亲友很可能泼冷水。不要试图在一场饭局上强行扭转别人几十年的旧观念，先用小资金、低风险、有纪律的方式默默实践，等你拿到稳健结果，别人自然会虚心向你请教。</li>
+            <li><strong>区分“善意的担忧”与“专业的建议”</strong>：家人对你的关心是 100% 真诚的，但他们在金融投资领域的建议未必专业。情感上尊重他们，决策上要以客观事实和专业知识为准。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “人们总是对那些自己不了解的东西感到恐惧。而所谓的幸运，其实只是充分的准备加上努力工作的结果。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>用“小额试水”化解家人和自己的恐惧</strong>：刚开始投资时，不要一次性投入全部身家，先用一笔哪怕跌了 20% 也不会影响生活的小钱开始定投，用亲身经历建立体感与信任。</li>
+            <li><strong>不强行给亲友“安利”投资品</strong>：每个人对风险的承受能力不同，分享书籍和理念可以，但绝不替别人做具体买卖决定，避免一旦短期波动就伤了感情。</li>
+            <li><strong>把精力花在提升认知上，而不是无意义的争辩上</strong>：你无法叫醒一个拒绝了解新事物的人，但你可以持续升级自己的财富认知。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch12" data-id="book-1-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch12" />
+          <label class="chapter-title" for="check-book-1-ch12">第 12 章：陶穆太太归来</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            “金钱魔法师”俱乐部正式进入实操阶段！陶穆太太拿出一叠基金资料，传授了全书最硬核、最实用的两大武器——<strong>挑选基金的 3 条注意事项</strong>与<strong>72 法则</strong>。
+          </p>
+          <p><strong>挑选基金的 3 条黄金注意事项：</strong></p>
+          <ul>
+            <li><strong>1. 基金应该至少有 10 年历史</strong>：如果一只基金在过去 10 年里经历过牛熊考验、一直保持良好的长期表现，那么它在未来大概率也能稳健前行（避开刚成立、靠短期噱头吸金的“网红新基金”）。</li>
+            <li><strong>2. 应该选择大型的跨国股票基金</strong>：这类基金把资金分散投资在世界各地的大型优质企业中，不会因为单一国家经济衰退或单一公司倒闭而遭受毁灭性打击，既安全又有长期成长性。</li>
+            <li><strong>3. 对基金的走势图进行比较</strong>：拉长到 10 年维度去对比不同基金的长期历史业绩，观察哪些基金在完整周期里表现最稳定、年终综合利润最好。</li>
+          </ul>
+          <p><strong>神奇的“72 法则”：</strong></p>
+          <ul>
+            <li><strong>算资产翻倍时间</strong>：用 <strong>72 ÷ 年化收益率（%）= 本金翻倍所需年数</strong>。比如年化收益率 12%，72 ÷ 12 = <strong>6 年</strong>本金翻一倍；如果只存 2% 的银行定期，则需要整整 <strong>36 年</strong>才翻倍！</li>
+            <li><strong>算通胀缩水时间</strong>：用 <strong>72 ÷ 通货膨胀率（%）= 现金购买力减半的年数</strong>。如果每年通胀 3%，72 ÷ 3 = <strong>24 年</strong>后，今天手里的 10 万元购买力就会缩水成 5 万元！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>用简单、可验证的纪律代替“瞎猜热点”</strong>：陶穆太太的 3 条选基标准放到今天依然闪闪发光（尤其对应现代投资中的<strong>全球/主流大型宽基指数基金</strong>）：看长期历史、看全球/广泛分散、看长期穿越周期的能力。</li>
+            <li><strong>72 法则揭示了复利与通胀的“双向赛跑”</strong>：普通人最大的错觉是“钱放银行不会少”。72 法则让你一眼看清：不投资本身就是一种确定性的缓慢亏损；哪怕把长期年化收益从 3% 提升到 8%–10%，拉长 20–30 年，最终财富差距也会达到惊人的数倍。</li>
+            <li><strong>警惕过高的短期收益承诺</strong>：书中提到 12% 属于乐观的长期股市历史参考值，在现实投资中，普通人将权益类长期预期锚定在 <strong>7%–10%</strong> 会更稳健、更有容错空间。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “用 72 除以投资的年收益率，得出的数字就是这笔钱翻一番所需要的年数。同样，用 72 除以通货膨胀率，得出的就是你的钱贬值一半所需要的年数。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>选基先看“三个拒绝”</strong>：拒绝成立时间太短的新基金、拒绝过度押注单一冷门赛道的主题基金、拒绝只看最近 3 个月短期涨幅榜冲动买入。</li>
+            <li><strong>用 72 法则算一笔自己的复利账</strong>：假设你现在有一笔 10 万元的“金鹅”本金，按 8% 年化计算（9 年翻倍），27 年后会变成 80 万元——早开始 9 年，你的退休金就能直接多出一倍！</li>
+            <li><strong>关注费率与分散度</strong>：在满足长期历史和广泛分散的前提下，优先选择管理费更低、透明度更高的宽基指数基金（这一点将在下一本《约翰·博格投资常识》中彻底展开）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch13" data-id="book-1-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch13" />
+          <label class="chapter-title" for="check-book-1-ch13">第 13 章：大危机</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            “金钱魔法师”俱乐部满怀期待地买完基金后，没过多久就迎来了残酷的现实考验——全球股市突然大跌，俱乐部投入的资金在短时间内大幅缩水！
+          </p>
+          <p>
+            报纸上天天都在渲染恐慌，莫妮卡和马塞尔急得团团转，吉娅也紧张得睡不着觉，大家甚至开始动摇：“要不要趁现在还没亏光，赶紧全部卖掉？”就在恐慌蔓延之际，陶穆太太和金先生给大家上了全书最值钱的一堂<strong>“市场波动与逆向投资课”</strong>：
+          </p>
+          <ul>
+            <li><strong>股市就像一年四季</strong>：春天播种、夏天繁茂、秋天收获、冬天萧条。市场不可能永远只涨不跌，<strong>熊市就像冬天一样，是完全正常且必然会来的自然规律</strong>，而冬天过后春天一定会再来。</li>
+            <li><strong>只要你不卖出，就没有真正亏损</strong>：前提是你买的是优质、分散的大型股票基金。你在低点恐慌卖出，才会把暂时的“账面浮亏”亲手变成永久的“真实亏损”。</li>
+            <li><strong>大跌是“打折扫货”的黄金时机</strong>：陶穆太太问孩子们：“如果冬天商场里的羽绒服打五折，你们是害怕逃跑，还是开心多买几件？”股市大跌时，同样多的钱能买到比平时多得多的基金份额！</li>
+          </ul>
+          <p>
+            听完这番话，俱乐部成员非但没有割肉，反而用新赚到的闲钱在市场低迷时勇敢加仓。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>散户亏钱的终极死穴：追涨杀跌</strong>：牛市高点人声鼎沸时，觉得“肯定还会涨”而重仓冲进去；熊市底部人人绝望时，害怕“还会跌光”而含泪割肉——完美做到高买低卖。</li>
+            <li><strong>定投的“微笑曲线”威力</strong>：对于还在持续攒钱的普通人来说，<strong>投资初期遇到熊市其实是天大的好事</strong>！因为在低位持续买入可以大幅拉低平均持仓成本，等市场哪怕只是回到原来的起点，你就已经赚得盆满钵满。</li>
+            <li><strong>能扛住大跌的两个硬前提</strong>：一是<strong>标的必须足够分散优质</strong>（垃圾个股可能退市归零，但主流宽基指数会随经济周期复苏）；二是<strong>绝不借钱炒股、绝不用急用钱投资</strong>，这样你才永远不会被逼着在最低点割肉。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “只有当你真的把基金卖掉的时候，亏损才会真正发生。每一次大跌，对于手里握有闲钱的聪明投资者来说，都是一次难得的打折促销。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>把“大跌 = 商场打折”刻进骨子里</strong>：未来当你持有的宽基指数基金下跌 20%–30% 时，先深呼吸、关掉制造恐慌的财经新闻，检查一下定投是否还在正常扣款。</li>
+            <li><strong>永远留一份“低位加仓的备用子弹”</strong>：平时保持合理的股债或股现比例，当市场进入极度悲观的“寒冬”时，你才有底气和现金去捡便宜筹码。</li>
+            <li><strong>不要每天盯盘看净值</strong>：看得越频繁，情绪越容易被短期噪音绑架；按月或按季度复盘一次，反而更容易拿住长期复利。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch14" data-id="book-1-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch14" />
+          <label class="chapter-title" for="check-book-1-ch14">第 14 章：投资俱乐部</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            熬过“股市寒冬”后，春天如约而至！随着市场强劲反弹，俱乐部之前在低位买入的廉价基金份额爆发了惊人的盈利能力，不仅迅速抹平了浮亏，还赚到了远超预期的回报。
+          </p>
+          <p>
+            更让吉娅感动的是家里的变化：父母亲眼见证了 12 岁的女儿如何靠写梦想清单、勤奋工作、坚持 50/40/10 分配以及在暴跌中保持冷静，一步步把财务状况越做越好。他们彻底放下了成见，开始主动向金先生和吉娅学习摆脱债务、规划收支的方法。曾经因为缺钱而愁云惨淡、争吵不断的家，重新充满了笑声与希望。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>延迟满足与纪律性的正向飞轮</strong>：一旦你完整经历过一次“下跌不慌—低位坚持—反弹盈利”的正向循环，你的投资心智就会完成蜕变，真正从“听道理”跨入“真相信”。</li>
+            <li><strong>理财改变的不只是银行卡余额，更是生活秩序</strong>：金钱问题往往是家庭矛盾的导火索。当家庭建立了清晰的收支秩序、摆脱了恶性消费债、拥有了稳步增长的资产，家人之间的关系也会随之松弛与融洽。</li>
+            <li><strong>以身作则是最高级的影响力</strong>：吉娅没有和父母大吵大闹，只是管好了自己的钱、做成了自己的事，却在不知不觉中拯救了整个家庭的财务观念。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “当你不再被金钱的焦虑所追赶，而是学会从容地驾驭金钱时，你会发现，生活中许多原本棘手的烦恼也会随之迎刃而解。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>完整记录自己的第一次牛熊周期</strong>：把你在市场大跌时的恐惧、采取的操作以及后来反弹后的复盘写下来，这份亲身笔记比任何专家的预测都宝贵。</li>
+            <li><strong>定期开一次轻松的“家庭财务茶话会”</strong>：和伴侣一起回顾资产净值的增长、庆祝达成的阶段性梦想，让理财成为增进家庭凝聚力的共同项目。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch15" data-id="book-1-ch15">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch15" />
+          <label class="chapter-title" for="check-book-1-ch15">第 15 章：演讲</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            金先生对吉娅这一年的蜕变赞不绝口，于是邀请她站在一个大型研讨会的讲台上，向台下数百名成年听众分享自己学习理财、实现梦想的真实经历。
+          </p>
+          <p>
+            一听说要在几百个大人面前公开演讲，吉娅瞬间被巨大的恐惧淹没，脑海里全是“万一忘词怎么办”“大家会不会嘲笑我”的画面。钱钱一针见血地指出了恐惧的根源：<strong>“恐惧总是在我们设想事情会如何不顺的时候出现；我们对失败的可能性想得越多，就越害怕。”</strong>
+          </p>
+          <p>
+            在钱钱的指导下，吉娅翻开厚厚的“成功日记”，重温自己过去一年克服的种种困难，并把注意力从“别人怎么看我”转移到<strong>“我的经历能真正帮助台下的听众”</strong>。演讲当天，吉娅真挚、从容、条理清晰地讲述了自己的故事，赢得了雷鸣般的掌声，还因此获得了人生第一笔可观的演讲报酬。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：背后的底层理财逻辑</h3>
+          <ul>
+            <li><strong>克服恐惧的核心心法：转移焦点</strong>：怯场、怕犯错、不敢迈出第一步，本质上都是过度关注自我（“我丢脸了怎么办”）。当你把焦点切换到“我能为他人提供什么价值”，内耗和恐惧就会大幅消退。</li>
+            <li><strong>费曼学习法——输出是最好的内化</strong>：能把复杂的理财道理用大白话讲给别人听懂，说明你已经真正吃透了底层逻辑。分享知识不仅能巩固自己的认知，还会吸引更多优质人脉与商业机会。</li>
+            <li><strong>舒适区之外，藏着指数级的成长红利</strong>：每一次咬牙跨出舒适区（从第一次敲门找遛狗客户，到第一次扛住大跌，再到第一次登台演讲），都在极大地拓宽你的人生格局和赚钱上限。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “恐惧总是在我们设想事情会如何不顺的时候出现。我们对失败的可能性想得越多，就越害怕。而当你翻看成功日记，把注意力集中在你能带给别人的价值上时，力量就会重新回到你身上。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通读者的落地行动启发</h3>
+          <ul>
+            <li><strong>遇到畏难情绪时，立刻打开“成功日记”</strong>：不要在脑子里反复彩排失败的惨状，用过去真实做成的事提醒自己：“我以前搞定过更难的事，这次也一样。”</li>
+            <li><strong>尝试用“输出”巩固你的投资学习</strong>：每读完一本书或一个章节，试着用自己的话写一篇简短总结，或者讲给家人朋友听，看看自己是不是真的理解透了。</li>
+            <li><strong>每年刻意做 1–2 件“让你有点害怕但有长期价值”的事</strong>：比如争取一次公开汇报、谈判一次加薪、启动一项副业，成长和财富永远生长在舒适区边缘。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-1-ch16" data-id="book-1-ch16">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-1-ch16" />
+          <label class="chapter-title" for="check-book-1-ch16">第 16 章：终成正果</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本章核心剧情与原书细节</h3>
+          <p>
+            整整一年过去，当初那个只能对着空口袋发愁、羡慕别人养狗的 12 岁女孩，交出了一份令人惊叹的答卷：她的三大核心梦想全部照进现实——<strong>买到了心仪的笔记本电脑、帮助父母走出了债务泥潭、靠自己的双手和投资收益攒够了去美国旧金山当交换生的全部费用！</strong>
+          </p>
+          <p>
+            更珍贵的是，她的“金鹅”账户里已经有了相当可观的本金，正在源源不断地为她生息增值。出发去旧金山前，吉娅依依不舍地和钱钱告别。钱钱不再像当初那样每天叮嘱她，因为那些关于<strong>愿望清单、成功日记、72 小时法则、远离恶债、50/40/10 养鹅和长期基金投资</strong>的智慧，已经彻底融入了吉娅的血液。她带着自信的笑容和沉甸甸的底气，踏上了属于自己的广阔世界。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解：全书闭环与终极理财启示</h3>
+          <ul>
+            <li><strong>整本书是一套完整的“财富成长操作系统”</strong>：
+              <ul>
+                <li><strong>心法层</strong>：愿望清单 + 梦想相册（明确为什么） + 成功日记（建立自信）；</li>
+                <li><strong>行动层</strong>：解决他人难题 + 聚焦已知已有（开源赚钱） + 72 小时法则（克服拖延）；</li>
+                <li><strong>守财层</strong>：摆脱消费债 4 原则（止血） + 50/40/10 分配法（养肥金鹅）；</li>
+                <li><strong>增值层</strong>：选基 3 原则 + 72 法则 + 熊市逆向加仓（让钱生钱）。</li>
+              </ul>
+            </li>
+            <li><strong>真正的财务自由，是一种“可迁移的能力”</strong>：哪怕明天一切清零，只要你脑子里装下了这套正确的心智、习惯和投资原则，你随时都能重新养出一只更肥大的金鹅。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “金钱本身并不能让人自动幸福，但它能为你打开一扇又一扇通往自由与梦想的大门。当你学会驾驭金钱，你就真正成了自己人生的主人。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书读完后的 3 条落地行动清单</h3>
+          <ul>
+            <li><strong>把全书 4 大核心习惯立刻装进生活</strong>：写下你的 3 个核心梦想、今晚开始记成功日记、设置发薪日自动“养鹅”转账、彻底停用不必要的消费分期。</li>
+            <li><strong>用 72 小时完成你的第一步实操</strong>：不要只停留在“读完觉得很有道理”，在 72 小时内完成一个具体动作（比如盘点家庭净资产、或开设独立的养鹅储蓄/定投账户）。</li>
+            <li><strong>顺着书单继续进阶</strong>：用《小狗钱钱》搭建好正向的理财骨架后，接下来可以阅读 <strong>《金钱心理学》</strong>（打牢投资心态与行为防线）和 <strong>《约翰·博格投资常识》</strong>（彻底搞懂低成本宽基指数基金怎么投），让你的“金鹅”越养越稳！</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–16 章，共 16 节） · 《小狗钱钱》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
