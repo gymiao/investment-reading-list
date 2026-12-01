@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《金钱心理学》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">摩根·豪泽尔（Morgan Housel） · The Psychology of Money</div>
+      <h1>《金钱心理学》共读笔记</h1>
+      <p>全书核心：投资能否成功，很大程度上不取决于你有多聪明，而取决于你的行为和心态。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 5 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-2-intro">引言：地球上最精彩的表演</a>
+        <a class="toc-link" href="#book-2-ch1">第 1 章：没有人真的疯了</a>
+        <a class="toc-link" href="#book-2-ch2">第 2 章：运气与风险</a>
+        <a class="toc-link" href="#book-2-ch3">第 3 章：永不知足</a>
+        <a class="toc-link" href="#book-2-ch4">第 4 章：令人惊叹的复利</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-2-intro" data-id="book-2-intro">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-2-intro" />
+          <label class="chapter-title" for="check-book-2-intro">引言：地球上最精彩的表演</label>
+        </div>
+
+        <div class="section-block">
+          <h3>经典对比故事</h3>
+          <ul>
+            <li><strong>罗纳德·里德（Ronald Read）</strong>：普通的加油站员工兼清洁工，一辈子过着朴素的生活，把省下来的钱长期买入蓝筹股，92 岁去世时留下了 <strong>800 万美元</strong>的遗产。</li>
+            <li><strong>理查德·富斯科（Richard Fuscone）</strong>：哈佛毕业、美林证券高管，40 多岁财务自由退休，却酷爱奢华、高杠杆借钱扩建豪宅，在 2008 年金融危机中资金链断裂，最终<strong>宣布破产</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>核心主旨</h3>
+          <p>金融是极少数“没受过专业训练的普通人，可以轻松击败名校精英”的领域。决定胜负的往往不是智商或复杂公式，而是行为与心态。</p>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-2-ch1" data-id="book-2-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-2-ch1" />
+          <label class="chapter-title" for="check-book-2-ch1">第 1 章：没有人真的疯了（No One's Crazy）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：你的经验只是冰山一角</h3>
+          <p>
+            关于世界如何运转，每个人的亲身经历大概只占人类全部历史的 <strong>0.00000001%</strong>，但却决定了你对世界运转方式 <strong>80%</strong> 的认知。
+            两个同样聪明、同样受过良好教育的人，对“现在该不该买房”“股市能不能长期赚钱”“经济会不会衰退”可能得出完全相反的结论——不是因为其中一方更蠢，而是因为他们的人生剧本和财务记忆完全不同。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典案例 1：为什么低收入群体更爱买彩票？</h3>
+          <ul>
+            <li><strong>反直觉的数据</strong>：美国最低收入家庭平均每年花约 <strong>412 美元</strong>买彩票，几乎是最高收入家庭的四倍；与此同时，约 <strong>40%</strong> 的美国人连 400 美元的紧急开支都拿不出来。</li>
+            <li><strong>局外人的视角</strong>：这在数学上简直疯了——连应急资金都没有，却把钱扔进中奖率几百万分之一的游戏里。</li>
+            <li><strong>当事人的视角</strong>：如果你靠微薄工资月光、看不到升职加薪或攒出首付的希望，买一张彩票其实是你唯一买得起的“白日梦”。他们大多并非不懂概率，他们花钱买的不是数学期望，而是<strong>“生活还有可能变好”的希望感</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例 2：出生年代如何决定一生的投资观</h3>
+          <p>
+            经济学家乌尔里克·马尔门迪尔（Ulrike Malmendier）与斯特凡·纳格尔（Stefan Nagel）在 2006 年的一项著名研究中发现：<strong>人们一生愿意承担多大投资风险，主要不取决于智商或教科书，而取决于他们成年初期（青少年到二三十岁）亲身经历的市场环境。</strong>
+          </p>
+          <ul>
+            <li><strong>生于 1970 年的人</strong>：在他们 13 岁到 30 岁期间，标普 500 指数扣除通胀后上涨了近 <strong>10 倍</strong>。他们天然觉得“股票是财富增长引擎”，敢于重仓权益资产。</li>
+            <li><strong>生于 1950 年的人</strong>：在他们 13 岁到 30 岁期间，标普 500 指数扣除通胀后几乎<strong>原地踏步</strong>。他们一生对股市保持高度怀疑。</li>
+            <li><strong>通胀与债券的记忆</strong>：在 1970 年代经历过高通胀（债券大幅贬值）的一代人，后来极少愿意持有债券；而成长在低通胀时期的人，对债券则放心得多。</li>
+            <li><strong>大萧条与泡沫的烙印</strong>：经历过 1930 年代大萧条的美国人、经历过战后恶性通胀的德国人、经历过 1990 年代泡沫破裂的日本人，以及经历过 2000 年后房价长牛的中国人，对“现金、房产、负债、股市”的底层直觉截然不同。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>四、为什么“读过历史”≠“亲身经历”</h3>
+          <ul>
+            <li>你可以读完 100 本关于 1929 年大萧条或 2008 年金融危机的书，在理智上知道当年有多惨，但你没有<strong>情绪上的切肤之痛</strong>。</li>
+            <li>没经历过账户腰斩 50%、同时还要还房贷和养家的人，在牛市里往往自信满满地觉得自己“跌了就敢抄底”；真正经历过绝望抛售的人，对风险的敬畏是刻在神经里的。</li>
+            <li>因此，人类的理财决策极少是在冰冷的 Excel 表格里冷静推演出来的，而更多是在<strong>餐桌上、在焦虑中、带着自尊心和过往创伤</strong>做出来的。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>五、被忽视的事实：大众理财史其实短得惊人</h3>
+          <p>我们常以为“个人投资理财”是一门成熟的百年学科，但实际上，面向普通人的现代金融工具诞生才几十年：</p>
+          <ul>
+            <li><strong>退休概念的普及</strong>：二战之前，绝大多数普通人压根没有“退休”的概念，通常工作到干不动为止。</li>
+            <li><strong>第一只面向散户的指数基金</strong>：1976 年才由约翰·博格推出。</li>
+            <li><strong>401(k) 退休计划</strong>：1978 年才诞生；<strong>罗斯个人退休账户（Roth IRA）</strong> 直到 1998 年才出现。</li>
+          </ul>
+          <p>换句话说，人类在“如何管理个人财富与退休投资”这件事上，整体都还是<strong>刚上场不久的新手</strong>，大家都在摸着石头过河。</p>
+        </div>
+
+        <blockquote class="quote">
+          “每个人都根据自己独特的经历，在脑海里构建了一套世界运转的模型。人们做出的某些金钱决定在你看来很疯狂，但在他们自己看来却完全合情合理。没有人真的疯了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>六、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给自己的财务观念做一次“出厂体检”</strong>：写下你对存钱、买房、炒股、基金、负债的第一直觉，追问自己——这是客观规律，还是仅仅因为过去 5–10 年我（或父母）正好经历过某段行情？</li>
+            <li><strong>不嘲笑别人，也不盲目抄作业</strong>：别用自己的处境去评判他人的选择；同样，哪怕某位大 V 或朋友赚了大钱，他的年龄、现金流、抗风险能力和入场时机都和你不同，盲目照搬很容易在波动中崩盘。</li>
+            <li><strong>用跨周期历史补齐个人经验的短板</strong>：既然亲身经历只占历史的极小片段，就要主动学习跨度 30–100 年的金融史（牛熊交替、通胀、泡沫与萧条），提前给自己的心理做压力测试。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-2-ch2" data-id="book-2-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-2-ch2" />
+          <label class="chapter-title" for="check-book-2-ch2">第 2 章：运气与风险（Luck &amp; Risk）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：运气与风险是孪生兄弟</h3>
+          <p>
+            运气和风险本质上是同一件事的两面：<strong>人生中的每一个结果，都不可能 100% 由个人努力和能力决定，总会受到大量超出个人控制范围的外力影响。</strong>
+            如果你承认世界上有“风险”（做对了一切，依然可能遭遇意外失败），就必须同时承认世界上有“运气”（同样的努力，可能因为意外顺风而收获超额成功）。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典案例 1：比尔·盖茨与肯特·埃文斯（百万分之一的两面）</h3>
+          <ul>
+            <li><strong>极致的运气（比尔·盖茨）</strong>：1968 年，全球约有 3.03 亿高中适龄人口，美国约 1800 万，华盛顿州约 27 万，西雅图地区约 10 万。而全美几乎只有一所中学——<strong>湖滨中学（Lakeside School）</strong>——凑钱租用了一台连接到主机的电传打字终端电脑（当时连大多数大学都没有）。盖茨刚好是这所学校约 300 名学生之一。<strong>百万分之一的概率</strong>，让他比全世界同龄人早接触编程整整一代。盖茨本人后来坦言：“如果没有湖滨中学，就不会有微软。”</li>
+            <li><strong>极致的风险（肯特·埃文斯 Kent Evans）</strong>：盖茨在湖滨中学最好的朋友，同样是极有天赋的编程天才，原本和盖茨、保罗·艾伦一起畅想未来，极有可能成为微软的联合创始人。但在高中毕业前，肯特在一次登山事故中意外离世。</li>
+            <li><strong>同一份概率的反向体现</strong>：美国高中生在登山中丧生的概率，与恰好进入全美唯一拥有电脑的高中的概率，同样都是<strong>百万分之一</strong>。同样的天赋与起点，一个撞上了百万分之一的运气，另一个撞上了百万分之一的风险。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例 2：范德比尔特与“胆识 vs 鲁莽”的一线之隔</h3>
+          <ul>
+            <li>19 世纪美国铁路大亨<strong>科尼利厄斯·范德比尔特（Cornelius Vanderbilt）</strong>为了扩张商业版图，经常公然无视法律。律师提醒他某项操作违法时，他怒吼：“法律？我在乎什么法律，难道权力不在我手里吗？”</li>
+            <li>他之所以没有锒铛入狱，反而被后世奉为商业传奇，很大程度上是因为恰好身处法律监管极不完善的野蛮生长年代。换个时代，或者碰上一个较真的法官，同样的做法就是彻底的破产与牢狱之灾。</li>
+            <li><strong>作者的犀利洞察</strong>：<strong>胆识与鲁莽之间，往往只差一个事后结果</strong>——赌赢了被歌颂为“远见卓识、敢为人先”，赌输了就被骂作“盲目贪婪、咎由自取”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>四、为什么我们极难正确衡量运气与风险？</h3>
+          <ul>
+            <li><strong>无法量化</strong>：你可以精确计算一家公司的市盈率、毛利率和现金流，但没有任何公式能算出一笔投资收益里“有多少是实力，有多少是运气”。</li>
+            <li><strong>人性归因偏差</strong>：面对自己时，成功归功于眼光与努力，失败归咎于运气差或大环境不好；面对别人时，往往恰恰相反——容易把别人的成功看成“踩了狗屎运”，把别人的失败看成“活该/太蠢”。</li>
+            <li><strong>事后诸葛亮效应</strong>：同一个投资决策，在顺风期会被包装成“顶级认知”，在逆风期则被当成“反面教材”。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “没有任何事像表面看起来那么好，也没有任何事像表面看起来那么糟。（Nothing is as good or as bad as it seems.）”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>五、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学“普适规律”，不学“极端个案”</strong>：越极端的成功（比如靠重仓单只妖股、加高杠杆一夜暴富），背后叠加的极端运气成分越高，越不可能复制。与其模仿某个神人的神操作，不如聚焦在成千上万人身上都验证有效的普适规律——<strong>高储蓄率、分散配置、低费率、长期持有</strong>。</li>
+            <li><strong>小心挑选榜样，也宽容看待失败</strong>：别轻易神化牛市里的明星人物，也别嘲笑在黑天鹅中受损的普通人。</li>
+            <li><strong>顺境保持谦卑，逆境保留善意</strong>：行情好赚到钱时，提醒自己“市场送了我一阵顺风”，千万别膨胀加杠杆；遇到回撤或失误时，复盘自己可控的部分，也原谅无法预知的风险，稳住心态继续留在牌桌上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-2-ch3" data-id="book-2-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-2-ch3" />
+          <label class="chapter-title" for="check-book-2-ch3">第 3 章：永不知足（Never Enough）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇经典对话：什么叫“足够”？</h3>
+          <p>
+            在一位亿万富翁对冲基金经理举办的豪华派对上，作家库尔特·冯内古特打趣他的好友、《第 22 条军规》的作者约瑟夫·海勒：“这位主人一天赚的钱，比你那本畅销全世界的名著一辈子赚的版税还多，你作何感想？”
+            海勒平静地回答：<strong>“是啊，但我拥有一样他永远不会拥有的东西——‘足够’（Enough）。”</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、两个触目惊心的反面案例</h3>
+          <ul>
+            <li><strong>拉贾特·古普塔（Rajat Gupta）——身家 1 亿美元仍不知足</strong>：出身印度孤儿，凭借惊人努力逆袭成为麦肯锡首位外籍全球 CEO、高盛与宝洁董事，2008 年身家已达 <strong>1 亿美元</strong>，财富与名望早已够几辈子花。但他身边的圈子都是“十亿美元富豪”，他极度渴望挤进更顶级的俱乐部。2008 年危机期间，他在高盛董事会上提前获知巴菲特将向高盛注资 50 亿美元的绝密消息，挂断电话仅 <strong>16 秒</strong>后就泄露给对冲基金经理进行内幕交易。最终东窗事发，锒铛入狱，一生声誉毁于一旦。</li>
+            <li><strong>伯尼·麦道夫（Bernie Madoff）——本来就是合法的亿万富翁</strong>：人们只记得他是史上最大庞氏骗局主谋，却常忽略他在行骗前早已是华尔街传奇——纳斯达克前主席，他完全合法的做市商业务每年就能赚 <strong>2500 万至 5000 万美元</strong>。他根本不缺钱，却因为放不下“永不亏损的超级大佬”光环，一步步走上造假不归路，最终被判 150 年监禁、家破人亡。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、这一章揭示的 4 条人性铁律</h3>
+          <ul>
+            <li><strong>1. 最难的理财技能，是让目标停止移动（Stop moving the goalpost）</strong>：如果随着收入增加，你的欲望和预期也同步水涨船高，那么你赚再多钱也不会更快乐。更危险的是，不断上移的目标会推着你去冒越来越不划算的风险。</li>
+            <li><strong>2. 社会攀比是一场永远赢不了的战争</strong>：一名年薪 50 万美元的职业棒球新秀，在普通人眼里已经很富有了，但只要他看着队里年薪 3600 万美元的巨星迈克·特劳特，就会觉得自己穷酸；而巨星抬头看，还有年赚数亿美元的基金经理；基金经理上面还有世界首富。<strong>攀比的天花板高到无人能触及，赢下这场游戏的唯一方式，就是根本不参加。</strong></li>
+            <li><strong>3. “足够”不是躺平，而是清醒地避免追悔莫及</strong>：知足并不意味着放弃进取或甘于平庸，而是明白贪得无厌一定会带来反噬——就像吃大餐，吃到撑到呕吐不仅不会更满足，反而会毁掉整顿原本美味的饭。</li>
+            <li><strong>4. 世界上有很多东西，无论潜在回报多高，都绝对不值得拿去冒险</strong>：自由与独立、家人与朋友、被你爱的人所爱、内心的安宁与好名声——这些东西都是<strong>无价的</strong>。拿它们去换一点本不需要的额外收益，是世上最糊涂的交易。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “没有任何理由，值得你拿自己已经拥有且真正需要的东西，去赌那些你还没有且并不需要的东西。”——沃伦·巴菲特
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>划清不可触碰的“红线资产”</strong>：应急生活费、买房/教育等刚需资金、自住房，绝不碰高杠杆、绝不借钱炒股、绝不押注孤注一掷的单一高风险标的。</li>
+            <li><strong>提前定义自己的“够用”标准</strong>：先算清楚长期稳健复利（比如年化 6%–8%）是否已经足以支撑理想生活；别因为看到别人某年翻倍或买币暴富，就临时推翻计划去追高赌一把。</li>
+            <li><strong>主动屏蔽“晒收益”噪音</strong>：少看制造焦虑的“百倍收益/一夜暴富”帖子，把衡量标准从“别人赚了多少”拉回到“我的生活是否更踏实、更有掌控感”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-2-ch4" data-id="book-2-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-2-ch4" />
+          <label class="chapter-title" for="check-book-2-ch4">第 4 章：令人惊叹的复利（Confounding Compounding）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇比喻：地球的冰河时代是怎么来的？</h3>
+          <p>
+            过去人们以为，要让地球被数公里厚的冰川覆盖，必须发生某种毁天灭地的极寒剧变。但地质学家研究发现，形成冰河时代并不需要极端严酷的冬天，<strong>只需要一个稍微凉爽一点的夏天</strong>：
+            只要夏天的温度低到让上一个冬天的积雪没能完全融化，残留的白雪就会反射更多太阳光，让地球进一步变冷，次年留下更多积雪……如此周而复始几百年，每年一点点微不足道的“结余”，最终滚成了覆盖整个大陆的巨型冰川。
+          </p>
+          <p>
+            <strong>这就是复利的本质</strong>：不需要惊天动地的爆发力，微小但持续不断的正向积累，就能制造出远超人类直觉的巨变。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心案例 1：巴菲特的真正秘密不是收益率，而是“时间”</h3>
+          <ul>
+            <li>市面上有超过 2000 本书分析巴菲特如何选股、如何看护城河、如何估值，但几乎所有人都忽略了一个最简单的事实：本书出版时巴菲特身家约 <strong>845 亿美元</strong>，其中有 <strong>815 亿美元（超过 96%）</strong>是在他 <strong>65 岁以后</strong>才赚到的。</li>
+            <li>巴菲特从 <strong>10 岁</strong>就开始认真投资，30 岁时净资产已达 100 万美元（按通胀折合今天近千万美元）。</li>
+            <li><strong>震撼的思想实验</strong>：如果巴菲特像普通人一样，30 岁才攒下 2.5 万美元开始投资，依然保持他同样惊人的<strong>年化 22% 收益率</strong>，但在 60 岁就退休去打高尔夫、享受生活——你猜他最后会有多少钱？答案不是 845 亿美元，而是 <strong>1190 万美元</strong>，比他实际财富少了 <strong>99.9%</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、核心案例 2：量化之王西蒙斯 vs 巴菲特</h3>
+          <ul>
+            <li>文艺复兴科技创始人<strong>吉姆·西蒙斯（Jim Simons）</strong>的大奖章基金，自 1988 年以来年化收益率高达惊人的 <strong>66%</strong>，几乎是巴菲特（约 22%）的三倍，论“投资收益率”堪称人类史上最强。</li>
+            <li>但西蒙斯的净资产却只有巴菲特的四分之一左右（约 210 亿美元 vs 845 亿美元）。原因很简单：西蒙斯直到 <strong>50 岁</strong>才找到稳定盈利节奏，他滚雪球的时间比巴菲特少了一大半。</li>
+            <li>如果西蒙斯也能像巴菲特那样连续复利 70 年，哪怕按他的收益率推算，最终数字将是超过 <strong>6×10¹⁹ 美元</strong>的天文数字——可见在复利公式里，<strong>时间（指数项）的威力远大于单年收益率</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>四、为什么人类大脑天生理解不了复利？</h3>
+          <ul>
+            <li><strong>线性大脑 vs 指数增长</strong>：问你 <code>8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8</code> 等于多少，大脑几秒就能算出 <code>72</code>；但问你 <code>8 × 8 × 8 × 8 × 8 × 8 × 8 × 8 × 8</code> 等于多少，大脑瞬间死机（答案是 <strong>134,217,728</strong>）。</li>
+            <li><strong>前半段极慢，后半段爆炸</strong>：就像 1950 年代 IBM 的 3.5MB 硬盘重达一吨，而今天指甲盖大小的芯片能装下几百万倍的数据。复利在前半段往往平平无奇，慢到让人怀疑人生，直到跨越临界点后才会呈现违背直觉的爆发。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “好的投资不是关于赚取最高的回报，因为最高的回报往往是一次性的、不可重复的；好的投资是关于赚取相当不错的回报，并且你能坚持足够长的时间。这才是复利大显身手的地方。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>五、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>越早开始越好，哪怕本金很少</strong>：复利最值钱的不是第一年的收益，而是最后 10 年的爆发。早开始 5–10 年，哪怕初期只是每月定投几百或几千元，都是在给几十年后的雪球多留几圈滚坡的距离。</li>
+            <li><strong>把“绝不打断复利”当作第一铁律</strong>：比起追求今年赚 50%，更重要的是避免亏掉 50% 或被震出局。远离高杠杆和看不懂的暴雷产品，稳健留在牌桌上，比一时的暴利重要得多。</li>
+            <li><strong>熬过漫长且无聊的“前半段”</strong>：复利曲线前 10 年看起来都很平缓，大多数人因为嫌太慢而中途放弃、转去追涨杀跌。记住冰河时代的故事——只要每年持续留下一层“没融化的雪”，时间终会替你完成奇迹。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>持续更新中 · 《金钱心理学》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

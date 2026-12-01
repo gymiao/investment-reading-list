@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>投资学习推荐书单</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 15px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+    }
+
+    .book-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .book-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .book-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .book-check {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .book-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .book-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .book-card.done .book-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .book-author {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .book-desc {
+      margin: 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .notes-link {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .notes-link:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    @media (max-width: 600px) {
+      .notes-link {
+        margin-left: 0;
+      }
+    }
+
+    .tip-box {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-top: 32px;
+    }
+
+    .tip-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .tip-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .route {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>投资学习推荐书单</h1>
+      <p>循序渐进：先建立底层理财观念与风险意识，再深入指数配置、价值分析与进阶思维。勾选即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已完成 0 / 10 本</div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">
+        1. 入门启蒙
+        <span class="badge">建立理财与投资观</span>
+      </h2>
+      <div class="book-list">
+        <div class="book-card" data-id="book-1">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-1" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-1">《小狗钱钱》</label>
+                <span class="book-author">博多·舍费尔</span>
+              </div>
+              <p class="book-desc">非常适合零基础，用故事讲清储蓄、复利和资产的基本概念，读起来毫无压力。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-2">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-2" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-2">《金钱心理学》</label>
+                <span class="book-author">摩根·豪泽尔</span>
+                <a class="notes-link" href="books/psychology-of-money.html">共读笔记 →</a>
+              </div>
+              <p class="book-desc">不讲复杂公式，重点讲普通人如何面对贪婪、恐惧、运气与风险，极易读且含金量很高。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-3">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-3" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-3">《漫步华尔街》</label>
+                <span class="book-author">伯顿·马尔基尔</span>
+              </div>
+              <p class="book-desc">系统介绍股票、债券、基金等各类资产，以及市场运作规律，适合作为全面入门读物。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">
+        2. 指数投资与资产配置
+        <span class="badge">适合大多数普通人</span>
+      </h2>
+      <div class="book-list">
+        <div class="book-card" data-id="book-4">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-4" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-4">《约翰·博格投资常识》</label>
+                <span class="book-author">约翰·博格</span>
+              </div>
+              <p class="book-desc">先锋领航（Vanguard）创始人所著，清晰阐明低成本指数基金长期复利的逻辑，实战性很强。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-5">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-5" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-5">《投资的四大支柱》</label>
+                <span class="book-author">威廉·伯恩斯坦</span>
+              </div>
+              <p class="book-desc">从投资理论、历史、心理学和行业运作四个维度，教你如何搭建自己的资产配置组合。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">
+        3. 价值投资与企业分析
+        <span class="badge">研究个股必读</span>
+      </h2>
+      <div class="book-list">
+        <div class="book-card" data-id="book-6">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-6" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-6">《彼得·林奇的成功投资》</label>
+                <span class="book-author">彼得·林奇</span>
+              </div>
+              <p class="book-desc">最适合散户的选股入门书，教你如何从日常生活中发现好公司并做基础分析。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-7">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-7" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-7">《聪明的投资者》</label>
+                <span class="book-author">本杰明·格雷厄姆</span>
+              </div>
+              <p class="book-desc">价值投资奠基之作，重点看第 8 章（市场先生）和第 20 章（安全边际），建议看带最新点评的版本。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-8">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-8" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-8">《手把手教你读财报》</label>
+                <span class="book-author">唐朝</span>
+              </div>
+              <p class="book-desc">适合想看懂 A 股或企业财务报表的读者，比枯燥的会计教材友好得多。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">
+        4. 进阶思维
+        <span class="badge">周期、概率与风控</span>
+      </h2>
+      <div class="book-list">
+        <div class="book-card" data-id="book-9">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-9" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-9">《投资最重要的事》</label>
+                <span class="book-author">霍华德·马克斯</span>
+              </div>
+              <p class="book-desc">深入剖析“第二层次思维”、市场周期与风险控制，非常适合在有了一定实操经验后反复重读。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-id="book-10">
+          <div class="book-row">
+            <input type="checkbox" class="book-check" id="check-book-10" />
+            <div class="book-content">
+              <div class="book-header">
+                <label class="book-title" for="check-book-10">《穷查理宝典》</label>
+                <span class="book-author">查理·芒格</span>
+              </div>
+              <p class="book-desc">不仅是投资书，更是跨学科的多元思维模型合集，有助于避免重大决策失误。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tip-box">
+      <h2>新手起步阅读路线</h2>
+      <p>如果刚开始接触投资，建议先按以下顺序阅读这三本，既不会太晦涩，也能帮你避开常见误区：</p>
+      <div class="route">《金钱心理学》 → 《约翰·博格投资常识》 → 《漫步华尔街》</div>
+    </section>
+
+    <footer>记录日期：2026-12-01</footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "investment_reading_list_v1";
+    const cards = Array.from(document.querySelectorAll(".book-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = cards.filter((c) => c.querySelector(".book-check").checked).length;
+      const total = cards.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已完成 ${doneCount} / ${total} 本`;
+    }
+
+    const state = loadState();
+    cards.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".book-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
