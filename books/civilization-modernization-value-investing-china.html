@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《文明、现代化、价值投资与中国》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">李录（Li Lu） · 喜马拉雅资本创始人 · 查理·芒格长期合伙人</div>
+      <h1>《文明、现代化、价值投资与中国》共读笔记</h1>
+      <p>全书核心：站在人类文明演进的大历史视野中，看清 3.0 现代科技文明如何创造持续复利，理解中国现代化的历史坐标，并掌握在中国与全球市场行之有效的价值投资大道。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 12 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（上、下两篇共 12 节）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-12-ch1">上篇 1：1.0 到 2.0 文明跃迁</a>
+        <a class="toc-link" href="#book-12-ch2">上篇 2：3.0 现代科技文明诞生</a>
+        <a class="toc-link" href="#book-12-ch3">上篇 3：现代化为何始于西欧</a>
+        <a class="toc-link" href="#book-12-ch4">上篇 4：中国现代化与未来前景</a>
+        <a class="toc-link" href="#book-12-ch5">下篇 1：价值投资四大核心基石</a>
+        <a class="toc-link" href="#book-12-ch6">下篇 2：价值投资为何适用中国</a>
+        <a class="toc-link" href="#book-12-ch7">下篇 3：宏观预测与市场波动</a>
+        <a class="toc-link" href="#book-12-ch8">下篇 4：价值投资者的品格与长期思维</a>
+        <a class="toc-link" href="#book-12-ch9">下篇 5：芒格与巴菲特的启发</a>
+        <a class="toc-link" href="#book-12-ch10">下篇 6：普通人的价值投资之路</a>
+        <a class="toc-link" href="#book-12-ch11">下篇 7：北大光华演讲精华</a>
+        <a class="toc-link" href="#book-12-ch12">下篇 8：哥伦比亚商学院演讲精华</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- ==================== 上篇：文明、现代化与中国 ==================== -->
+
+      <article class="chapter-card" id="book-12-ch1" data-id="book-12-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch1" />
+          <label class="chapter-title" for="check-book-12-ch1">上篇第 1 节：人类文明的演进——从 1.0 狩猎采集文明到 2.0 农业文明</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：用“能量获取效率”标定人类文明阶梯</h3>
+          <p>
+            李录借鉴历史学家伊恩·莫里斯与生物学家贾雷德·戴蒙德的跨学科视角，将人类数十万年的历史划分为三次巨大的文明跃迁：<strong>1.0 狩猎采集文明、2.0 农业畜牧文明、3.0 现代科技文明</strong>。衡量文明形态最客观的底层标尺，是人类从自然界获取并利用能量的效率。投资本质上是对未来经济产出与社会演进的押注，如果不先看清人类文明的大坐标，就很容易迷失在短期的经济周期与市场噪音中。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、1.0 到 2.0 的跃迁与“马尔萨斯陷阱”</h3>
+          <ul>
+            <li><strong>1.0 狩猎采集文明（约 20 万年前至 1 万年前）</strong>：智人走出非洲，依靠采集野果和狩猎为生。由于完全依赖自然界的原生供给，人口密度极低，部落规模小，几乎没有剩余产品和阶层分化，技术演进极其缓慢。</li>
+            <li><strong>2.0 农业畜牧文明（约 1 万年前起）</strong>：末次冰期结束后，气候转暖，人类在两河流域（新月沃地）、黄河与长江流域等少数地区率先驯化了小麦、水稻、猪牛羊等动植物。土地单位面积养活的人口骤增数十倍，由此催生了定居村落、城市、文字、宗教、常备军与大一统帝国。</li>
+            <li><strong>无法挣脱的“马尔萨斯陷阱”</strong>：尽管农业文明创造了灿烂的文化与宏伟的帝国，但它有一个致命的天花板——<strong>总产出受制于土地面积和人力/畜力上限</strong>。每当和平年代技术略有改良、粮食增产，人口就会迅速膨胀，把人均粮食重新压回温饱线以下；紧接着一场旱灾、瘟疫或战乱便导致人口锐减，社会跌回原点。在长达数千年的 2.0 文明里，人类<strong>人均生活水平几乎是一条水平直线</strong>，盛世与乱世不断循环，本质上是一场残酷的“存量零和博弈”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、历史案例：欧亚大陆轴线与东西方农业帝国</h3>
+          <ul>
+            <li><strong>地理决定早期起点</strong>：欧亚大陆呈东西走向，同一纬度气候相似，驯化后的农作物、牲畜和冶铁技术可以沿东西轴线迅速传播；而美洲与非洲呈南北走向，跨纬度生态壁垒极大，导致欧亚大陆率先进入高级 2.0 农业文明。</li>
+            <li><strong>中国 2.0 文明的巅峰</strong>：秦汉确立郡县制、隋唐完善科举制后，中国将 2.0 农业文明的组织效率、社会流动性与文化凝聚力推向了人类历史最高峰（宋代 GDP 与城市化水平傲视全球），但也正因为这套农业秩序极其成熟稳固，在面对 3.0 文明冲击前缺乏自我颠覆的内生动力。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在长达数千年的 2.0 农业文明里，无论王朝如何更迭，人类始终被牢牢锁在马尔萨斯陷阱之中——人均产出几乎没有实质性增长，世界本质上是一个存量零和博弈的舞台。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先分清“零和游戏”还是“正和游戏”</strong>：历史反复证明，在没有增量产出的存量世界里，竞争必然演变为惨烈内卷；投资要尽量远离缺乏技术壁垒、纯靠价格战抢存量的“2.0 式行业”。</li>
+            <li><strong>学会用“大历史+跨学科”视角看趋势</strong>：不要只盯着下季度的财报数字，多读历史、地理与科技史，才能分辨哪些变化是短期扰动，哪些是不可逆的文明级大潮。</li>
+            <li><strong>理解“天花板”的威力</strong>：任何商业模式一旦触及物理或市场天花板，增长就会停滞并陷入内耗；研究企业时，第一件事就是看它所在赛道的增长天花板在哪里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch2" data-id="book-12-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch2" />
+          <label class="chapter-title" for="check-book-12-ch2">上篇第 2 节：3.0 现代科技文明的诞生——现代科技 + 自由市场的复利爆发</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：人类历史上第一次实现持续的“复利增长”</h3>
+          <p>
+            大约在 18 世纪下半叶，人类文明迎来了史上最剧烈的一次跃迁——<strong>3.0 现代科技文明</strong>。在短短两三百年间，全球人均 GDP、预期寿命、受教育程度和财富总量呈现近乎垂直的“曲棍球杆式”飙升，人类彻底打破了困扰一万年的马尔萨斯陷阱。李录指出，3.0 文明之所以能爆发出史无前例的复利奇迹，靠的不是单一要素，而是<strong>“现代科学技术”与“自由市场经济”这两大引擎的深度结合</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、3.0 文明的双引擎机制</h3>
+          <ul>
+            <li><strong>引擎一：现代科学技术（持续释放新生产力）</strong>：煤炭、石油、电力与核能取代了人力和畜力，让人类可调动的能量增长了成百上千倍；科学方法（观察—假设—实验—证伪）让知识可以被系统性地积累、验证和迭代，技术进步不再靠偶然灵光一现，而是变成了可持续的“发明的发明”。</li>
+            <li><strong>引擎二：自由市场经济（高效配置与正反馈激励）</strong>：自由市场通过价格信号、产权保护、有限责任股份制和金融资本市场，把全社会的储蓄、人才和创意源源不断地导向效率最高、最能满足人类需求的领域。</li>
+            <li><strong>1 + 1 远大于 2 的化学反应</strong>：没有自由市场，科学发明往往沦为宫廷奇技淫巧，无法规模化造福大众；没有现代科技，自由市场也会迅速触及资源边界。唯有两者结合，才形成了<strong>“创新获得利润 → 利润再投入研发与扩张 → 带来更大规模创新”</strong>的永恒复利飞轮，把人类社会从零和博弈彻底带入了<strong>正和共赢</strong>的新纪元。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、历史案例：从蒸汽机到信息时代的指数级跃迁</h3>
+          <ul>
+            <li><strong>工业革命的能量革命</strong>：瓦特改良蒸汽机后，英国的棉纺织、采矿、铁路运输效率呈几十倍跃升；短短百年间，一个偏居欧洲西北角的小岛国跃升为“日不落帝国”。</li>
+            <li><strong>电力、内燃机与现代公司制度</strong>：19 世纪末至 20 世纪，电力普及、福特流水线、青霉素与互联网相继问世。与此同时，现代证券市场让普通人也能通过购买股权分享顶尖企业家的创新红利——<strong>这正是现代价值投资得以诞生的文明土壤</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “现代化的本质，就是现代科学技术与自由市场经济的结合。它使人类历史上第一次出现了持续的、累进式的复利经济增长，也是价值投资之所以长期有效的最根本前提。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把财富配置在“3.0 文明的复利引擎”上</strong>：长期来看，现金会被通胀侵蚀，黄金不产生现金流，只有扎根于科技创新与自由市场的优质企业股权，才能真正搭上 3.0 文明的复利快车。</li>
+            <li><strong>拥抱“正和思维”做投资</strong>：真正伟大的投资不是算计对手盘、靠博弈赢别人兜里的钱，而是寻找那些用科技与效率把蛋糕做大、让客户和社会都受益的企业。</li>
+            <li><strong>关注“技术 + 商业模式”的共振</strong>：单纯有酷炫技术但找不到市场需求（无法形成正向现金流）的公司风险极高；投资要找既有技术护城河、又能通过市场机制实现高资本回报率（ROIC）的商业机器。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch3" data-id="book-12-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch3" />
+          <label class="chapter-title" for="check-book-12-ch3">上篇第 3 节：现代化为什么首先发生在西欧——地理、大航海与思想启蒙</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：打破“李约瑟之谜”的偶然与必然</h3>
+          <p>
+            公元 1500 年之前，中国的科技发明、农业产出、商业繁荣度与国家治理水平长期领先西欧。那么，为什么 3.0 现代科技文明没有诞生在富庶的明清中国，而是首先爆发在相对落后、四分五裂的西欧？李录综合地理生态、制度演化与思想史指出：这是<strong>地理格局、大航海带来的“大西洋经济圈”、多国竞争制度与思想启蒙</strong>多重因素叠加共振的结果。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、西欧率先突围的四大关键推力</h3>
+          <ul>
+            <li><strong>1. 地理格局与“大航海”的意外红利</strong>：欧洲地形破碎、海岸线漫长，天然难以形成像中国那样的大一统帝国。奥斯曼帝国阻断陆上丝绸之路后，西欧被迫向大西洋寻找新航线，意外发现了面积辽阔、资源丰富的美洲新大陆。海量白银、廉价土地、棉花、土豆与玉米源源不断涌入西欧，历史上首次打破了农业文明的土地与资源瓶颈，催生了跨越大西洋的自由贸易网络。</li>
+            <li><strong>2. 多国竞争逼出的“商业友好型制度”</strong>：西欧长期处于数十个邦国并立的竞争状态，国王打仗需要筹钱，不得不向商人和银行家妥协，逐步确立了<strong>私有产权保护、法治契约、议会限权、专利制度与金融信用体系</strong>。如果某个君主横征暴敛，资本与人才就会立刻逃往邻国；而在大一统帝国里，一旦最高统治者决定海禁或重农抑商，整个文明就会失去试错空间。</li>
+            <li><strong>3. 科学革命与实证精神</strong>：面对航海定位、火炮弹道与贸易计算的实际需求，伽利略、开普勒、牛顿等人建立了以数学和可重复实验为核心的近代科学体系，让人类从“崇拜古圣先贤权威”转向“敢于承认无知、用实验探索未知”。</li>
+            <li><strong>4. 思想启蒙与现代经济学的诞生</strong>：洛克提出生命、自由与财产是天赋人权，亚当·斯密在《国富论》中揭示了分工与“看不见的手”的威力，为自由市场经济奠定了合法性与道德基础。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、历史案例：郑和下西洋 vs 哥伦布大航海</h3>
+          <ul>
+            <li><strong>明朝郑和下西洋（1405–1433）</strong>：船队规模、造船与航海技术远超同期欧洲，但本质上是“朝贡体系”下的政治炫耀，不计商业成本、不谋贸易利润，皇帝一声令下便彻底叫停并实行海禁，图纸尽毁。</li>
+            <li><strong>荷兰东印度公司与英国《专利法》</strong>：欧洲航海与殖民从一开始就与股份制融资、保险、证券交易所绑定（1602 年阿姆斯特丹交易所诞生）；英国 1624 年颁布《垄断法》（现代专利法雏形）与 1688 年光荣革命后，创新者与资本家的收益获得法律铁律保护，直接点燃了工业革命的火种。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “现代化并非某个民族基因里的特权，而是一套在特定地理与历史条件下演化出来的制度与思维方法——一旦这套‘3.0 文明操作系统’被发明出来，全人类都可以学习、吸收并融入其中。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>考察一个国家或行业，先看“激励机制与产权保护”</strong>：哪里能真正保护创新者与投资者的合法回报，资本和顶尖人才就会向哪里聚集，长期复利就会在哪里诞生。</li>
+            <li><strong>警惕“封闭与傲慢”，拥抱竞争与开放</strong>：历史上大一统的封闭系统往往因缺乏外部压力而僵化；同样，一家企业或一个投资者一旦自满封闭、拒绝接受新变化，很快就会被时代淘汰。</li>
+            <li><strong>用“实证精神”做投资研究</strong>：像近代科学家一样，不迷信权威、不盲从传言，把每一个投资假设都放进数据、财报与商业事实中反复验证与证伪。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch4" data-id="book-12-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch4" />
+          <label class="chapter-title" for="check-book-12-ch4">上篇第 4 节：中国现代化与 3.0 文明的融合及未来前景</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：百年求索后的历史大转折</h3>
+          <p>
+            鸦片战争后，处于 2.0 农业文明巅峰的大清帝国遭遇了携坚船利炮而来的 3.0 工业文明降维打击。在随后的一百多年里，中国经历了洋务运动（器物）、戊戌变法与辛亥革命（制度）、新文化运动（思想）以及新中国成立后的工业化奠基，最终在 1978 年改革开放后找到了真正融入 3.0 文明的道路——<strong>全面拥抱现代科技、自由市场机制与全球化分工</strong>，创造了人类经济史上规模最大、速度最快的减贫与增长奇迹。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、东方文化基因与 3.0 文明的独特化学反应</h3>
+          <ul>
+            <li><strong>为什么东亚儒家文化圈在现代化中表现突出？</strong>：日本、韩国、新加坡及中国改革开放后的高速崛起表明，3.0 文明并不排斥东方文化。相反，中国文化中<strong>高度重视教育（千年科举传统）、勤劳务实、高储蓄率（延迟满足）、强烈的世俗成功欲望</strong>，与自由市场经济和科技教育结合后，爆发出惊人的执行力与工程师红利。</li>
+            <li><strong>超大规模统一市场与完整产业链</strong>：中国拥有 14 亿人口的统一大市场、全球最完备的工业门类与高效的基础设施，这使新技术、新商业模式一旦跑通，就能以极低成本实现史无前例的规模效应。</li>
+            <li><strong>“有为政府 + 有效市场”的探索与演进</strong>：李录客观指出，中国在基础设施建设、基础教育、长期战略规划上展现了强大动员能力，但未来要迈向高收入发达经济体，核心仍在于继续深化市场化改革、完善法治与知识产权保护、释放民营企业与科学家的原创活力。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、未来前景：从“后发追赶”走向“创新引领”</h3>
+          <ul>
+            <li><strong>短期有波折，长期看大势</strong>：现代化从不是一帆风顺的直线，欧美的崛起也曾历经大萧条、金融危机、地缘摩擦与产业阵痛。中国当前正处于从“投资与出口驱动”向“内需消费与科技创新驱动”转型的关键换挡期，增速放缓与结构洗牌是迈向成熟 3.0 文明的必经阶段。</li>
+            <li><strong>中国资本市场的历史机遇</strong>：随着人均 GDP 跨过新台阶、居民财富从房地产逐步向金融资产迁移、资本市场走向规范化与机构化，中国正孕育出一批具备全球竞争力的世界级企业，这为理性价值投资者提供了难得的时代沃土。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “中国在过去四十多年里取得的成就，本质上是把中国深厚的文化传统与 3.0 现代科技文明成功嫁接的结果。只要坚持市场经济、开放包容与科技创新，中国现代化的长期复利进程远未结束。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>穿透短期悲观情绪，锚定长期基本面</strong>：在经济换挡和外部摩擦期，市场往往充斥极端悲观叙事；学会用 10–20 年的现代化大周期视野观察中国经济，避免在恐慌底部廉价交出筹码。</li>
+            <li><strong>顺应产业升级的主航道</strong>：告别过去靠土地与粗放加杠杆的旧模式，重点关注受益于工程师红利、高端制造、新能源、科技自主与国民消费升级的优质企业。</li>
+            <li><strong>保持客观理性，不盲目乐观也不盲目唱衰</strong>：既看到中国超大规模市场与人才红利的巨大优势，也正视转型期的制度磨合与竞争内卷，在个股选择上坚持极高的护城河标准与安全边际。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================== 下篇：价值投资与理性思考 ==================== -->
+
+      <article class="chapter-card" id="book-12-ch5" data-id="book-12-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch5" />
+          <label class="chapter-title" for="check-book-12-ch5">下篇第 1 节：价值投资的四大核心基石——股权、市场先生、安全边际与能力圈</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：大道至简的四根支柱</h3>
+          <p>
+            价值投资自本杰明·格雷厄姆奠基、经沃伦·巴菲特与查理·芒格发扬光大，已有近百年历史。李录认为，无论市场如何变迁、工具如何花哨，价值投资真正的核心理念其实非常纯粹，全部建立在<strong>四大基石</strong>之上。只要真正理解并践行这四条，就跨进了理性投资的大门；反之，哪怕背熟再多财务公式，也依然是在投机。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、深度拆解四大核心基石</h3>
+          <ul>
+            <li><strong>基石一：股票是公司的一部分所有权</strong>：股票绝不是屏幕上跳动的红绿代码或赌场里的筹码，它代表着一家真实企业的一部分股权。买入股票的那一刻，你就是这家公司的合伙人。因此，决定你长期回报的，不是别人明天愿不愿意出更高价接盘，而是这家企业未来能赚取多少自由现金流、内在价值能增长多少。</li>
+            <li><strong>基石二：正确理解“市场先生”（Mr. Market）</strong>：格雷厄姆把股市比作一位情绪极度不稳定的合伙人“市场先生”，他每天都会向你报出一个买入或卖出的价格。有时他极度狂热，报出离谱的高价；有时他极度抑郁，报出白菜一样的低价。<strong>关键在于：市场先生是来为你服务的，而不是来指导你的。</strong>你可以完全忽略他，只在他的报价对你极度有利时才和他交易。</li>
+            <li><strong>基石三：安全边际（Margin of Safety）</strong>：投资面对的是永远充满不确定性的未来，哪怕最顶级的专家也会看错、也会遇到黑天鹅。因此，我们必须坚持以<strong>大幅低于企业内在价值的价格</strong>买入（例如值 10 块钱的东西，只花 5–6 块钱买）。安全边际就像造桥时的承重冗余——明明只过 10 吨的车，却按 30 吨的标准建造，确保即使判断出现偏差，也能最大程度保护本金不受永久性损失。</li>
+            <li><strong>基石四：能力圈（Circle of Competence）</strong>：通过长期的深度学习、商业观察与亲身实践，你完全可以在某些特定领域建立起超越市场平均水平的深刻认知，这就是你的“能力圈”。<strong>能力圈的大小并不重要，真正重要的是你必须非常清楚能力圈的边界在哪里</strong>，并且严格把投资局限在圈内——圈外再热闹的机会，也果断说“不懂，不碰”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、四大基石如何协同运作？</h3>
+          <p>
+            这四条理念环环相扣：<strong>“股权所有权”</strong>定义了你在买什么；<strong>“能力圈”</strong>决定了你能不能看懂它值多少钱；<strong>“市场先生”</strong>负责在情绪波动时把打折的好公司送到你面前；<strong>“安全边际”</strong>则在你出手时为你兜底防错。四者合一，构成了价值投资无懈可击的逻辑闭环。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “股票不仅是可以买卖的证券，实际上代表的是对公司所有权的证书。把市场先生当作仆人而非主人，在能力圈内以足够的安全边际买入优秀企业——这就是价值投资全部的精髓。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>每次下单前做一次“休市测试”</strong>：问自己一句：“如果明天股市关闭 5 年，不能交易也没有报价，我依然愿意以这个价格成为这家公司的股东吗？”如果答案是否定的，就不要买。</li>
+            <li><strong>诚实画下自己的“能力圈清单”</strong>：拿出一张纸，写下你真正理解商业模式、盈利逻辑与竞争格局的 2–3 个行业；对清单之外的热门题材，哪怕涨得再凶，也克制住伸手的冲动。</li>
+            <li><strong>把“不亏大钱”放在“赚快钱”前面</strong>：宁可因为等待安全边际而错过十次平庸的机会，也绝不在高估狂热期追高，因为一次没有安全边际的重仓套牢可能毁掉多年的复利。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch6" data-id="book-12-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch6" />
+          <label class="chapter-title" for="check-book-12-ch6">下篇第 2 节：价值投资为什么在长期有效，且同样适用于中国市场</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：价值投资的长期有效性有坚实的经济学根基</h3>
+          <p>
+            很多人质疑：“既然价值投资的书卖得满大街都是，大家都懂了，这个方法是不是就失效了？”更有不少人认为：“价值投资只适合成熟的美股，中国 A 股散户多、波动大、政策影响强，只适合炒短线和听消息。”李录用历史数据与实战经验证明：<strong>这两个观点都是彻头彻尾的误解。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、为什么价值投资永远有效且不会被“套利消失”？</h3>
+          <ul>
+            <li><strong>1. 底层逻辑不可逆</strong>：只要人类还处于 3.0 现代科技文明中，企业通过创新与效率持续创造复利财富，那么股票的长期回报必然向企业内在价值与盈利增长收敛——短期股市是投票机，长期股市必然是称重机。</li>
+            <li><strong>2. 逆人性的门槛天然筑起护城河</strong>：价值投资虽然道理简单，但做起来极反人性——它要求你在众人狂热赚钱时克制冷静，在众人绝望抛售时敢于出手，还要忍受长达数年跑输大盘的孤独。</li>
+            <li><strong>3. 金融机构的“短视考核”制造持续错配</strong>：绝大多数公募、私募和华尔街机构面临季度甚至月度排名压力，客户一旦遇到短期回撤就会赎回。为了保住饭碗，机构不得不追逐短期热点、放弃长远价值，这就把大量的<strong>长期价值洼地</strong>永久性地留给了少数真正具备耐心的价值投资者。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么价值投资不仅适用中国，而且在中国空间更大？</h3>
+          <ul>
+            <li><strong>高波动与非理性反而是价值投资者的福音</strong>：价值投资最怕的不是市场波动大，而是市场过于有效、找不到便宜货。A 股与港股因为投资者结构偏短期化、情绪摆动幅度极大，经常把优质龙头企业砸到极其荒谬的折价水平，为理性投资者提供了远比成熟市场更丰厚的<strong>安全边际</strong>。</li>
+            <li><strong>中国经济本身就是强劲的增长引擎</strong>：价值投资需要肥沃的经济土壤。中国在制造业升级、消费扩容、科技创新领域不断涌现出世界级优秀企业，只要选对龙头并长期陪伴，企业自身的盈利复利就足以穿越牛熊。</li>
+            <li><strong>经典实战案例：比亚迪（BYD）</strong>：2002 年李录在深入研究后重仓买入港股上市的比亚迪，并在 2008 年将其推荐给查理·芒格与巴菲特。当时市场充斥着对民营制造企业的偏见与质疑，股价多次腰斩再腰斩，但李录团队基于对王传福企业家精神、电池技术积累与工程师红利的深度调研，坚定持有十余年，最终斩获数十倍的惊人回报。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “市场越不成熟、情绪波动越剧烈、投机者越多，对真正的价值投资者来说其实越是天堂——因为这意味着‘市场先生’会更频繁地犯错，把卓越的企业以打折价送到你面前。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>别再给自己的投机找“国情借口”</strong>：A 股赚不到钱往往不是因为价值投资失效，而是因为把“追高白马股”或“听故事死拿垃圾股”误当成了价值投资。</li>
+            <li><strong>把市场暴跌当作“寻宝窗口”</strong>：在 A 股与港股周期性大跌、全网弥漫绝望情绪时，正是建立优质公司观察清单、耐心等待击球区的最佳时机。</li>
+            <li><strong>打造自己的“长钱”属性</strong>：普通个人投资者相比专业机构最大的天然优势，就是<strong>没有季度排名考核和赎回压力</strong>。用 3–5 年以上用不到的闲钱投资，你就能稳稳吃下机构赚不到的长期复利。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch7" data-id="book-12-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch7" />
+          <label class="chapter-title" for="check-book-12-ch7">下篇第 3 节：如何看待宏观预测与市场波动</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：承认无知，把精力花在“重要且可知”的事情上</h3>
+          <p>
+            几乎所有初入股市的人，每天都在追问同样的问题：“今年美联储降不降息？”“大盘到底见底了吗？”“下个月经济数据好不好？”但李录一针见血地指出：<strong>历史上从来没有任何人能够持续、准确地预测短期宏观经济走向与股市涨跌。</strong>把投资成败押注在不可预测的宏观择时上，无异于蒙眼走钢丝。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、为什么宏观预测几乎注定徒劳？</h3>
+          <ul>
+            <li><strong>经济与市场是“二阶混沌系统”</strong>：宏观经济牵涉几十亿人的行为、地缘政治、政策博弈、技术突变与市场预期，变量多到无法穷尽。更要命的是，<strong>预测本身会改变结果</strong>——一旦所有人都预期要衰退，大家提前削减开支或央行提前放水，原本的预测就会立刻失效。</li>
+            <li><strong>“投机”与“投资”的根本分水岭</strong>：试图猜中明天涨跌、靠比别人跑得快赚钱，是典型的<strong>投机</strong>；而自下而上研究具体企业的竞争优势、管理层品质、财务健康度与估值安全边际，才是<strong>投资</strong>。前者是零和博弈（扣除交易成本后甚至是负和），后者是分享企业成长的正和游戏。</li>
+            <li><strong>重新定义“风险”与“波动”</strong>：现代金融教科书把股价的短期波动率（Beta）等同于风险，这在价值投资者看来极其荒谬。<strong>短期价格波动不是风险，本金的永久性损失才是真正的风险。</strong>如果一家公司的内在价值稳步提升，股价短期腰斩不仅没有增加风险，反而大大降低了你的买入风险。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、历史案例：穿越危机的正确姿势</h3>
+          <ul>
+            <li><strong>1997 亚洲金融危机与 2008 全球金融危机</strong>：危机爆发前，绝大多数顶级宏观经济学家与投行首席都没能精准预警；危机最惨烈时，又几乎所有人都预测世界末日。而真正借危机实现财富跃迁的，是像巴菲特、芒格和李录这样，平时不猜顶底、严控杠杆、手握现金，在恐慌抛售时冷静买下“能活过寒冬且越战越强”的优质企业的人。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “我们无法预测未来宏观经济的每一次风雨，但我们可以建造一艘足够坚固的船——挑选资产负债表稳健、护城河深厚、管理层诚实且价格便宜的公司，让它们足以穿越任何经济周期。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>戒掉“看宏观新闻炒股”的习惯</strong>：少看每天刷屏的“专家预测大盘点位”和宏观小作文，把每天省下来的时间用来读财报、研究产品和理解行业规律。</li>
+            <li><strong>用“压力测试”代替“宏观预测”</strong>：买入任何一家公司前，别去猜明年经济会不会变好，而是反过来问：“如果未来两年发生严重衰退，这家公司会不会破产？现金流能不能撑住？竞争对手倒下后它会不会变得更强？”</li>
+            <li><strong>在心理上提前接纳 30%–50% 的账面波动</strong>：把剧烈波动视为获取长期超额收益必须支付的“入场门票”。如果受不了这种波动，就通过降低仓位或配置债券/现金来匹配自己的心理承受力，绝不要在暴跌中临时恐慌割肉。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch8" data-id="book-12-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch8" />
+          <label class="chapter-title" for="check-book-12-ch8">下篇第 4 节：价值投资者的品格与长期思维</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：投资不仅是技术，更是一种修身与道德选择</h3>
+          <p>
+            李录常说，价值投资之所以迷人，是因为它不仅能让人长期稳健地致富，更能让人<strong>心安理得、活得坦荡</strong>。在金融市场里，赚快钱的捷径有很多——内幕交易、操纵股价、讲故事割韭菜，但这些方式不仅充满法律与毁灭风险，更会腐蚀人的灵魂。而价值投资坚持“只赚企业成长和价值发现的钱”，把个人财富增长建立在为社会创造真实价值之上，是一条<strong>正大光明的大道</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、优秀价值投资者的四大核心品格</h3>
+          <ul>
+            <li><strong>1. 极度的诚实——首先是“不自欺”</strong>：在投资世界里，最容易骗到的人就是你自己（把运气当能力、为了证明自己没错而选择性忽视利空）。真正的价值投资者必须像科学家一样客观诚实：错了就干脆承认、立刻纠偏，绝不跟股票谈恋爱。</li>
+            <li><strong>2. 独立思考，不盲从也不刻意反叛</strong>：真理既不在多数人手里，也不一定在少数人手里，而在于事实和逻辑本身。你要有勇气在所有人看空时坚持独立判断，也要有谦卑在市场对的时候虚心学习。</li>
+            <li><strong>3. 极致的耐心与克制</strong>：投资不需要你每天挥棒，也不需要抓住每一个涨停板。绝大多数时间里，最正确的操作就是“什么都不做”——耐心阅读、持续等待，直到极少数高确定性、高赔率的大机会出现时，才果断下重注。</li>
+            <li><strong>4. 强烈的好奇心与求知欲</strong>：商业世界千变万化，只有对世界如何运转、企业如何赚钱抱有发自内心的浓厚兴趣，你才能享受枯燥的调研过程，并在几十年里不断拓宽自己的认知边界。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、长期思维：把维度拉长，噪音自动消失</h3>
+          <p>
+            在短期（1 天、1 个月甚至 1 年）维度上，股市充满随机噪音，运气与情绪占主导；但当你把视野拉长到<strong>5 年、10 年甚至 20 年</strong>，情绪和运气会相互抵消，真正起决定作用的只剩下企业的护城河、商业模式、管理层品格与行业大势。喜马拉雅资本成立近三十年来，正是依靠筛选志同道合的长期合伙人（只接受真正认同长期主义的资金），才得以在每次市场巨震中保持定力、从容布局。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “价值投资既是一种投资方法，也是一种生活方式与道德选择：通过深入研究和耐心持有，分享优秀企业创造的真实价值，让自己赚到的每一分钱都干干净净、经得起时间检验。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>写“投资日记”对抗自欺</strong>：每做一笔买入决策，当场写下买入理由、核心假设和“什么情况下说明我看错了”。一年后回头复盘，逼迫自己直面真实的判断力，而不是事后找借口。</li>
+            <li><strong>警惕“高频操作综合症”</strong>：统计一下自己过去一年的交易次数。如果你每月都在频繁换股，说明你仍在用短线心态博弈；试着给自己定下规矩——每年只做屈指可数的几个深思熟虑的决定。</li>
+            <li><strong>选择与谁同行至关重要</strong>：无论是选择投资的公司管理层，还是身边的学习伙伴，都把“诚实、靠谱、长期主义”放在第一位——人品有瑕疵的公司，财报再好看也坚决一票否决。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch9" data-id="book-12-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch9" />
+          <label class="chapter-title" for="check-book-12-ch9">下篇第 5 节：查理·芒格与巴菲特带给李录的启发</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：从一位导师身上看到的“普世智慧”</h3>
+          <p>
+            在全书中，李录用极深厚的感情回忆了与查理·芒格（Charlie Munger）长达二十年的忘年交与合作情谊。2003 年感恩节相识后，芒格不仅把家族大部分资产交由李录管理，更在思维方式、投资哲学与为人处世上深刻塑造了李录。巴菲特与芒格共同代表了价值投资的最高境界：<strong>把格雷厄姆的安全边际，升级为用“普世智慧”寻找并长期持有伟大企业。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、芒格与巴菲特带给李录的三大核心升级</h3>
+          <ul>
+            <li><strong>1. 从“捡烟蒂”进化到“以合理价格买伟大公司”</strong>：早年巴菲特严守格雷厄姆的“烟蒂股”策略（买极度便宜但质地平庸的公司，抽完最后一口就扔）。是芒格点醒了巴菲特：<strong>时间是好公司的朋友，却是平庸公司的敌人。</strong>如果能以合理甚至便宜的价格买下拥有深厚护城河、高资本回报率的伟大企业（如喜诗糖果、可口可乐），你就不需要反复卖出交税、重新找标的，只需坐享复利滚雪球。</li>
+            <li><strong>2. “多元思维模型”与普世智慧（格栅理论）</strong>：芒格反对“手里拿着锤子，看什么都像钉子”的单一学科偏见。他主张把数学、物理学、生物学、心理学、历史学、经济学等基础学科里最重要的大道理串联成一张思维格栅，用来剖析商业本质、识破人类认知误判（例如 25 种心理误判倾向）。</li>
+            <li><strong>3. “逆向思维”——反过来想，总是反过来想</strong>：想知道怎么成功，先研究大家是怎么惨败的，然后避开所有会导致毁灭的坑（杠杆、傲慢、嫉妒、与骗子合作、盲目追风）。只要你能避开愚蠢，就已经自动超越了绝大多数聪明人。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例：喜诗糖果、可口可乐与比亚迪</h3>
+          <ul>
+            <li><strong>喜诗糖果（See's Candies）</strong>：1972 年巴菲特与芒格以 2500 万美元收购喜诗糖果（当时看并不便宜），但这家公司几乎不需要额外资本投入，却凭借强大的品牌定价权，在随后几十年里源源不断地为伯克希尔贡献了超过 20 亿美元的税前现金流，彻底改变了两人的投资哲学。</li>
+            <li><strong>芒格的晚年身教</strong>：芒格在 90 多岁高龄依然每天手不释卷、保持对世界与科技的好奇，生活简朴而慷慨助人。李录感慨，芒格最打动他的不是惊人的财富，而是他把一生都活成了“理性、诚实、不断学习与回报社会”的活榜样。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “宏观是我们必须接受的，微观才是我们可以有所作为的。如果我知道我会死在哪里，我就永远不去那个地方。”——查理·芒格
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>坚持“跨学科阅读”，搭建自己的思维格栅</strong>：不要只读投资和金融书，多读传记、商业史、演化生物学与行为心理学，这些底层规律在分析企业竞争格局时威力无穷。</li>
+            <li><strong>用“逆向清单”做风险排查</strong>：与其费尽心思寻找下一个“百倍神股”，不如先列出一张“绝不触碰的清单”（财务造假嫌疑、高息负债扩张、商业模式不断烧钱、频繁跨界讲故事），先把大坑全部避开。</li>
+            <li><strong>学会用“时间”做杠杆，而不是用“借钱”做杠杆</strong>：找到真正能把利润持续高效再投资的优质公司，让时间替你复利，比任何高风险短线技巧都更轻松、更持久。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch10" data-id="book-12-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch10" />
+          <label class="chapter-title" for="check-book-12-ch10">下篇第 6 节：普通人如何走上价值投资之路</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：先诚实评估自己，再选对适合的路线</h3>
+          <p>
+            价值投资的大门向所有人敞开，但李录非常务实地提醒普通读者：<strong>深度个股研究是一门极其专业、耗时且反人性的手艺</strong>。在盲目冲进股市买个股之前，普通人首先要诚实回答两个问题：第一，你是否愿意投入大量业余时间去啃财报、做商业调研？第二，你能否在股市大跌时保持理性睡眠？根据答案的不同，普通人有两条清晰的路径可选。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、普通人的两条价值投资路径</h3>
+          <ul>
+            <li><strong>路径 A（适合大多数上班族）：长期定投低费率宽基指数</strong>：如果你没有足够时间研究单家公司，又想分享 3.0 文明与国家经济增长的长期复利，最聪明、最稳健的方法就是<strong>定期买入代表整体经济实力的宽基指数基金</strong>（如沪深 300、标普 500 等），不择时、不折腾、长期持有，把主要精力放在提升本职工作收入和储蓄率上。</li>
+            <li><strong>路径 B（适合真正热爱商业研究的学习者）：自下而上修炼个股投资</strong>：如果你对商业世界充满好奇，希望成为一名主动价值投资者，李录给出了具体的修炼方法：
+              <br />① <strong>像“公司所有者”一样研究企业</strong>：假设你要用全家积蓄把这家公司 100% 买下来并且永远不卖，你会关心什么？你会关心它的护城河、现金流、竞争对手、行业格局与管理层人品。
+              <br />② <strong>做扎实的“草根调研”（Scuttlebutt）</strong>：不仅读过去 5–10 年的年报，还要去体验它的产品、访谈它的客户、供应商、竞争对手和前员工，拼凑出超越纸面数据的真实商业拼图。
+              <br />③ <strong>从熟悉的领域起步，宁缺毋滥</strong>：从你每天工作所在的行业、日常高频使用的产品开始积累能力圈；一生不需要买 100 只股票，真正深度看懂 3–5 家伟大公司，就足以实现财富跃升。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、必须远离的四大新手死穴</h3>
+          <ul>
+            <li><strong>绝不加杠杆借钱炒股</strong>：杠杆会剥夺你“等待价值回归”的时间权，哪怕方向完全看对，一次中途腰斩就能把你永久踢出局。</li>
+            <li><strong>绝不听“小道消息”和“大师荐股”</strong>：你凭运气听消息赚来的钱，最终一定会凭实力在暴跌中双倍亏回去，因为你根本不知道它值多少钱，跌了不敢拿、涨了不敢留。</li>
+            <li><strong>绝不把“分散”当成“不懂”的借口</strong>：买几十只自己完全看不懂的股票不是分散风险，而是分散注意力。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “对普通人来说，投资最可怕的不是起点低、本金少，而是不懂装懂、急于求成。先守住本金不犯致命错误，再通过持续学习慢慢扩大能力圈，复利终会给你丰厚的奖赏。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“核心指数 + 卫星研究”平稳过渡</strong>：新手可以把 80% 以上的长期资金放在宽基指数定投里兜底，只拿 10%–20% 的小资金去实践个股深度研究，边学边验证，避免交昂贵的学费。</li>
+            <li><strong>精读 3 份年报胜过刷 1000 条股评</strong>：挑一家你日常生活最熟悉、觉得产品特别好用的上市公司，下载它最近 5 年的年报，从头到尾认真读一遍，看看它到底怎么赚钱、现金流真不真实。</li>
+            <li><strong>把“本职工作”当成你最好的现金流护城河</strong>：年轻阶段，提升专业能力、保持稳定高储蓄率，能为你提供源源不断的投资弹药，让你在熊市底部有底气持续买入。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch11" data-id="book-12-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch11" />
+          <label class="chapter-title" for="check-book-12-ch11">下篇第 7 节：北大光华演讲精华——现代化进程与价值投资的前景</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：打通“文明大历史”与“资本市场使命”</h3>
+          <p>
+            李录曾多次受邀在北京大学光华管理学院讲授价值投资课程。这一系列演讲是全书承上启下的灵魂所在：他站在国家现代化与人类文明演进的高度，阐明了<strong>金融市场与价值投资在现代社会中不可替代的制度价值</strong>，并为中国新一代投资人指明了历史机遇。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、演讲中的三大核心洞见</h3>
+          <ul>
+            <li><strong>1. 资本市场是 3.0 文明的“血液循环系统”</strong>：现代科技与工业需要极其庞大的长期资本投入（从高铁电网到芯片研发、生物医药），单靠个人积累或传统银行短期信贷远远不够。股票市场的真正使命，是把千家万户的分散储蓄高效转化为长期股权资本，支持最有远见的企业家去开疆拓土，同时让普通大众也能分享经济成长的红利。</li>
+            <li><strong>2. 价值投资者是市场的“压舱石”与“资源配置者”</strong>：投机者追涨杀跌，放大市场泡沫与恐慌，是在消耗社会资源；而真正的价值投资者通过深度研究，把资金配置给真正有竞争壁垒、为客户创造价值、治理规范的优秀企业，同时用脚投票淘汰劣质骗子公司——这既是在为自己赚钱，更是在<strong>帮助全社会实现最优资源配置</strong>。</li>
+            <li><strong>3. 中国价值投资的黄金时代刚刚拉开序幕</strong>：过去几十年，中国资本市场经历了从无到有的草创期，投机氛围浓厚；但随着经济体量跃居世界前列、注册制与退市制度逐步推进、居民财富从单一房产配置转向多元金融资产、长期机构资金比重提升，<strong>中国市场正不可逆地走向“价值主导”的新阶段</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、给年轻一代的成长寄语</h3>
+          <p>
+            李录勉励北大学子与年轻从业者：一个人的命运，永远与他所处的时代浪潮息息相关。能生活在一个迈向 3.0 文明高阶阶段、充满活力的伟大时代，本身就是巨大的幸运。不要因为眼前的内卷和短期波折而陷入犬儒与消极，要把眼光放长远，通过持续学习建立硬核认知，把个人奋斗与社会长期进步的复利曲线牢牢绑定在一起。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在中国迈向现代化的伟大进程中，价值投资不仅是一条让个人资产实现长期复利的康庄大道，更是一项推动资本流向最优秀企业、造福整个社会的崇高事业。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“社会价值”作为选股的隐形滤网</strong>：挑选长期持股标的时，问自己一句：“如果这家公司明天突然消失，社会和消费者会觉得非常不便吗？”真正不可替代、持续为社会降本增效的企业，才配得上长期重仓。</li>
+            <li><strong>顺应中国居民资产配置迁移的大趋势</strong>：随着房地产告别普涨时代，尽早建立起规范的家庭金融资产配置框架（现金防线 + 稳健权益资产），才能跟上未来 20 年的财富分化浪潮。</li>
+            <li><strong>坚持“理性乐观主义”</strong>：历史一再证明，短期看悲观者往往显得更聪明，但长期来看，唯有基于事实与规律的理性乐观者，才能真正收获时代与复利的馈赠。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-12-ch12" data-id="book-12-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-12-ch12" />
+          <label class="chapter-title" for="check-book-12-ch12">下篇第 8 节：哥伦比亚商学院演讲精华——如何成为一名真正的价值投资者</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心思想：从“懂道理”到“真赚到钱”的关键一跃</h3>
+          <p>
+            哥伦比亚商学院是本杰明·格雷厄姆执教、沃伦·巴菲特求学的价值投资圣地，也是李录本人获得本科、法学与 MBA 三学位的母校。在重返哥大商学院教授价值投资研讨班时，李录毫不藏私地分享了自己近三十年的一线实战心法——<strong>真正拉开顶级投资人与普通爱好者差距的，不是背诵金句，而是令人发指的研究深度与知行合一的执行力。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、实战案例拆解：像侦探一样做深度尽职调查</h3>
+          <ul>
+            <li><strong>案例 1：穿透恐慌，重仓被极端错杀的资产（亚洲金融危机与韩国股市）</strong>：1997–1998 年亚洲金融危机后，整个韩国股市遭遇史诗级抛售，许多现金充沛、业务稳健的优质企业（尤其是流动性较差的优先股）市盈率跌到仅剩 2–3 倍，甚至市值远低于账面净现金。李录没有被“亚洲崩盘”的宏观恐慌吓倒，而是逐家翻阅海量枯燥的财报与资料，筛选出资产负债表坚如磐石的标的果断布局，随后收获了数倍至十倍的丰厚回报。</li>
+            <li><strong>案例 2：像“私募买家”一样做全方位交叉验证</strong>：在演讲中，李录以自己深度调研一家美国本土木材与建材企业（以及后续投资中国制造龙头）的过程为例，展示了什么叫“真正的懂行”——他不仅研究公司本身，还实地走访工厂、以普通顾客身份体验服务、和一线销售员聊天、询问竞争对手“你最怕哪家同行”、核查管理层过去十年的言行是否一致。<strong>只有当你对一家公司的理解深度超过市场上 99% 的人，甚至在某些维度上比管理层还清醒时，你才真正拥有了“敢在暴跌时重仓、敢在翻倍后拿住”的底气。</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、成为真正价值投资者的终极心法</h3>
+          <ul>
+            <li><strong>热爱研究本身，而不是只爱赚钱的结果</strong>：巴菲特和芒格之所以能做到八九十岁依然乐此不疲，是因为他们把研究商业、破解商业谜题当作人生最大的乐趣；赚钱只是做好研究后的自然副产品。</li>
+            <li><strong>保持“终身学习者”的谦卑</strong>：世界永远在变化，没有哪套估值公式可以一劳永逸。对已知保持严谨，对未知保持敬畏，每天比昨天多懂一点商业真相，就是最可靠的护城河。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果你对一家公司的研究深度，还不如你买一台电视机前做的功课多，那你凭什么指望在充满聪明人的资本市场里长期胜出？研究深度，决定了你的持股信心与最终回报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“一页纸商业测试”检验真懂还是假懂</strong>：合上电脑，试着用大白话在一页纸上向一个不懂金融的朋友讲清楚：这家公司卖什么？为什么客户非买它不可？竞争对手为什么抢不走它的生意？未来 5 年最大的风险是什么？讲不清楚，就说明还没研究透。</li>
+            <li><strong>把“一线体验”融入日常投资观察</strong>：逛超市、用软件、买新能源车、出差住酒店时，多留心哪些产品口碑极佳、复购率高、排队火爆——很多十倍牛股的线索，其实就藏在普通人的日常生活里。</li>
+            <li><strong>建立终身阅读与复盘系统</strong>：把读完本书当成起点而非终点，坚持阅读经典商业传记、上市公司年报与投资大师致股东信，在长期的知行合一中打磨出属于自己的理性投资体系。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（上、下两篇核心章节，共 12 节） · 《文明、现代化、价值投资与中国》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

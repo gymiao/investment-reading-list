@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《指数基金投资指南》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">银行螺丝钉 · 中国普通上班族的指数基金定投实战手册</div>
+      <h1>《指数基金投资指南》共读笔记</h1>
+      <p>全书核心：在低估时坚持定投优质指数基金，用“盈利收益率法”与“博格公式法”做估值锚点，借助长期复利与均值回归实现稳健增值。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 9 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书核心共 9 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-11-ch1">第 1 章：给投资新手的建议与好资产标准</a>
+        <a class="toc-link" href="#book-11-ch2">第 2 章：指数基金基础与三大优势</a>
+        <a class="toc-link" href="#book-11-ch3">第 3 章：常见宽基指数基金详解</a>
+        <a class="toc-link" href="#book-11-ch4">第 4 章：常见行业指数基金详解</a>
+        <a class="toc-link" href="#book-11-ch5">第 5 章：估值指标与格雷厄姆盈利收益率法</a>
+        <a class="toc-link" href="#book-11-ch6">第 6 章：博格公式法估值与应用</a>
+        <a class="toc-link" href="#book-11-ch7">第 7 章：指数基金定投实战技巧</a>
+        <a class="toc-link" href="#book-11-ch8">第 8 章：构建定投计划与不同人群方案</a>
+        <a class="toc-link" href="#book-11-ch9">第 9 章：长期持有、止盈时机与心理误区</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="book-11-ch1" data-id="book-11-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch1" />
+          <label class="chapter-title" for="check-book-11-ch1">第 1 章：给投资新手的建议与好资产标准</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么要投资？——跑赢通胀，摆脱“纯靠打工”的焦虑</h3>
+          <p>
+            银行螺丝钉开篇直指普通上班族最现实的财务困境：只靠银行活期或定期存款，购买力会被<strong>通货膨胀</strong>悄悄吞噬（例如年均 3%–5% 的通胀，20 年后现金的实际购买力会缩水一半以上）。投资的本质，是把辛苦赚来的劳动收入转化为<strong>“生钱资产”</strong>，让资产源源不断地产生现金流，最终覆盖日常开销，实现财务自由或体面养老。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心拆解：如何分辨“好资产”与“伪资产”？</h3>
+          <ul>
+            <li><strong>标准一：能否持续产生现金流（最核心的分水岭）</strong>
+              <ul>
+                <li><strong>能产生现金流的资产</strong>：股票/股票基金（企业分红与盈利增长）、债券（票息）、收租房产（租金）、银行理财等。这类资产的长期收益由内在现金流驱动，价格跌得越低，收益率反而越高。</li>
+                <li><strong>不能产生现金流的资产</strong>：黄金、古董、字画、比特币、收藏品等。它们的涨跌完全依赖“下一个人愿不愿意出更高价接盘”，长期只能勉强跑赢通胀，缺乏复利引擎。</li>
+              </ul>
+            </li>
+            <li><strong>标准二：200 年历史数据给出的答案（西格尔教授《股市长线法宝》）</strong>
+              <ul>
+                <li>1802–2012 年扣除通胀后的实际购买力增长：<strong>股票约 70 万倍（年化实际收益约 6.6%）</strong> &gt; 长期国债约 1778 倍 &gt; 短期国债约 281 倍 &gt; 黄金约 4.5 倍 &gt; 现金缩水至约 0.05 美元。</li>
+                <li><strong>结论非常清晰</strong>：拉长周期来看，<strong>能产生现金流的股权类资产（股票及股票型指数基金）</strong>，是普通人唯一能稳定实现高复利、跨越阶层的大类资产。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么普通上班族最适合从指数基金起步？</h3>
+          <ul>
+            <li><strong>时间精力匹配</strong>：上班族本职工作已经占用了 80% 的精力，很难像职业机构那样天天调研财报、盯盘博弈个股。</li>
+            <li><strong>门槛极低、高度透明</strong>：10 元、100 元就能开始定投，规则公开透明，不用担心选股踩雷或基金经理“老鼠仓”“风格漂移”。</li>
+            <li><strong>完美适配按月发薪的现金流</strong>：每月留出结余自动定投，既强制储蓄，又把时间复利牢牢握在手里。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “能产生现金流的资产，长期收益率通常高于不能产生现金流的资产；而在所有能产生现金流的资产中，股票及其对应的指数基金，是长期收益率最高的品种。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先盘点家庭资产结构</strong>：检查自己名下有多少是“消耗现金的负债/消费品”，有多少是“能产生现金流的生钱资产”。</li>
+            <li><strong>别把黄金或现金当成长期致富工具</strong>：黄金适合极端避险、现金适合应急，但长期跑赢通胀的主力仓位必须留给优质股权资产。</li>
+            <li><strong>趁早种下第一棵复利小树</strong>：不要等攒够几十万才开始学习投资，哪怕每月先拿 500–1000 元实践，先在低风险的宽基指数里跑通认知闭环。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="book-11-ch2" data-id="book-11-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch2" />
+          <label class="chapter-title" for="check-book-11-ch2">第 2 章：指数基金基础与三大核心优势</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、什么是“指数”？什么是“指数基金”？</h3>
+          <p>
+            <strong>指数</strong>，本质上是一套公开透明的<strong>“选股规则”</strong>：由指数公司（如中证指数公司、标普道琼斯、恒生指数公司）按固定标准（例如市值最大、分红最高、属于某个行业）挑出一篮子股票，并定期审核调整。
+            而<strong>指数基金</strong>，就是基金公司完全按照指数的成分股和权重去买齐这一篮子股票的被动型基金。基金经理不需要预测大盘、也不需要主观选股，他的唯一 KPI 就是<strong>把“跟踪误差”降到最低</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、指数基金为何被巴菲特反复力荐？——三大核心优势</h3>
+          <ul>
+            <li><strong>优势 1：长生不老（自带“新陈代谢”机制）</strong>
+              <ul>
+                <li>任何一家伟大企业都可能衰老甚至破产（如诺基亚、柯达、乐视），买个股随时面临“黑天鹅”归零风险。</li>
+                <li>但指数会<strong>每半年或每年定期调仓</strong>：把经营恶化、市值缩水的落后公司踢出去，把冉冉升起的新兴龙头吸纳进来。因此单个公司会死，但优质宽基指数可以做到真正意义上的“长生不老”。</li>
+              </ul>
+            </li>
+            <li><strong>优势 2：长期上涨（共享国家经济与企业盈利的复利）</strong>
+              <ul>
+                <li>只要社会生产力在进步、企业在持续创造利润，指数背后一篮子公司的整体净资产和盈利就会不断抬升。</li>
+                <li>买指数基金就是“买国运”：虽然短期受市场情绪影响会暴涨暴跌，但拉长 10 年、20 年，指数的长期走势必然紧跟背后企业的盈利增长曲线向上走。</li>
+              </ul>
+            </li>
+            <li><strong>优势 3：成本极低（省到就是赚到）</strong>
+              <ul>
+                <li>普通主动管理型股票基金的管理费 + 托管费通常在 <strong>1.5%–1.75%/年</strong> 左右，加上高频换手产生的交易佣金与印花税，隐性成本轻松超过 2%。</li>
+                <li>主流指数基金的管理费 + 托管费往往仅在 <strong>0.2%–0.6%/年</strong> 之间（部分主流宽基 ETF 更已降至 <strong>0.15% + 0.05% = 0.2%</strong>）。在复利世界里，每年省下 1.5% 的费用，20 年后最终资产可能多出 30% 以上！</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例：巴菲特的“十年赌局”与指数基金的分类</h3>
+          <ul>
+            <li><strong>巴菲特十年赌局</strong>：2008 年巴菲特以 50 万美元公开挑战华尔街对冲基金，断言“任何一只标普 500 指数基金在未来 10 年的净收益，都将战胜由顶级基金经理精选的对冲基金组合”。十年后揭晓，标普 500 累计回报约 <strong>125.8%</strong>，而 5 只华尔街精英基金组合平均仅约 <strong>36%</strong>，高昂的管理费与频繁择时拖垮了主动基金。</li>
+            <li><strong>指数基金的两大分类</strong>：
+              <ul>
+                <li><strong>宽基指数</strong>：不限制行业，覆盖面广（如沪深 300、中证 500、标普 500），风险分散，适合作为新手核心底仓。</li>
+                <li><strong>行业/主题指数</strong>：聚焦特定行业（如消费、医药、银行、证券），弹性与风险更高，适合进阶做卫星配置。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “通过定期投资指数基金，一个什么都不懂的业余投资者，竟然往往能够战胜大部分专业投资者。” —— 沃伦·巴菲特
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>彻底打消“买个股赚快钱”的执念</strong>：对非专业人士而言，指数基金的“新陈代谢”直接帮你规避了致命的个股暴雷与退市风险。</li>
+            <li><strong>挑选同跟踪标的的指数基金时，费率越低越好</strong>：同样跟踪沪深 300，管理费 0.15% 的产品在长期复利上天然碾压 0.5% 的产品。</li>
+            <li><strong>建立“宽基打底、行业增强”的框架</strong>：刚入门时 100% 从宽基指数起步，等彻底熟悉波动和估值后再考虑搭配 1–2 个优质行业指数。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="book-11-ch3" data-id="book-11-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch3" />
+          <label class="chapter-title" for="check-book-11-ch3">第 3 章：常见宽基指数基金详解</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么宽基指数是普通人的“压舱石”？</h3>
+          <p>
+            按照美国证监会的定义，宽基指数通常包含 10 只以上股票、单一成分股权重不超过 30%，且涵盖多个不同行业。因为行业足够分散，不会因为某一个行业的衰退而一蹶不振，因此<strong>宽基指数是定投最稳妥、容错率最高的底仓工具</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、A 股 6 大核心宽基指数拆解</h3>
+          <ul>
+            <li><strong>1. 上证 50 指数</strong>：挑选上海证券交易所规模最大、流动性最好的 50 只大盘蓝筹股（金融、白酒、基建龙头占比极高）。特点是<strong>体量大、估值低、分红稳健</strong>，是典型的大盘价值风格。</li>
+            <li><strong>2. 沪深 300 指数</strong>：覆盖沪深两市市值最大、流动性最好的 300 家核心公司，总市值占整个 A 股的 60% 左右。它是<strong>A 股最具代表性的大盘宽基</strong>，既包含金融消费，也涵盖新能源、科技制造龙头，适合作为几乎所有人的核心底仓。</li>
+            <li><strong>3. 中证 500 指数</strong>：剔除沪深 300 后，A 股排名第 301–800 名的中等规模公司。行业分布极度均衡，医药、电子、先进制造、新材料占比高，特点是<strong>中盘成长性强、弹性大、波动明显高于沪深 300</strong>，牛市爆发力足。</li>
+            <li><strong>4. 创业板指数</strong>：从深交所创业板挑选规模最大、流动性最好的 100 家新兴产业公司（如新能源、医疗器械、软件科技等）。特点是<strong>高成长、高估值波动、大起大落</strong>，千万不能在牛市高估时追高，但低估区定投收益极具爆发力。</li>
+            <li><strong>5. 红利指数（如上证红利、中证红利）</strong>：属于<strong>策略加权（Smart Beta）指数</strong>，专门按过去几年<strong>股息率最高</strong>的标准挑选现金奶牛公司。特点是<strong>自带低估基因、熊市极其抗跌、长期分红丰厚</strong>，非常受稳健型与收息型投资者喜爱。</li>
+            <li><strong>6. 基本面指数（如中证基本面 50）</strong>：不按市值大小分配权重，而是按企业的<strong>营业收入、现金流、净资产、分红</strong>这 4 个基本面指标加权。这巧妙克服了传统市值加权“股价越贵、权重越高、买得越多”的缺陷，长期往往能跑赢上证 50。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、港股与美股 4 大主流宽基指数（全球分散配置）</h3>
+          <ul>
+            <li><strong>1. 恒生指数</strong>：香港股市历史最悠久、最具代表性的大盘蓝筹指数，汇聚了腾讯、阿里、汇丰、友邦等中国科技互联网与老牌金融巨头。特点是<strong>国际化程度高、老牌价值属性强、历史估值偏低且股息率较高</strong>。</li>
+            <li><strong>2. H 股指数（恒生中国企业指数）</strong>：聚焦在中国内地经营、但在香港上市的大型国企与民企龙头。因为很多公司在 A 股和港股同时上市，当港股出现大幅折价（AH 股溢价率高企）时，H 股往往具备极佳的安全边际。</li>
+            <li><strong>3. 标普 500 指数</strong>：覆盖美国最具代表性的 500 家大型跨国企业，业务遍布全球，盈利能力与长期分红回购文化极强，是<strong>巴菲特最推崇的长期定投标的</strong>，也是分散单一国家风险的绝佳配置。</li>
+            <li><strong>4. 纳斯达克 100 指数</strong>：挑选纳斯达克交易所规模最大的 100 家非金融企业（苹果、微软、英伟达、谷歌、亚马逊等全球科技巨头云集）。特点是<strong>科技含量极高、研发驱动成长性强</strong>，但波动也大于标普 500。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “不需要把所有宽基指数都买一遍。挑选 2–3 只风格互补、且当前处于低估区域的宽基指数（例如大盘价值 + 中盘成长 + 海外宽基），就已经能构建出非常扎实的核心组合。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>避免“伪分散”</strong>：上证 50 和沪深 300 的成分股高度重叠，同时买两只并没有真正分散风险；更好的组合是“大盘价值（沪深 300/红利）+ 中小盘成长（中证 500/创业板）+ 海外宽基（恒生/标普 500）”。</li>
+            <li><strong>关注 QDII 基金的额度与溢价</strong>：投资纳斯达克 100、标普 500 等海外指数时，通过国内 QDII 指数基金即可免换汇投资，但要留意场内 ETF 是否有过高溢价、避免溢价接盘。</li>
+            <li><strong>重视策略加权宽基</strong>：红利指数与基本面指数天然具备价值投资因子，在震荡市和熊市中能提供比普通市值指数更好的持有体验。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="book-11-ch4" data-id="book-11-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch4" />
+          <label class="chapter-title" for="check-book-11-ch4">第 4 章：常见行业指数基金详解</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、行业指数基金的定位：收益更诱人，但风险也更集中</h3>
+          <p>
+            并非所有行业都值得长期投资。银行螺丝钉结合西格尔教授对美股 50 年行业回报的研究指出：<strong>不同行业的长期收益率天差地别</strong>。有些行业天生自带护城河和永续需求，是长牛大牛股的摇篮；而另一些强周期行业则大起大落，如果买在高点，可能套牢十年都解不了套。因此，行业指数必须先分清<strong>“天生赚钱的长牛行业”</strong>与<strong>“强周期博弈行业”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、两大天生更容易赚钱的“黄金长牛行业”</h3>
+          <ul>
+            <li><strong>1. 必需消费行业（如中证主要消费指数）</strong>
+              <ul>
+                <li><strong>核心逻辑</strong>：主要涵盖白酒、乳制品、调味品、肉制品、粮油等“吃喝刚需”。无论经济繁荣还是衰退，人每天都要吃饭喝水，需求极其稳定。</li>
+                <li><strong>财务特征</strong>：品牌壁垒高、现金流极佳（很多企业先收钱后发货）、毛利率高、ROE 长期稳定在 15%–20% 以上，是中外股市公认的“超级长牛赛道”。</li>
+                <li><strong>投资要点</strong>：因为太优秀，市场平时很少给它极低估值，通常在行业突发黑天鹅（如塑化剂、消费疲软）或整体熊市砸出历史低估区间时，才是绝佳的捡便宜窗口。</li>
+              </ul>
+            </li>
+            <li><strong>2. 医药医疗行业（如中证医药、中证医疗指数）</strong>
+              <ul>
+                <li><strong>核心逻辑</strong>：生老病死是全人类无法回避的刚性需求，叠加中国人口老龄化加速与居民健康支出比例提升，行业具备长达几十年的确定性需求红利。</li>
+                <li><strong>投资要点</strong>：医药细分赛道复杂（创新药、中药、医疗器械、CXO），个股研发失败或集采冲击风险大，因此<strong>普通人买医药行业指数基金，远比自己猜个股安全得多</strong>。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、特色主题与强周期行业深度解析</h3>
+          <ul>
+            <li><strong>1. 养老产业指数（如中证养老产业指数）</strong>：并非单一行业，而是跨行业打包了受益于人口老龄化的消费、医药、保险、旅游休闲等企业。特点是等权重配置、风格偏中小盘消费医药，长期成长性不错。</li>
+            <li><strong>2. 银行业指数（如中证银行指数）</strong>：百业之母，体量庞大、盈利稳定、高股息率、低估值。银行属于重资产与杠杆经营行业，看估值应重点看<strong>市净率（PB）与股息率</strong>，适合在破净（PB &lt; 1）且股息率超过 5% 时作为稳健防御仓位。</li>
+            <li><strong>3. 证券业指数（如证券公司指数）</strong>：<strong>最典型的强周期“牛市放大器”</strong>！券商的收入高度依赖股市成交量与牛熊周期——熊市里利润暴跌、估值显得极高；牛市一来成交暴增、股价翻倍。
+              <ul>
+                <li><strong>铁律</strong>：证券指数<strong>绝对不能用 PE 估值</strong>，必须用 <strong>PB（市净率）</strong>！在熊市极度低迷、PB 跌到历史底部（如 1.1–1.3 倍附近）时逢低潜伏，并在牛市疯狂、PB 飙升时果断止盈，切忌牛市追高或长期死拿不卖。</li>
+              </ul>
+            </li>
+            <li><strong>4. 能源、有色、地产、基建等强周期行业</strong>：盈利高度依赖宏观经济周期和大宗商品价格，缺乏持续复利能力，普通定投新手建议尽量回避，或仅在极度低估时做波段。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “消费和医药是天生最容易赚钱的优秀行业，适合在低估时买入并长期享受复利；而证券等强周期行业则是‘三年不开张，开张吃三年’，只能在熊市低谷埋伏、牛市高点收割。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>仓位控制红线</strong>：行业指数受政策和周期冲击远大于宽基，建议单一行业指数的仓位不超过总权益资产的 <strong>20%–30%</strong>，大头依然放在宽基指数上。</li>
+            <li><strong>新手首选消费与医药，慎碰强周期</strong>：在还没建立起严格的止盈纪律之前，优先围绕“宽基 + 消费/医药”做配置，远离波动剧烈且难以把握拐点的周期行业。</li>
+            <li><strong>警惕伪“行业龙头”和短期热门概念主题</strong>：很多热点主题基金（如元宇宙、某些短期炒作概念）往往在情绪最高点才发行，成立即巅峰，务必以长期盈利能力与低估值为准绳。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="book-11-ch5" data-id="book-11-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch5" />
+          <label class="chapter-title" for="check-book-11-ch5">第 5 章：估值指标与格雷厄姆盈利收益率法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：再好的资产，买贵了也会亏钱</h3>
+          <p>
+            很多新手以为“指数基金只要闭眼定投就能赚钱”，但如果我们在 2007 年 6124 点或 2015 年 5178 点的超级高估区重仓买入，即便指数本身很优秀，也可能需要忍受长达 5–8 年的账面浮亏。
+            银行螺丝钉全书最核心的方法论就是<strong>“价值投资 + 指数基金”</strong>：只用数据说话，在<strong>低估时买入、正常时持有、高估时卖出</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、普通人必须掌握的 4 大估值指标</h3>
+          <ul>
+            <li><strong>1. 市盈率（PE = 公司总市值 / 净利润）</strong>
+              <ul>
+                <li><strong>通俗理解</strong>：假设公司每年利润不变，你买下整家公司需要<strong>多少年回本</strong>。例如 PE = 10，意味着大概 10 年回本。</li>
+                <li><strong>细节区分</strong>：分为静态 PE（用去年年报利润）、滚动 PE-TTM（用最近 4 个季度利润，最常用最准确）、动态 PE（用预估利润）。<strong>注意</strong>：PE 只适用于盈利稳定的指数，遇到盈利暴跌的强周期行业会出现“低 PE 陷阱”（顶部利润虚高导致 PE 看似很低）。</li>
+              </ul>
+            </li>
+            <li><strong>2. 盈利收益率（E / P = 净利润 / 总市值 = 1 / PE）</strong>
+              <ul>
+                <li><strong>通俗理解</strong>：市盈率的倒数。如果 PE = 10，那么盈利收益率就是 1/10 = <strong>10%</strong>。它的妙处在于<strong>可以直接把指数基金和银行理财、国债利率作对比</strong>——如果一只稳健宽基的盈利收益率高达 12%，而 10 年期国债收益率只有 3%，显然后者性价比远不如前者。</li>
+              </ul>
+            </li>
+            <li><strong>3. 市净率（PB = 公司总市值 / 净资产）</strong>
+              <ul>
+                <li><strong>通俗理解</strong>：买下公司全部净资产（厂房、现金、设备等“家底”）需要花几倍的价格。PB &lt; 1 意味着“破净打折卖”。当企业盈利波动剧烈甚至短暂亏损时，净资产依然稳定，因此 PB 是评估银行、证券等重资产/强周期指数的利器。</li>
+              </ul>
+            </li>
+            <li><strong>4. 股息率（现金分红 / 总市值）与 净资产收益率（ROE = 净利润 / 净资产）</strong>
+              <ul>
+                <li><strong>股息率</strong>：衡量你不动本金、每年能拿到多少真金白银的现金分红；股息率越高，往往说明股价越便宜、安全垫越厚。</li>
+                <li><strong>ROE</strong>：巴菲特最看重的单一指标，衡量企业用股东的每一块钱净资产能赚回多少钱。长期 ROE 越高的指数（如消费、沪深 300），内生复利速度越快。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、格雷厄姆“盈利收益率法”实操 3 步规则</h3>
+          <p>银行螺丝钉将价值投资之父本杰明·格雷厄姆的经典选股标准改良为极其简单、可落地的指数定投法则：</p>
+          <ul>
+            <li><strong>适用范围</strong>：仅适用于<strong>流通性好、盈利比较稳定</strong>的价值型宽基指数（如上证 50、沪深 300、恒生指数、H 股指数、上证红利、中证红利、基本面 50）。</li>
+            <li><strong>第一步（低估买入）</strong>：当指数的<strong>盈利收益率 &gt; 10%（即 PE &lt; 10）</strong>，且<strong>盈利收益率 &gt; 10 年期国债收益率的 2 倍</strong>时，果断开启或加大定投。</li>
+            <li><strong>第二步（正常持有）</strong>：当盈利收益率降到 <strong>6.4%–10%（PE 在 10–15.6 之间）</strong>，停止继续定投，安心持有已经积累的份额，把每月新资金转向其他仍在低估区的指数。</li>
+            <li><strong>第三步（高估卖出）</strong>：当盈利收益率 <strong>&lt; 6.4%（PE &gt; 15.6）</strong>，说明性价比已经低于债券等稳健资产，分批卖出止盈，锁定利润。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票投资的真理非常简单：在大家恐惧、资产打折到盈利收益率超过 10% 时勇敢买进；在大家狂热、盈利收益率跌破 6.4% 时从容离场。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>养成“买前查估值”的肌肉记忆</strong>：以后每次准备买入任何指数基金前，先花 1 分钟查一下它当前的 PE、PB 和股息率（可通过指数公司官网、理杏仁、蛋卷/天天基金等估值表工具查询）。</li>
+            <li><strong>千万不要跨界滥用盈利收益率法</strong>：如果把“盈利收益率 &gt; 10%”硬套在创业板、医药或消费指数上，你可能等上十年都等不到买点——成长型与周期型指数需要用到下一章的博格公式法。</li>
+            <li><strong>盯住“国债收益率 × 2”这把无风险尺子</strong>：当市场利率下行时，权益资产的相对吸引力会上升，把指数盈利收益率和国债收益率放在一起对比，能帮你迅速看清大类资产的性价比。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="book-11-ch6" data-id="book-11-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch6" />
+          <label class="chapter-title" for="check-book-11-ch6">第 6 章：博格公式法估值与应用</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么还需要“博格公式法”？</h3>
+          <p>
+            上一章的盈利收益率法虽然精准，但只适用于盈利增速平稳、估值偏低的蓝筹价值指数。对于<strong>盈利高速增长的成长型指数</strong>（如中证 500、创业板、中证消费、中证医药），市场长期愿意给它 20–40 倍 PE，很难跌到 10 倍以下；而对于<strong>盈利大起大落的强周期指数</strong>（如证券、能源），PE 甚至会因为亏损而完全失效。为了覆盖全市场所有指数，指数基金之父约翰·博格的收益公式给出了完美解法。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、约翰·博格公式：拆解指数基金长期收益的三大来源</h3>
+          <p>
+            约翰·博格通过几十年的数据实证，总结出决定指数基金年化复合收益率的黄金公式：
+          </p>
+          <ul>
+            <li><strong>指数基金年复合收益率 ≈ 初始股息率 + 盈利增长率 + 市盈率（PE）变化率</strong></li>
+            <li><strong>第一项：初始股息率（买入时已知）</strong>——买入价格越低，初始股息率越高，这是确定到手的底薪。</li>
+            <li><strong>第二项：盈利增长率（长期向上）</strong>——取决于指数成分股整体的赚钱速度与复利能力。只要选对宽基或消费/医药等好行业，这项长期是稳定正贡献。</li>
+            <li><strong>第三项：市盈率变化率（围绕中枢均值回归）</strong>——市场情绪时而悲观、时而狂热，PE 会在历史高位与低位之间反复摆动。<strong>如果在历史低位买入，未来 PE 大概率向上修复，给你带来“戴维斯双击”（盈利涨 × 估值涨）；如果在历史高位买入，就会遭遇“戴维斯双杀”</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、博格公式法的两大实战应用（历史百分位法）</h3>
+          <ul>
+            <li><strong>应用一：成长型指数（盈利高速增长，如中证 500、创业板、消费、医药、纳斯达克 100）</strong>
+              <ul>
+                <li><strong>核心工具</strong>：观察当前 <strong>PE 在过去 5–10 年历史数据中的百分位</strong>。</li>
+                <li><strong>操作规则</strong>：在 <strong>PE 处于历史底部区域（如 0%–30% 百分位，越低越便宜）</strong>时分批定投；处于 30%–70% 正常区间时暂停定投、安心持有；处于 <strong>70%–80% 以上历史高位</strong>时分批止盈卖出。</li>
+              </ul>
+            </li>
+            <li><strong>应用二：博格公式变种——强周期/困境行业指数（如证券、银行、能源、基建）</strong>
+              <ul>
+                <li><strong>公式推导</strong>：因为这类行业利润不稳定，但净资产相对稳定，把市盈率替换为市净率，即：<strong>长期收益率 ≈ 净资产增长率 + 市净率（PB）变化率</strong>。</li>
+                <li><strong>操作规则</strong>：在 <strong>PB 处于历史底部区域（如历史百分位 20% 以下）</strong>时潜伏买入，耐心等待行业周期反转与牛市到来，在 PB 冲上历史高位（如 80% 以上）时果断收割。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “我们无法预测未来股市的短期波动，但博格公式告诉我们：只要在估值处于历史低位时买入长期盈利增长的优秀指数，时间站在我们这一边，‘戴维斯双击’只是迟早的事。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>记住这套“估值工具箱”速查匹配表</strong>：蓝筹价值宽基（上证 50/沪深 300/红利/恒生）用<strong>盈利收益率法</strong>；成长宽基与长牛行业（中证 500/创业板/消费/医药）用<strong>博格公式 PE 百分位法</strong>；强周期行业（证券/银行/地产）用<strong>博格公式变种 PB 百分位法</strong>。</li>
+            <li><strong>看历史百分位时，时间跨度要足够长</strong>：至少要看 <strong>5 年以上（最好涵盖一轮完整牛熊市，如 7–10 年）</strong>的历史数据，不要只看最近 1 年的百分位，否则极易被短期单边行情误导。</li>
+            <li><strong>警惕“永久衰退”导致的低估值陷阱</strong>：使用博格公式法的前提是<strong>指数背后整体盈利或净资产长期向上</strong>；如果某个夕阳行业彻底衰落、盈利一路向下，哪怕估值再低也不能盲目抄底。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 7 章 -->
+      <article class="chapter-card" id="book-11-ch7" data-id="book-11-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch7" />
+          <label class="chapter-title" for="check-book-11-ch7">第 7 章：指数基金定投实战技巧</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么“定投”是普通人战胜人性的最佳武器？</h3>
+          <p>
+            定投（定期定额投资）完美契合了上班族按月领薪的节奏：它强制你在固定时间投入固定金额，<strong>在市场下跌、价格便宜时自动买到更多份额，在市场上涨、价格变贵时自动买到更少份额</strong>，从而自然摊低平均持仓成本。只要在熊市坚持熬过底部区域，等市场回暖时，不需要涨回起跌点就能率先扭亏为盈，走出经典的<strong>“微笑曲线”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、进阶必学：定期不定额（估值越低买得越多）</h3>
+          <ul>
+            <li><strong>普通定期定额的局限</strong>：每个月不管市场跌了 10% 还是跌了 40%，都只买固定金额（比如 1000 元），在极度便宜的“黄金坑”里攒到的廉价筹码还不够多。</li>
+            <li><strong>定期不定额的核心做法（盈利收益率加权 / 慧定投思路）</strong>：
+              <ul>
+                <li>设定一个基础定投金额（例如每月 1000 元）和估值基准（例如盈利收益率 10%）。</li>
+                <li>当市场继续下跌、估值变得更便宜时（比如盈利收益率升至 12%、14%），按比例<strong>加大当期投入金额</strong>（例如投 1200 元、1500 元甚至 2000 元）；</li>
+                <li>当估值回升、接近正常区间时，相应减少投入金额，直至进入正常区间暂停定投。</li>
+              </ul>
+            </li>
+            <li><strong>实证效果</strong>：相比无脑定期定额，结合估值的“定期不定额”能够显著压低熊市持仓成本、放大低估区筹码，拉长周期往往能带来 <strong>2%–4% 以上的额外年化超额收益</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、买哪一只？——筛选具体指数基金的 4 个实操细节</h3>
+          <ul>
+            <li><strong>1. 场内 ETF vs 场外指数基金（含 ETF 联接基金）</strong>
+              <ul>
+                <li><strong>场内 ETF</strong>（需开通股票证券账户）：买卖像股票一样实时成交、佣金低、无申购赎回费、资金利用率高，但不能设置全自动扣款，容易让人频繁盯盘手痒。</li>
+                <li><strong>场外指数基金 / ETF 联接</strong>（在第三方基金平台或银行 App 购买）：支持绑定工资卡<strong>全自动定期扣款</strong>、省心防手痒，门槛低至 10 元。对绝大多数忙碌的上班族，<strong>场外自动定投更容易长期坚持</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>2. A 类份额 vs C 类份额怎么选？</strong>
+              <ul>
+                <li><strong>A 类</strong>：收一次性的前端申购费（通常打 1 折后仅 0.1%–0.15%），<strong>没有按年扣除的销售服务费</strong>。只要打算持有 <strong>1–2 年以上（尤其是长期定投）</strong>，果断选 A 类！</li>
+                <li><strong>C 类</strong>：免申购费，但每年按日计提 0.2%–0.4% 的销售服务费。只适合持有几个月以内的短期波段。</li>
+              </ul>
+            </li>
+            <li><strong>3. 避开迷你基金与高跟踪误差</strong>：优先选择规模在 <strong>2 亿元以上</strong>（至少 &gt; 1 亿元，防清盘风险）、成立时间较长、<strong>跟踪误差小</strong>且管理费 + 托管费最低的头部基金公司产品。</li>
+            <li><strong>4. 基金分红怎么设置最划算？</strong>
+              <ul>
+                <li><strong>指数处于低估区时</strong>：果断选择<strong>“红利再投资”</strong>，分红直接按净值折算成基金份额，既省去申购费，又能趁便宜多攒筹码、加速复利。</li>
+                <li><strong>指数处于高估区或需要养老生活费时</strong>：改为<strong>“现金分红”</strong>，把分红直接落袋为安，相当于无痛减仓。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “定投最大的魅力不在于单次买在最低点，而在于用一套冷冰冰的规则，逼迫自己在市场越跌越便宜的时候，勇敢而持续地收集更多廉价股权。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>优先跑通“自动化扣款”</strong>：把定投日设在发工资后的第 1–2 天，先定投再消费，彻底摆脱靠意志力攒钱的煎熬。</li>
+            <li><strong>同指数比价三要素</strong>：在基金平台上搜同一只指数（如沪深 300）时，按“总费率最低 → 规模较大 → 跟踪误差最小”排序，选出最优的 A 类份额即可。</li>
+            <li><strong>别纠结“周投还是月投、周几投最好”</strong>：大量历史回测证明，周投、双周投、月投在 5–10 年维度的收益率差异微乎其微，<strong>选哪种最符合你的发薪节奏、最容易坚持，就选哪种</strong>。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 章 -->
+      <article class="chapter-card" id="book-11-ch8" data-id="book-11-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch8" />
+          <label class="chapter-title" for="check-book-11-ch8">第 8 章：构建属于自己的定投计划与不同人群方案</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、制定个人定投计划的标准 4 步法</h3>
+          <p>
+            很多投资者学完估值和基金挑选后，依然迟迟不敢下手，或者买得杂乱无章（一口气买十几只基金，涨跌全凭感觉）。银行螺丝钉强调：<strong>没有白纸黑字写下来的计划，就一定会在市场大跌时被情绪击垮</strong>。一份合格的定投计划只需 4 步：
+          </p>
+          <ul>
+            <li><strong>第 1 步：梳理家庭现金流，确定“绝对闲钱”额度</strong>：记账理清“月收入 − 必要生活支出 = 月结余”。先留足 <strong>3–6 个月生活费</strong>作为货币基金应急备用金，再从每月剩余结余中拿出 <strong>50%–70%</strong> 用于定投（确保未来 3–5 年绝对不会被迫急用）。</li>
+            <li><strong>第 2 步：挑选 3–5 只当前处于低估区的优质指数</strong>：以宽基为主（如沪深 300、中证 500、红利、恒生等），最多搭配 1–2 只低估的消费/医药行业指数。数量不必多，3–5 只足矣，太多反而管不过来。</li>
+            <li><strong>第 3 步：明确买入、持有与卖出的估值纪律</strong>：给每只选定的指数写清估值锚点（盈利收益率法或博格公式法），写明“跌到多少加码、涨到多少停投、涨到多少分批止盈”。</li>
+            <li><strong>第 4 步：定期复盘与年度微调</strong>：每月只需花 10 分钟核对估值表执行扣款，每年根据收入变化或家庭阶段（结婚、生子、购房）微调定投金额，平时该工作工作、该生活生活。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、书中 3 类典型人群的定制方案拆解</h3>
+          <ul>
+            <li><strong>方案一：为父母构建“养老定投计划”（稳健保本 + 现金流优先）</strong>
+              <ul>
+                <li><strong>人群特点</strong>：风险承受能力低、临近或已经退休、无法承受 30%–40% 的大幅回撤，需要稳定的现金流补充养老金。</li>
+                <li><strong>配置思路</strong>：采用经典的<strong>“股债平衡”</strong>策略（例如 <strong>30%–40% 低估稳健宽基/红利指数 + 60%–70% 纯债基金/货币基金/国债</strong>）。权益部分优先选高股息、低波动的红利指数或上证 50/沪深 300，每年做一次股债再平衡，既能跑赢通胀，又能让父母晚上睡得安稳。</li>
+              </ul>
+            </li>
+            <li><strong>方案二：为自己构建“加薪/财务自由定投计划”（长期复利优先）</strong>
+              <ul>
+                <li><strong>人群特点</strong>：25–45 岁中青年上班族，未来还有 10–30 年持续的职场工资现金流（人力资本雄厚），最不怕熊市下跌，反而盼着熊市多攒便宜筹码。</li>
+                <li><strong>配置思路</strong>：权益比例可以拉高到 <strong>70%–90%</strong>（仅保留应急现金），围绕<strong>低估宽基（沪深 300/中证 500/恒生/标普 500）+ 成长行业（消费/医药）</strong>积极定投，配合定期不定额策略，把本职工作赚来的钱持续转化为复利资产。</li>
+              </ul>
+            </li>
+            <li><strong>方案三：为子女构建“教育金定投计划”（明确期限的专款专用）</strong>
+              <ul>
+                <li><strong>人群特点</strong>：目标时间非常明确（例如孩子刚出生，距离 18 岁上大学有 15–18 年；或者距离中学/留学有 10 年），非常适合长期定投。</li>
+                <li><strong>配置思路</strong>：前 10–12 年把孩子的压岁钱与每月教育储备金全部投入<strong>低估指数基金</strong>享受高复利；但在<strong>距离真正要用钱的前 2–3 年</strong>，必须提前逢高分批止盈，逐步转入纯债基金或定期存款锁定收益，防止临近交学费时恰好撞上大熊市。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “世界上没有一套适合所有人的完美定投方案。把你的年龄、现金流、风险承受能力和用钱期限放进同一个框架里，写下一份能让你踏实坚持 10 年的计划，就是最好的方案。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“分账户管理”隔离不同目标</strong>：可以把养老金、教育金、个人自由基金分开记账或放在不同的组合里，避免互相挪用导致计划半途而废。</li>
+            <li><strong>遇到一大笔闲钱（如年终奖、拆迁款）不要一把梭哈</strong>：如果当前处于低估区，可以把这笔大额资金拆成 <strong>10–20 份</strong>，分月分批定投进去，既平滑短期暴跌风险，又稳住心态。</li>
+            <li><strong>本职工作才是最大的“现金奶牛”</strong>：在投资初期（本金还不够大时），努力提升职场收入、增加每月可定投的弹药，其财富效应往往比苦苦研究多赚 2% 收益率大得多。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 章 -->
+      <article class="chapter-card" id="book-11-ch9" data-id="book-11-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-11-ch9" />
+          <label class="chapter-title" for="check-book-11-ch9">第 9 章：长期持有、止盈卖出时机与常见心理误区</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、A 股为什么要懂止盈？——“会买的是徒弟，会卖的才是师傅”</h3>
+          <p>
+            与美股长期慢牛不同，A 股呈现出非常鲜明的<strong>“牛短熊长、暴涨暴跌”</strong>特征：平时可能连续两三年在底部磨人，但牛市一来短短一年就能把估值炒到极度泡沫的水平，随后又大幅腰斩。如果不懂在泡沫期合理止盈，投资者很容易坐一轮漫长的“过山车”，账面浮盈全部回吐，甚至彻底丧失对定投的信心。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、3 种主流止盈卖出策略对比</h3>
+          <ul>
+            <li><strong>1. 估值止盈法（银行螺丝钉最推崇）</strong>
+              <ul>
+                <li><strong>做法</strong>：紧盯估值指标，当指数进入高估区（盈利收益率 &lt; 6.4%，或 PE/PB 突破历史 70%–80% 分位）时，开始<strong>分批卖出</strong>（例如每周或每月卖出 1/10，或者越涨越卖）。</li>
+                <li><strong>优势</strong>：既不会在牛市刚启动时过早卖飞，也能在泡沫破裂前从容落袋；卖出的资金可以立刻轮动切换到当时仍处于低估的其他指数，或者先存入纯债/货币基金等待下一轮熊市。</li>
+              </ul>
+            </li>
+            <li><strong>2. 收益率止盈法（适合新手练手）</strong>
+              <ul>
+                <li><strong>做法</strong>：提前设定一个盈利目标（如整体收益率达到 30% 或 50%），达标就一键清仓止盈，然后重新开始新一轮定投。</li>
+                <li><strong>优缺点</strong>：操作极简、心理反馈快；缺点是在超级大牛市中容易早早下车、错过后半段主升浪，且后期本金变大后重新建仓效率较低。</li>
+              </ul>
+            </li>
+            <li><strong>3. 永不卖出 / 靠股息生活法（终极财务自由形态）</strong>
+              <ul>
+                <li><strong>做法</strong>：对于长期高股息的红利指数或极度稳健的宽基，当你的持仓规模已经大到<strong>每年的现金分红就足以覆盖家庭日常开销</strong>时，完全可以不再折腾卖出，把股权当成“永续收租的商铺”，只花分红、永不动本金。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、指数基金投资者最容易踩的 5 大心理误区</h3>
+          <ul>
+            <li><strong>误区 1：下跌就恐慌停投，甚至底部割肉</strong>——这是定投亏损的头号原因！熊市下跌正是定投的“打折进货黄金期”，在底部停投等于亲手斩断了微笑曲线最值钱的一半。</li>
+            <li><strong>误区 2：看谁最近涨得猛就买谁（追高热门）</strong>——基金排行软件首页推荐的“近一年收益冠军”，往往正好处在估值最高峰，此时冲进去大概率替别人站岗。</li>
+            <li><strong>误区 3：把基金净值当成估值，觉得“1 块钱的基金比 3 块钱的便宜”</strong>——净值高低与贵贱毫无关系！一只净值 0.8 元的基金可能已经极度高估，而一只净值 4 元的优质指数基金可能正处于历史低估区，衡量贵贱只能看 PE/PB/股息率。</li>
+            <li><strong>误区 4：天天盯盘、把定投做成短线波段</strong>——每天盯着涨跌 1%–2% 焦虑不已，频繁申购赎回不仅交了一大堆短期惩罚性赎回费（持有不满 7 天高达 1.5%），还会彻底摧毁长期心态。</li>
+            <li><strong>误区 5：借钱、信用卡套现或加杠杆定投</strong>——熊市持续时间可能长达 2–3 年，一旦加了杠杆或用了短期急钱，根本熬不到牛市黎明就会被迫爆仓出局。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “定投就像种一棵果树：熊市是默默翻土、播种、浇水的季节，看起来毫无动静甚至风雨交加；只有耐得住熊市的寂寞，才能在牛市来临的时候，收获满树沉甸甸的果实。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“看盘频率”降到最低</strong>：卸载高频推送涨跌提醒的弹窗，把精力花在工作、学习、健身和陪伴家人上，每月只在定投日看一次估值表即可。</li>
+            <li><strong>用“分批卖出”对抗踏空焦虑</strong>：进入高估区后不要试图精准卖在最高点，分 5–10 批逐步止盈，卖在“次高区域”就已经战胜了市场上 90% 的投资者。</li>
+            <li><strong>建立属于自己的“熊市心理锚”</strong>：每次遇到市场大跌 20% 心里发慌时，打开自己的定投计划书重温一遍——提醒自己：“今天同样的 1000 元，又比上个月多买到了 25% 的优质企业股权！”</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书核心已收录（第 1–9 章，共 9 节） · 《指数基金投资指南》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

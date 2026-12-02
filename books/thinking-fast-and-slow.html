@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《思考，快与慢》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">丹尼尔·卡尼曼（Daniel Kahneman） · Thinking, Fast and Slow</div>
+      <h1>《思考，快与慢》共读笔记</h1>
+      <p>全书核心：诺贝尔经济学奖得主卡尼曼用行为心理学揭示人类大脑的两套运行系统（直觉快思考 vs 理性慢思考），以及它们如何在不确定性中制造系统性认知偏差。读懂这本书，就拿到了识破市场情绪与自我决策盲区的“X 光机”。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 14 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书五大部分核心精髓，共 14 节）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-19-ch1">第 1 章：系统 1 与系统 2</a>
+        <a class="toc-link" href="#book-19-ch2">第 2 章：懒惰的控制器与自我损耗</a>
+        <a class="toc-link" href="#book-19-ch3">第 3 章：联想机制、启动效应与认知放松</a>
+        <a class="toc-link" href="#book-19-ch4">第 4 章：光环效应与 WYSIATI</a>
+        <a class="toc-link" href="#book-19-ch5">第 5 章：启发法与目标替代</a>
+        <a class="toc-link" href="#book-19-ch6">第 6 章：小数定律</a>
+        <a class="toc-link" href="#book-19-ch7">第 7 章：锚定效应</a>
+        <a class="toc-link" href="#book-19-ch8">第 8 章：可得性偏差与情绪启发法</a>
+        <a class="toc-link" href="#book-19-ch9">第 9 章：琳达问题、基础比率与均值回归</a>
+        <a class="toc-link" href="#book-19-ch10">第 10 章：理解、后见之明与有效性错觉</a>
+        <a class="toc-link" href="#book-19-ch11">第 11 章：规划谬误与乐观偏见</a>
+        <a class="toc-link" href="#book-19-ch12">第 12 章：前景理论与损失厌恶</a>
+        <a class="toc-link" href="#book-19-ch13">第 13 章：禀赋效应、四重模式与心理账户</a>
+        <a class="toc-link" href="#book-19-ch14">第 14 章：经验自我、记忆自我与聚焦错觉</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="book-19-ch1" data-id="book-19-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch1" />
+          <label class="chapter-title" for="check-book-19-ch1">第 1 章：故事的主角——系统 1（快思考）与系统 2（慢思考）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：大脑里的两位“主角”如何分工？</h3>
+          <p>
+            卡尼曼借用心理学家基思·斯坦诺维奇提出的术语，将人类大脑的思维方式拟人化为两位主角：<strong>系统 1（快思考）</strong>和<strong>系统 2（慢思考）</strong>。我们总以为自己是冷静理性的“系统 2”，但实际上，<strong>系统 1 才是幕后真正的主角</strong>——它全天候自动运转，源源不断地产生印象、直觉、情绪和冲动；而系统 2 大多数时候只是个躲在后台的监督者，只有在遇到意外、需要复杂计算或克制冲动时才会被唤醒。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>两套系统的鲜明对比</strong>：
+              <ul>
+                <li><strong>系统 1（快思考）</strong>：运行完全自动化、速度快、不费脑力、无法主动关闭。例如：一眼看出照片里的人正在发怒、脱口而出 2+2=4、在空旷公路上开车、听到巨响本能回头。</li>
+                <li><strong>系统 2（慢思考）</strong>：需要集中注意力、消耗宝贵精力、速度慢但能处理复杂逻辑。例如：心算 17×24、在喧闹派对上专心听某个人说话、核对财报里的现金流量表、填写复杂的税单。</li>
+              </ul>
+            </li>
+            <li><strong>“看不见的大猩猩”实验（克里斯托弗·查布里斯 &amp; 丹尼尔·西蒙斯）</strong>：受试者观看一段穿白衣和黑衣球员传篮球的视频，任务是数出白衣队传球次数（调用系统 2 高度专注）。结果一只扮成大猩猩的人大摇大摆走进画面中央、捶打胸口停留了整整 9 秒，<strong>竟然有一半受试者完全没看见！</strong>这证明系统 2 的注意力带宽极其有限，高度聚焦于某一点时会对其他显而易见的风险“视而不见”。</li>
+            <li><strong>缪勒-莱尔（Müller-Lyer）视觉错觉</strong>：两条长度完全相同的线段，因为两端箭头朝向不同，看起来一长一短。哪怕你拿尺子量过、系统 2 已经 100% 知道它们一样长，你的眼睛（系统 1）依然觉得其中一条更长。<strong>认知错觉就像视觉错觉一样，极难仅靠“我知道它存在”就彻底消除。</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：为什么看盘软件是系统 1 的游乐场？</h3>
+          <p>
+            闪烁的红绿 K 线、暴涨暴跌的弹窗推送、股吧里的恐慌呐喊，全都是在精准刺激你的<strong>系统 1</strong>。系统 1 看到一根大阴线，0.1 秒内就生成“要崩盘了，快跑！”的原始警报；而真正需要评估企业内生价值、安全边际和宏观周期的<strong>系统 2</strong>，却因为懒惰和耗能根本来不及上线。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “系统 1 是冲动和直觉的，系统 2 则擅长推理和谨慎，但有时也极其懒惰。虽然系统 2 认为自己是主角，但真正主导我们大部分日常决策和投资失误的，往往是系统 1。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给重大买卖设置“系统 2 冷却期”</strong>：凡是涉及重仓买入或清仓止损的决定，强迫自己离开行情软件至少 24 小时，用纸笔写下买入/卖出逻辑，等系统 2 彻底接管后再下单。</li>
+            <li><strong>减少触发系统 1 的高频噪音</strong>：关闭实时涨跌弹窗、把盯盘频率从“每天看十次”降到“每月复盘一次”，从物理环境上切断直觉恐慌的导火索。</li>
+            <li><strong>用清单（Checklist）替代临场直觉</strong>：既然认知错觉无法靠意志力消除，就用白纸黑字的投资核对清单（估值、负债、仓位上限）强迫系统 2 逐项打勾。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="book-19-ch2" data-id="book-19-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch2" />
+          <label class="chapter-title" for="check-book-19-ch2">第 2 章：懒惰的控制器与自我损耗</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：“最省力法则”如何让聪明人犯低级错误？</h3>
+          <p>
+            人类大脑天生遵循<strong>“最省力法则（Law of Least Effort）”</strong>：如果达成同一个目标有好几种方法，人们最终会选择最不费力气的那一种。系统 2 是个耗能大户（消耗葡萄糖与注意力资源），所以它非常懒惰——只要系统 1 给出的直觉答案看起来“八九不离十”，系统 2 就会直接盖章放行，懒得去核查。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>球拍和球问题（认知反射测试 CRT）</strong>：一只球拍和一个球共卖 1.10 美元，球拍比球贵 1.00 美元，请问球多少钱？直觉（系统 1）脱口而出“10 美分”，但正确答案是 <strong>5 美分</strong>（球 0.05 + 球拍 1.05 = 1.10）。即便在哈佛、麻省理工和普林斯顿的顶尖大学生中，<strong>超过 50% 的人也答错了</strong>！不是他们算术不行，而是系统 2 太懒，没把答案代回去验算。</li>
+            <li><strong>自我损耗（Ego Depletion）与“萝卜与巧克力”实验</strong>：罗伊·鲍迈斯特发现，自控力和理性思考共享同一个有限的心理能量池。如果受试者先被迫忍住不吃眼前的巧克力饼干、只能吃生萝卜（消耗自控力），随后他们在解决几何难题时放弃的速度会快得多。</li>
+            <li><strong>以色列假释法官的惊人数据</strong>：研究人员统计了 1000 多起假释听证会，发现法官在<strong>刚吃完早饭或刚休完午饭回来时，批准假释的比例高达 ~65%</strong>；但随着连续审案接近饭点、大脑血糖下降与疲劳累积，批准率一路跌至 <strong>接近 0%</strong>——因为疲惫的法官系统 2 下线，默认选择最省力、最不需要担责的选项：“维持原判（拒绝假释）”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：疲惫与高压下的“冲动交易”</h3>
+          <p>
+            很多投资者白天高强度工作、加班熬夜，晚上躺在床上刷财经自媒体，大脑处于严重的<strong>自我损耗</strong>状态。此时系统 2 电量见底，看到大 V 喊单、或者美股/加密市场半夜异动，极易放弃独立验证，随手挂单追涨杀跌。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “智力不仅指推理的能力，还指在记忆中搜寻相关资料以及在必要时调动注意力的能力。而懒惰，深植于我们的人性之中。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>绝不在饥饿、熬夜、情绪激动或加班后做交易决策</strong>：把重要的资产配置调整、财报研读安排在周末上午等精力最充沛的时段。</li>
+            <li><strong>用自动化定投对抗“决策疲劳”</strong>：日常定投直接设置自动扣款，把宝贵的系统 2 能量留给一年中真正关键的 2–3 次大决策，而不是每天消耗在“今天要不要加 500 块”上。</li>
+            <li><strong>养成“代回去验算”的习惯</strong>：听到任何看似顺理成章的投资逻辑（如“低估值高分红一定安全”），强迫系统 2 反问一句：“它有没有可能是价值陷阱？现金流能覆盖分红吗？”</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="book-19-ch3" data-id="book-19-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch3" />
+          <label class="chapter-title" for="check-book-19-ch3">第 3 章：联想机制、启动效应与认知放松</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：你的想法和判断，正在被环境悄悄“启动”</h3>
+          <p>
+            系统 1 的底层架构是一张庞大的<strong>联想记忆网络</strong>：一个词、一张图、一段旋律被激活时，会像池塘涟漪一样瞬间点亮一连串相关概念、情绪和身体反应，这就是<strong>启动效应（Priming）</strong>。更微妙的是，当信息处理起来顺畅、熟悉、押韵、清晰时，大脑会进入<strong>“认知放松（Cognitive Ease）”</strong>状态，此时系统 2 会放下戒备，下意识觉得眼前的信息<strong>“更真实、更安全、更可信”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>“佛罗里达效应”与“诚实箱”实验</strong>：
+              <ul>
+                <li>在约翰·巴奇的实验中，让大学生用包含“秃顶、灰色、皱纹、佛罗里达”等与老年相关的词语造句，实验结束后，这些年轻人走出走廊的速度竟然明显变慢了（行为被无意识启动）。</li>
+                <li>英国某大学茶水间在自主投币箱上方贴海报：贴“鲜花”海报的那几周，大家投币很少；换成一双<strong>“直视前方的眼睛”</strong>海报后，茶水间的自主投币金额瞬间暴涨近 <strong>3 倍</strong>！</li>
+              </ul>
+            </li>
+            <li><strong>金钱启动效应</strong>：仅仅在受试者电脑屏保上出现钞票图案，就会让他们变得更加独立、不愿求助他人，同时也更冷漠、更不愿帮助别人。</li>
+            <li><strong>股票代码“流畅度”实验（认知放松的惊人威力）</strong>：普林斯顿大学研究者发现，在美股 IPO 时，<strong>股票名称和代码发音顺口、拼写简单的公司，上市第一周的表现显著跑赢名称拗口的公司</strong>；哪怕两家公司基本面毫无差别，投资者也更愿意买看起来“眼熟、好念”的股票。同样，用高对比度清晰字体印出来的陈述、押韵的口号、重复听过多次的谣言，都会因为“熟悉感”被系统 1 误判为“真理”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：为什么“熟悉的陷阱”最致命？</h3>
+          <p>
+            投资者天然偏好买自己天天见到的消费品牌或本国股市（<strong>本土偏见 Home Bias</strong>），并非因为估值更便宜，而是熟悉感制造了认知放松，让你错把“熟悉”当成“安全”。此外，市场上流传甚广的押韵口诀（“五穷六绝七翻身”）、包装极其精美的私募路演 PPT、或者每天在社群里被重复一百遍的题材故事，全都是在利用<strong>曝光效应与认知放松</strong>瓦解你的理性防线。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “让人们相信谬误的可靠方法就是不断重复，因为熟悉感很难与真相区分开来。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>警惕“越顺耳、越熟悉”的叙事</strong>：当一个投资故事讲得行云流水、全场鼓掌、让你觉得“太对了吧”时，立刻给系统 2 拉响警报——刻意去读一篇立场完全相反的看空研报，人为制造一点“认知紧张”。</li>
+            <li><strong>把“产品熟悉”与“好投资”彻底剥离</strong>：你天天喝的奶茶、天天用的 App，只能说明产品体验好，完全不代表它当前股价便宜或盈利模式健康。</li>
+            <li><strong>远离高情绪密度的投资社群</strong>：群里整齐划一的“梭哈”“起飞”口号会持续对你进行情绪启动，让你在不知不觉中做出偏离原计划的决定。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="book-19-ch4" data-id="book-19-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch4" />
+          <label class="chapter-title" for="check-book-19-ch4">第 4 章：仓促下结论——光环效应与“眼见即为事实（WYSIATI）”</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：系统 1 是天生的“编故事大师”</h3>
+          <p>
+            卡尼曼为全书提炼出了一个极其著名的缩写词：<strong>WYSIATI（What You See Is All There Is，眼见即为事实）</strong>。系统 1 极其擅长根据极其有限、支离破碎的证据，迅速拼凑出一个逻辑自洽的“完美故事”，并对此产生极高的自信。它根本不在乎<strong>“有哪些关键信息我还没看到”</strong>——只要手头现有的几条线索能自圆其说，它就敢立刻拍板下结论。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>光环效应（Halo Effect）——阿兰与本的性格测试</strong>：
+              <ul>
+                <li>描述阿兰：聪明、勤奋、冲动、爱挑剔、固执、嫉妒。</li>
+                <li>描述本：嫉妒、固执、爱挑剔、冲动、勤奋、聪明。</li>
+              </ul>
+              两个人的形容词完全一样，只是顺序颠倒，但绝大多数人对阿兰的好感度远高于本！因为最先出现的“聪明、勤奋”定下了积极基调，后面的“固执”就被自动解读为“有原则”；而在本身上，“嫉妒”定下了负面基调，后面的“聪明”反而显得“阴险狡诈”。
+            </li>
+            <li><strong>单方陈述法庭实验</strong>：受试者扮演陪审员听取一场民事诉讼。一组只听原告律师的精彩陈述，另一组只听被告律师陈述，第三组听双方陈述。结果令人震惊：<strong>只听了一方陈述的人，比听了双方陈述的人，对自己的判决反而更有信心！</strong>因为没有反面证据干扰，手头的信息越单一，故事就越连贯，系统 1 就越自信。</li>
+            <li><strong>商业畅销书的光环陷阱</strong>：当一家公司（如当年的思科、诺基亚或某明星科技股）股价暴涨时，媒体会盛赞其 CEO 极具远见、企业文化卓越、战略精准；几年后股价腰斩，同一个 CEO、同一套文化立刻被批评为“刚愎自用、脱离市场”。实际上，变化最大的往往只是股价和运气，评论家只是用光环效应倒推原因。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：为什么“信息越少、胆子越大”？</h3>
+          <p>
+            新手往往只看了一篇 10 分钟的公众号爆文、或者听朋友聊了某只股票的三个利好，就信心爆棚地满仓杀入——这正是典型的 <strong>WYSIATI</strong>。因为你只看到了多头精心挑选的利好拼图，没看到行业竞争恶化、应收账款激增和估值透支，脑海里故事完美无瑕，自信心反而达到顶峰。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “衡量成功与否的标准，不是故事有多真实，而是故事有多连贯。令人不安的真相是：知道得越少，反而越容易把所有已知信息拼成一个完美自洽的故事。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>强制执行“魔鬼代言人”制度</strong>：每当你对一只股票或基金产生强烈买入冲动时，强迫自己写出<strong>至少 3 条它可能大跌或亏损的理由</strong>，主动打破 WYSIATI 的片面信息茧房。</li>
+            <li><strong>警惕“明星光环”</strong>：不要因为某位基金经理连续两年拿冠军、或某家公司 CEO 极具个人魅力，就默认它的风控、估值和未来回报同样优秀。</li>
+            <li><strong>独立维度打分，消除光环干扰</strong>：分析一家公司时，把商业模式、财务健康度、管理层诚信、当前估值拆开独立评估，绝不因为“赛道好”就原谅“财报烂”或“估值贵”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="book-19-ch5" data-id="book-19-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch5" />
+          <label class="chapter-title" for="check-book-19-ch5">第 5 章：启发法与目标替代（把难题偷偷换成简单题）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：大脑遇到难题时的“偷梁换柱”</h3>
+          <p>
+            从本章开始进入全书第二部分：<strong>启发法（Heuristics）与偏差</strong>。卡尼曼揭示了一个极其隐蔽的思维机制——<strong>目标替代（Substitution）</strong>：当你面对一个需要深度计算、极其复杂的“目标问题”时，系统 1 不会诚实地说“我算不出来”，而是会神不知鬼不觉地把它替换成一个简单得多的“启发式问题”，立刻给出答案，并让你深信自己已经回答了原问题。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>“幸福感与约会次数”实验</strong>：问卷问大学生两个问题：（1）你最近有多幸福？（2）你上个月约会了几次？
+              <ul>
+                <li>先问幸福感、再问约会次数：两者相关性几乎为 <strong>0</strong>；</li>
+                <li>先问约会次数、再问幸福感：两者相关性瞬间飙升到 <strong>0.66</strong>！</li>
+              </ul>
+              因为“我人生有多幸福”是个宏大难题，当刚被问完约会次数时，系统 1 偷偷把“我有多幸福”替换成了“我最近感情生活顺不顺”。
+            </li>
+            <li><strong>投资中最经典的“目标替代”对照表</strong>：
+              <ul>
+                <li><strong>原问题（难题）</strong>：这家公司未来 10 年的自由现金流折现值，是否高于它今天的市值？<br /><strong>系统 1 偷偷替换成的简单题</strong>：我喜欢这家公司的产品吗？它的股价最近涨得好不好？</li>
+                <li><strong>原问题（难题）</strong>：这只主动基金未来 5 年跑赢基准指数的概率有多大？<br /><strong>系统 1 偷偷替换成的简单题</strong>：这只基金过去 1 年收益率排第几？基金经理直播讲得有感染力吗？</li>
+              </ul>
+            </li>
+            <li><strong>强度匹配（Intensity Matching）</strong>：系统 1 会把你在简单题上的情绪强度，直接翻译成难题的概率或估值判断——“我超级喜欢开特斯拉的车（极高好感）”→“特斯拉股票肯定能大涨（极高预期回报）”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：基金代销页面为什么总把“近 1 年涨幅”放大加粗？</h3>
+          <p>
+            基金销售平台和财经资讯深谙目标替代之道：普通人根本算不清一只基金的夏普比率、最大回撤和持仓估值，于是平台直接把鲜红加粗的“近一年收益率 +68%”摆在最显眼的位置。你的系统 1 瞬间完成替换——把“未来能不能赚钱”替换成了“过去涨得猛不猛”，毫不犹豫地在高点接盘。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “当面对一个难题找不到令人满意的答案时，系统 1 就会自动寻找一个与之相关的简单问题，并回答它。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>每次下单前做一次“问题校准”</strong>：问自己：“我刚才到底是在回答‘这笔资产值不值得买’，还是在回答‘我喜不喜欢这家公司 / 怕不怕踏空’？”</li>
+            <li><strong>警惕把“好公司”等同于“好股票”</strong>：公司好不好（产品/口碑）是简单题，股票贵不贵（估值/赔率）才是决定收益的真正目标问题。</li>
+            <li><strong>承认“我不知道”比强行找替代答案更高级</strong>：遇到看不懂财报、算不清估值的行业，直接划入能力圈之外或买宽基指数，拒绝让系统 1 替你编造捷径。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="book-19-ch6" data-id="book-19-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch6" />
+          <label class="chapter-title" for="check-book-19-ch6">第 6 章：小数定律（把小样本巧合当成规律）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：人类大脑天生对“样本量”视而不见</h3>
+          <p>
+            统计学里有“大数定律”（样本量越大，统计结果越接近真实概率），而卡尼曼和阿莫斯·特沃斯基戏称人类直觉迷信的是<strong>“小数定律（Law of Small Numbers）”</strong>：我们总以为哪怕是很小的样本，也能忠实反映整体规律；我们极度不愿承认随机性和运气的存在，总喜欢在纯随机的小样本噪音中硬找出“因果故事”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>美国肾癌发病率分布之谜</strong>：统计全美 3141 个县的肾癌发病率，发现发病率<strong>最低</strong>的县主要集中在人口稀少的中西部农村。你的大脑立刻开始编故事：“农村空气好、水干净、吃有机食物、压力小！”<br />紧接着再看发病率<strong>最高</strong>的县——结果<strong>同样集中在中西部人口稀少的农村！</strong><br />真相根本不是空气或饮食，而是纯粹的统计学规律：<strong>小样本的方差极大，极端高值和极端低值天然更容易出现在人口极少的县。</strong></li>
+            <li><strong>“比尔·盖茨基金会的小班化乌龙”</strong>：盖茨基金会曾投入 17 亿美元资助把大高中拆成小规模学校，依据是统计发现全美成绩最顶尖的学校里，小规模学校占比极高。但统计学家后来发现，<strong>全美成绩垫底的学校里，同样是小规模学校占比最高！</strong>小样本只是放大了波动，并非小规模本身更优秀。</li>
+            <li><strong>“热手谬误（Hot Hand）”与抛硬币</strong>：连抛 6 次硬币，绝大多数人觉得“正反正反正反”比“正正正正正正”或“正正正反反反”更随机，其实它们概率完全一样。球星连进 3 个球，观众立刻高呼“他今晚手感发烫”；某股票连涨 4 天，散户立刻觉得“主力启动了”。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：年度冠军基金魔咒与短周期回测陷阱</h3>
+          <p>
+            公募基金圈里著名的“年度冠军魔咒”，本质就是小数定律：一年时间对投资而言样本量极小，成千上万只基金里，总会有几只因为押中单一风口、运气爆棚而登顶榜首。普通投资者却把 1 年的运气当成“股神实力”，蜂拥买入，结果次年均值回归、惨遭套牢。同样，只靠过去 2–3 年数据做出来的“必胜量化策略”或“神奇技术指标”，绝大多数只是小样本过拟合。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “我们对随机事件的因果解释往往是错的。极端结果更有可能出现在小样本中，但这并不是什么因果规律，只是纯粹的数学事实。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>拉长评估样本周期</strong>：评价一只主动基金或一套投资策略，至少要看跨越完整牛熊周期（5–10 年以上）的表现，绝不迷信 3 个月或 1 年的业绩排行榜。</li>
+            <li><strong>区分“运气噪音”与“真实能力”</strong>：当某位博主晒出连续 5 次短线盈利截图时，提醒自己：只要基数够大，扔硬币也能扔出一批连续 5 次正面的人。</li>
+            <li><strong>少做高频短线归因</strong>：大盘或个股单日涨跌 2%–3% 往往只是随机波动，不必每天晚上去财经新闻里硬找“今天为什么跌”的完美解释。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 7 章 -->
+      <article class="chapter-card" id="book-19-ch7" data-id="book-19-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch7" />
+          <label class="chapter-title" for="check-book-19-ch7">第 7 章：锚定效应（数字如何暗中操控你的报价与估值）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：哪怕一个毫无意义的随机数字，也能劫持你的判断</h3>
+          <p>
+            <strong>锚定效应（Anchoring Effect）</strong>是行为心理学中最强大、最容易复现的认知偏差之一：当人们需要对某个未知数值做估算时，会不自觉地把此前接触到的某个具体数字当成参照点（“锚”），即便你明知这个数字是完全随机、毫无参考价值的，你的最终判断依然会被它死死拽住，调整幅度远远不够。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>“幸运轮盘”与联合国非洲国家实验</strong>：卡尼曼和特沃斯基转动一个动过手脚的幸运轮盘，指针只会停在 <strong>10</strong> 或 <strong>65</strong>。随后让受试者估算“非洲国家在联合国成员国中占多大比例”。结果：看到轮盘停在 10 的人平均估算为 <strong>25%</strong>；看到轮盘停在 65 的人平均估算为 <strong>45%</strong>！一个纯随机的轮盘数字，硬生生把判断拉偏了 20 个百分点。</li>
+            <li><strong>资深房产经纪人估价实验</strong>：研究者给专业房产经纪人和普通学生看同一套待售房产的完整资料，唯一区别是资料里印的“房东挂牌价”不同（有的偏高，有的偏低）。结果不仅普通学生被挂牌价严重带偏，连<strong>拥有多年经验的资深房产经纪人也同样被挂牌价深度锚定</strong>——更讽刺的是，经纪人们事后全都信誓旦旦地宣称：“我只看房屋本身价值，根本没受挂牌价影响！”</li>
+            <li><strong>德国法官掷骰子量刑实验</strong>：资深法官在审理一起盗窃案宣判前，先掷一对动过手脚的骰子（只能掷出 3 或 9）。结果掷出 9 的法官平均判了 <strong>8 个月</strong>，掷出 3 的法官平均只判了 <strong>5 个月</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：股票的“历史最高价”与你的“买入成本价”</h3>
+          <p>
+            股市里最毒的两把“锚”：
+          </p>
+          <ul>
+            <li><strong>历史最高价之锚</strong>：一只垃圾股从 100 元跌到 30 元，散户一看“打三折了，好便宜！”于是抄底，结果它又从 30 元跌到 5 元。100 元可能是当年泡沫期的疯狂价格，跟公司今天的真实价值毫无关系，却成了你心中挥之不去的锚。</li>
+            <li><strong>买入成本价之锚</strong>：你 50 元买的股票跌到 35 元，即便公司基本面已经彻底恶化，你却死活不愿卖，嘴里念叨着“等回本到 50 元我就清仓”。<strong>市场根本不知道、也不在乎你的成本价是多少！</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “锚定效应并不是因为人们盲目相信那个数字，而是因为系统 1 会自动围绕那个数字构建出一个让它显得合理的联想世界。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“空仓视角”打破成本锚</strong>：每周审视持仓时问自己一个灵魂问题：“如果我现在手里全是现金，而不是持有这只股票，今天这个价格我还愿意买入它吗？”如果不愿意，就该考虑卖出，彻底忘掉历史成本价。</li>
+            <li><strong>绝不用“距历史高点跌了多少”衡量便宜</strong>：判断资产贵不贵，只看估值指标（PE、PB、股息率、自由现金流收益率）和基本面，不看 K 线图上的历史峰值。</li>
+            <li><strong>看研报或谈判前，先独立算好自己的底价</strong>：在看卖方分析师给出的“目标价”之前，先基于自己的保守假设做一遍估值，防止被对方夸张的数字先入为主地锚定。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 章 -->
+      <article class="chapter-card" id="book-19-ch8" data-id="book-19-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch8" />
+          <label class="chapter-title" for="check-book-19-ch8">第 8 章：可得性偏差与情绪启发法</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：越容易想起来的画面，你越以为它常发生</h3>
+          <p>
+            <strong>可得性启发法（Availability Heuristic）</strong>是指：大脑在评估某件事发生的概率有多大时，并不会去查真实的统计数据，而是看<strong>“我脑海里有多容易回想起相关例子”</strong>。越生动、越震撼、刚发生不久、被媒体铺天盖地报道的事件，提取越容易，大脑就越会严重高估它的真实概率。而保罗·斯洛维奇提出的<strong>情绪启发法（Affect Heuristic）</strong>更进一步指出：我们对一件事的“好恶情绪”，会直接决定我们对它风险与收益的判断——喜欢它，就觉得它高收益低风险；讨厌它，就觉得它低收益高风险。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>死因概率大误判（斯洛维奇经典研究）</strong>：让公众评估各种死因的相对概率，结果人们普遍认为：
+              <ul>
+                <li>死于中风和死于意外事故的概率差不多（实际中风死亡人数是意外事故的 <strong>2 倍</strong>）；</li>
+                <li>死于龙卷风的人比死于哮喘的多（实际哮喘致死人数是龙卷风的 <strong>20 倍</strong>）；</li>
+                <li>死于谋杀或恐怖袭击的概率极高，而严重低估了糖尿病和心脏病。</li>
+              </ul>
+              原因很简单：哮喘和糖尿病平淡无奇，几乎不上热搜；而空难、凶杀和龙卷风画面极具冲击力，在媒体上反复循环播放，触发了<strong>“可得性层叠（Availability Cascade）”</strong>——媒体越报、公众越怕、公众越怕、媒体越报，最终把小概率事件放大成全民恐慌。
+            </li>
+            <li><strong>夫妻家务贡献总和超过 100%</strong>：分别问丈夫和妻子“你承担了家里百分之多少的家务？”两人回答加起来往往远超 100%。不是谁在撒谎，而是<strong>自己做的每一件事都历历在目（可得性极高）</strong>，伴侣做的很多事你压根没看见。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：牛市狂热、熊市绝望与“情绪启发法”的致命误导</h3>
+          <p>
+            在真实金融市场里，<strong>高收益通常伴随高风险</strong>；但在系统 1 的<strong>情绪启发法</strong>里，两者却是反着来的！当 AI、新能源或加密货币暴涨时，新闻里全是“95 后辞职炒币财务自由”的生动案例（可得性爆表），大家对它产生极度喜爱的情绪，于是系统 1 判定：“它收益超高、而且几乎没风险！”反之，在熊市底部，媒体全是“经济衰退、企业裁员”的惨痛故事，大家对股市充满厌恶，于是判定：“买股票风险极高、毫无收益！”——<strong>这正是散户永远在山顶贪婪、在谷底恐惧的心理学根源。</strong>
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “人们根据脑海中提取例子的难易程度来判断事件发生的频率。媒体不仅在报道世界，更在通过制造可得性层叠，直接塑造你大脑中的风险地图。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“热搜和新闻头条”当成反向情绪指标</strong>：当某类资产暴跌或暴涨已经登上非财经类社会热搜、连出租车司机都在热议时，说明可得性层叠已达顶峰，务必保持极度冷静。</li>
+            <li><strong>用冰冷的长期统计数据对冲生动个案</strong>：听别人讲“某某买个股一年翻十倍”的故事时，立刻在脑海里调出真实统计数据——“长期看绝大多数散户和主动基金跑不赢宽基指数”。</li>
+            <li><strong>警惕“零风险高回报”的情绪幻觉</strong>：只要你对某个标的产生了“稳赚不赔、没啥风险”的强烈喜爱感，立刻停下来：这大概率是情绪启发法蒙蔽了你对潜在风险的评估。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 章 -->
+      <article class="chapter-card" id="book-19-ch9" data-id="book-19-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch9" />
+          <label class="chapter-title" for="check-book-19-ch9">第 9 章：琳达问题、基础比率忽视与均值回归</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：为什么生动的故事总能打败冰冷的概率？</h3>
+          <p>
+            卡尼曼和特沃斯基发现，人类在预测未来时严重依赖<strong>代表性启发法（Representativeness Heuristic）</strong>——只要某个对象符合我们脑海中的“刻板印象”，我们就会直接忽略最基础的统计先验概率（<strong>基础比率忽视</strong>），甚至违背最基本的集合逻辑。此外，人们还极其不理解自然界与金融市场最强大的铁律之一：<strong>均值回归（Regression to the Mean）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、三大经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>著名的“琳达问题”（合取谬误 Conjunction Fallacy）</strong>：琳达 31 岁，单身、直率、聪明，大学主修哲学，学生时代非常关注社会公正和反核示威。请问下面哪项可能性更大？<br />A. 琳达是一名银行出纳员；<br />B. 琳达是一名银行出纳员，同时积极参与女权运动。<br />结果 <strong>85%–90% 的受试者（包括统计学博士生）都选了 B</strong>！但从逻辑上讲，B 是 A 的子集，两个事件同时发生的概率绝对不可能大于其中单个事件的概率！因为 B 的细节太符合琳达的“人设故事”，代表性直接碾压了概率逻辑。</li>
+            <li><strong>“蓝绿出租车”与基础比率忽视</strong>：一座城市 85% 是绿出租车、15% 是蓝出租车。夜间发生肇事逃逸，目击者指认是蓝车，法院测试发现目击者在夜间的识别准确率是 80%。请问肇事车真的是蓝车的概率有多大？大多数人脱口而出“80%”，但结合基础比率用贝叶斯公式计算，真实概率其实只有 <strong>41%</strong>（因为绿车基数太大，绿车被误认成蓝车的绝对数量比蓝车被正确认出的还多）。</li>
+            <li><strong>以色列空军飞行教练的“均值回归”顿悟</strong>：飞行教练反驳卡尼曼说：“心理学说表扬比批评有效是胡扯！我每次表扬学员飞得好，他下一次就飞砸了；每次我把飞砸的学员痛骂一顿，他下一次就飞得更好！”卡尼曼一针见血地指出：<strong>学员表现受运气波动影响，飞得极其出色后下一次大概率向平均水平回落（均值回归），飞得极差后下一次也大概率反弹</strong>——教练把纯粹的统计回归，误当成了自己“表扬有害、责骂有效”的因果功劳！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：远离“性感故事股”，拥抱基础比率与均值回归</h3>
+          <p>
+            投资中最贵的四个字往往藏在“琳达式叙事”里：“这家初创公司有斯坦福博士团队 + 颠覆性 AI 芯片 + 国家级政策红利，肯定能成为下一个英伟达！”——听起来细节越丰富、逻辑越性感，实际同时满足所有苛刻条件的概率反而越低！真正理性的做法是先查<strong>基础比率</strong>：“历史上同类型高估值概念股，5 年后跑赢大盘的比例是多少？”同时，牢记行业周期与估值的<strong>均值回归</strong>：没有永远 50% 高增长的赛道，也没有永远跌不回来的优质宽基。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “每当你听到一个细节极其生动、听起来完美契合的预测故事时，请记住：增加越多具体细节，故事听起来就越可信，但它在现实中成真的概率却越低。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先看“基础比率（先验概率）”，再看个案故事</strong>：买新股、买热门主题基金或高估值成长股之前，先查这类资产过去 10–20 年的平均长期胜率，不要觉得自己手里这只是“万中无一的例外”。</li>
+            <li><strong>警惕层层嵌套的“长链条投资逻辑”</strong>：一个投资标的如果需要同时满足“技术突破 + 政策补贴 + 对手犯错 + 利率下降”四个条件才能赚钱，哪怕每个条件概率有 70%，全部实现的概率也只有 0.7⁴ ≈ 24%。</li>
+            <li><strong>利用均值回归做再平衡（Rebalancing）</strong>：当某类资产连续大涨、估值远超历史中枢时，适度止盈并调仓到低估滞涨的资产，顺应均值回归而不是在极端高点线性外推。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 10 章 -->
+      <article class="chapter-card" id="book-19-ch10" data-id="book-19-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch10" />
+          <label class="chapter-title" for="check-book-19-ch10">第 10 章：理解的错觉、后见之明与有效性的错觉（为什么基金经理很难跑赢市场）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：我们以为自己看懂了过去，就也能预测未来</h3>
+          <p>
+            进入全书第三部分：<strong>过度自信</strong>。卡尼曼犀利地指出，人类存在三大连环错觉：<strong>理解的错觉</strong>（以为世界充满必然规律，低估了运气）、<strong>后见之明偏差</strong>（事后诸葛亮，总觉得“我早就知道会这样”），以及<strong>有效性的错觉</strong>（专业人士在充满噪音的领域里，依然深信自己的直觉判断高度准确）。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与卡尼曼亲历的华尔街震撼研究</h3>
+          <ul>
+            <li><strong>卡尼曼的华尔街理财顾问业绩追踪</strong>：卡尼曼受邀为一家顶级金融公司的 25 名资深理财顾问做咨询，他调取了这 25 人连续 8 年的年度投资业绩排名，计算每一年与下一年业绩的相关系数。结果让他目瞪口呆：<strong>相关系数只有 0.01——几乎完全等于 0！</strong>也就是说，今年拿巨额奖金的明星顾问，明年排倒数第一和排第一的概率几乎一模一样，<strong>跟蒙眼扔飞镖选股毫无区别！</strong>但当卡尼曼把这份数据摆在高管和顾问面前时，没有任何人因此动摇，大家依然深信自己靠的是高超的选股技能——这就是卡尼曼命名的<strong>“技能错觉（Illusion of Skill）”</strong>。</li>
+            <li><strong>后见之明偏差（Hindsight Bias）</strong>：1972 年尼克松访华前，研究者让受试者预测各种结果的概率；访华结束后再让大家回忆自己当初的预测。结果人们普遍把已经发生的事件回忆成“我当初就给了很高概率”，同时彻底忘掉了自己当初的犹豫和误判。</li>
+            <li><strong>菲利普·泰特洛克的“刺猬 vs 狐狸”专家预测研究</strong>：泰特洛克追踪了 284 位顶尖政治与经济专家长达 20 年、超过 8 万条专业预测，发现结果<strong>还不如一只乱扔飞镖的黑猩猩</strong>！而且，名气越大、越常上电视、自信满满的“刺猬型专家”（用单一宏大理论解释一切），预测准确率反而比谦逊谨慎的“狐狸型专家”更差。</li>
+            <li><strong>什么领域才能练出真正的直觉专家？</strong>卡尼曼和加里·克莱因共同总结出两个缺一不可的前提：（1）环境具有高度规律性、可预测（如国际象棋、消防救援、临床麻醉）；（2）有长期、高频且<strong>即时准确</strong>的反馈。而<strong>股票短期走势和长期宏观经济预测，属于“低效度、高噪音”环境</strong>——反馈极慢且充满随机性，因此几乎不可能靠直觉练出百发百中的预测大师。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：为什么绝大多数主动基金经理长期跑不赢指数？</h3>
+          <p>
+            基金经理并非不聪明、不勤奋，他们面对的对手同样是成千上万名极其聪明、拥有顶级数据的专业同行。在这个高度博弈且受宏观黑天鹅随机扰动的市场里，短期超额收益里混杂了大量运气成分；叠加高昂的管理费、申购费和频繁换手摩擦成本，绝大多数主动选股者最终都败给了低成本的宽基指数。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “股票投资行业很大程度上建立在‘技能错觉’之上。人们很难接受一个事实：即便每天工作 12 小时、研究海量财报，我们在预测股票短期涨跌这件事上，依然很难比掷骰子强多少。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>写“投资决策日志”对抗后见之明</strong>：每次买入前把当时的核心判断、预期情景和风险点白纸黑字记下来，半年后对照复盘——别让大脑事后篡改记忆，帮你看清哪些是真认知、哪些只是撞大运。</li>
+            <li><strong>把核心仓位交给低成本宽基指数基金</strong>：既然连华尔街精英都难以在低效度市场里持续靠选股打败大盘，普通人最明智的策略就是承认预测的局限，用指数基金稳稳拿住市场平均收益。</li>
+            <li><strong>对电视和短视频里的“铁口直断专家”保持距离</strong>：越是斩钉截铁预测明年点位、楼市拐点、美联储降息精确月份的人，越要当心；真正靠谱的分析师只会给你概率区间和应对预案。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 11 章 -->
+      <article class="chapter-card" id="book-19-ch11" data-id="book-19-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch11" />
+          <label class="chapter-title" for="check-book-19-ch11">第 11 章：规划谬误与乐观偏见（内部视角 vs 外部视角）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：为什么几乎所有项目都超预算、延期，却人人依然盲目乐观？</h3>
+          <p>
+            <strong>规划谬误（Planning Fallacy）</strong>是指人们在做计划和预测时，总是严重低估所需时间、成本和风险，同时高估未来收益。根源在于我们习惯使用<strong>“内部视角（Inside View）”</strong>——只盯着自己这个项目的独特优势和理想剧本，却完全忽略了同类项目在历史上的真实统计结果，即<strong>“外部视角（Outside View）”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>卡尼曼亲历的“教材编写乌龙”</strong>：卡尼曼曾组建了一个顶尖团队编写以色列高中决策学教材。干了一年后，他让团队每人估算还要多久能完工，大家乐观地估计在 <strong>1.5 年到 2.5 年</strong>之间。随后卡尼曼问队里的课程专家：“历史上其他类似从零编教材的团队，通常要花多久？”专家愣了一下回答：“大约有 40% 的团队根本没编完就放弃了；剩下的团队里，<strong>没有一个少于 7 年的！</strong>”最终卡尼曼团队真的花了整整 <strong>8 年</strong>才交稿！</li>
+            <li><strong>厨房装修与大型基建的超支铁律</strong>：调查显示，美国普通家庭装修厨房，平均预算为 1.86 万美元，最终实际花费高达 <strong>3.88 万美元</strong>（翻倍还多）；苏格兰议会大楼原预算 4000 万英镑，最终耗资 4.31 亿英镑（超支 10 倍）；全球铁路项目平均超支 45%、客流量却比预测少一半。</li>
+            <li><strong>竞争忽视（Competition Neglect）与创业者乐观偏见</strong>：调查显示，美国小企业 5 年存活率只有 35% 左右，但问新创业者“你觉得自己成功的概率有多大？”平均回答高达 <strong>81%</strong>，甚至有 1/3 的人认为自己失败的概率是 <strong>0%</strong>！因为创业者只盯着自己的努力和创意（内部视角），完全忘了竞争对手同样很拼命、而且行业里还有无数未知的暗礁。</li>
+            <li><strong>卡尼曼最推崇的解药——事前验尸（Premortem）</strong>：在拍板做重大决策前，召集团队（或自己独处）做一个思想实验：<strong>“假设现在已经过去了一年，我们这项投资彻底惨败、亏掉了 50%。请用 10 分钟写下导致这场灾难发生的具体原因。”</strong>这种方法能瞬间打破群体乐观与盲从，把藏在暗处的致命风险提前拽到阳光下。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：企业画大饼、杠杆扩产与个人财务规划</h3>
+          <p>
+            上市公司在并购重组、跨界造车、建新工厂时，PPT 里的盈利预测几乎全是典型的“内部视角”规划谬误；而散户在做个人理财规划时，也常常把年化收益按牛市里的 20% 去算，把家庭开销按一切顺遂的最低标准去算，一旦遇上降薪、裁员或熊市，资金链立刻断裂。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “乐观偏见是一把双刃剑：它推动了人类社会的创新与冒险，但也让无数盲目自信的企业家和投资者在现实的礁石上撞得头破血流。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“外部视角”给任何宏大预期打折</strong>：看到上市公司宣布跨界并购或高增长指引，先查“过去 10 年同行业跨界并购的真实成功率与商誉减值比例”，用外部基准线给内部乐观故事挤水分。</li>
+            <li><strong>重大投资前必做一次“事前验尸”</strong>：买入重仓股或买房加杠杆前，静下心假设“3 年后这笔投资亏惨了”，把最可能致死的 3 个原因写下来，如果其中任何一条你承受不起，立刻降仓位或放弃。</li>
+            <li><strong>给自己留足“安全边际”与冗余现金</strong>：做家庭财务规划时，收益预期往保守估、意外支出往宽裕估，永远不把计划建立在“一切必须按最好剧本运行”的脆弱前提上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 12 章 -->
+      <article class="chapter-card" id="book-19-ch12" data-id="book-19-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch12" />
+          <label class="chapter-title" for="check-book-19-ch12">第 12 章：前景理论（Prospect Theory）与损失厌恶</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：颠覆传统经济学的诺奖级发现</h3>
+          <p>
+            进入全书第四部分：<strong>选择与风险</strong>。传统经济学假设人类是完全理性的“经济人”，只关心最终财富总量（伯努利效用理论）。但卡尼曼和特沃斯基在 1979 年发表的<strong>前景理论（Prospect Theory）</strong>（正是这一理论让卡尼曼斩获 2002 年诺贝尔经济学奖）证明了三个颠覆性事实：
+          </p>
+          <ul>
+            <li><strong>1. 参照点依赖</strong>：人们感受到的快乐与痛苦，并不取决于财富的绝对总量，而是取决于<strong>相对于“参照点”（通常是现状或成本）的变化量</strong>。同样是拥有 300 万，从 100 万涨到 300 万的人欣喜若狂，从 500 万跌到 300 万的人痛不欲生。</li>
+            <li><strong>2. 敏感度递减</strong>：从 100 元变成 200 元的快乐，远大于从 1000 元变成 1100 元；同样，从亏 100 元变成亏 200 元的痛感，远大于从亏 1000 元变成亏 1100 元（这也是为什么深度套牢后人们反而开始“摆烂装死”）。</li>
+            <li><strong>3. 损失厌恶（Loss Aversion）</strong>：面对同等金额，<strong>损失带来的痛苦，大约是获得收益带来快乐的 2 倍（1.5–2.5 倍）！</strong></li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>抛硬币赌局测试</strong>：抛一枚均匀硬币，正面赢 150 美元，反面输 100 美元。从数学期望看，玩一把平均赚 +25 美元，显然非常划算。但绝大多数普通人<strong>拒绝参加</strong>！实验测算发现，只有当潜在收益达到损失的<strong>至少 2 倍（赢 200 输 100）</strong>时，大多数人才勉强愿意赌一把。</li>
+            <li><strong>高尔夫球手的“保帕（Par）”数据</strong>：研究人员统计了 250 万次职业高尔夫推杆数据，发现即便距离和地形完全相同，职业选手在推<strong>“保帕球（避免失分/损失）”</strong>时的成功率，显著高于推<strong>“小鸟球（额外加分/收益）”</strong>！为了避免损失，连顶级职业选手都会比追求收益时更加专注拼命。</li>
+            <li><strong>短视损失厌恶（Myopic Loss Aversion）</strong>：行为金融学家贝纳茨与理查德·塞勒发现，股票长期收益远超债券，但为什么很多人还是不敢买股票？核心原因就是<strong>看盘太频繁！</strong>如果你每天看一次账户，股市几乎有一半的日子在下跌，每一次下跌带来 2 倍痛苦，很快就把你的心态折磨崩溃；而如果你<strong>一年只看一次账户</strong>，长期盈利的概率超过 70%，投资体验会瞬间好上无数倍！</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：亏损时的“加倍赌博”与看盘焦虑</h3>
+          <p>
+            前景理论完美解释了散户的经典心理变形：当账户处于盈利区（参照点之上）时，我们是<strong>风险厌恶</strong>的，赚了 10% 就急着落袋为安；而一旦账户跌破成本进入亏损区（参照点之下），为了逃避“确认亏损”的 2 倍剧痛，我们会突然变成<strong>风险偏好者</strong>——死扛不止损、甚至不断逆势补仓加杠杆，赌一把“万一涨回本呢”。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “损失带来的痛苦远大于同等收益带来的快乐。从心理上讲，亏掉 1000 元的痛感，需要赚回 2000 元才能勉强抵消。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>降低查看账户频率，根治“短视损失厌恶”</strong>：把查持仓收益的频率降到按月甚至按季度，你会神奇地发现，自己对权益资产波动的耐受力大幅提升，心态更稳、长期收益反而更高。</li>
+            <li><strong>像“交易员一样用宽框架思考”</strong>：不要纠结于单笔交易的盈亏，把每一笔投资放进“未来 20 年整体资产组合”的大框架里看——单笔小亏只是概率游戏里的正常成本，不必为它情绪崩盘。</li>
+            <li><strong>提前设定机械化纪律</strong>：在买入前头脑最冷静的时候，就写好止盈/再平衡/风控规则，绝不把决定留到深陷亏损痛苦、风险偏好彻底扭曲的那一刻。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 13 章 -->
+      <article class="chapter-card" id="book-19-ch13" data-id="book-19-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch13" />
+          <label class="chapter-title" for="check-book-19-ch13">第 13 章：禀赋效应、四重模式与心理账户（为什么散户总爱卖赢家留输家）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：人类面对“极小概率”与“已拥有之物”的奇特扭曲</h3>
+          <p>
+            在前景理论的基础上，卡尼曼进一步拆解了三个在金融市场杀伤力极强的衍生现象：<strong>禀赋效应（Endowment Effect）</strong>、<strong>风险选择的四重模式（Fourfold Pattern）</strong>，以及理查德·塞勒提出的<strong>心理账户（Mental Accounting）与处置效应</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>马克杯实验与禀赋效应</strong>：卡尼曼、理查德·塞勒和杰克·克内奇把印有大学校徽的马克杯随机发给一半学生，然后让有杯子的人（卖家）和没杯子的人（买家）各自报价交易。结果：<strong>卖家平均要价 7.12 美元才肯割爱，而买家平均只愿出 2.87 美元！</strong>仅仅因为“我已经拥有它了”，失去它就被大脑算作一种“损失”，估值瞬间翻倍！</li>
+            <li><strong>风险偏好的“四重模式”</strong>（为什么人们既买彩票又买保险？）：大脑并不按客观概率计算，而是会<strong>高估极小概率（可能性效应）</strong>、<strong>低估高概率（确定性效应）</strong>，从而形成四个象限：
+              <ul>
+                <li><strong>高概率收益 → 风险厌恶</strong>（宁可稳拿 900 元，也不赌 95% 概率拿 1000 元）→ 股市里刚赚一点就急着落袋为安；</li>
+                <li><strong>高概率损失 → 风险偏好</strong>（宁可赌 95% 概率亏 1000 元、5% 不亏，也不愿确定亏 900 元）→ 深度套牢死活不止损，幻想奇迹翻盘；</li>
+                <li><strong>低概率收益 → 风险偏好</strong>（花 2 元买百万彩票，明知期望为负仍趋之若鹜）→ 散户疯狂追捧垃圾妖股、末日期权、十倍土狗币；</li>
+                <li><strong>低概率损失 → 风险厌恶</strong>（愿花高溢价买航空意外险、防恐慌）→ 市场暴跌时盲目抢购昂贵的避险工具。</li>
+              </ul>
+            </li>
+            <li><strong>心理账户与处置效应（Disposition Effect）</strong>：投资者的大脑会给每一只买进的股票单独开一个“心理账户”。只有当你按下“卖出”键，那个账户才会正式“结账”——卖掉赚钱的股票，等于立刻收获一笔“赢家荣耀”；卖掉亏钱的股票，等于亲手盖章承认“我输了”，痛彻心扉！特伦斯·奥丁统计了 1 万个散户真实交易账户后发现：<strong>散户卖出盈利股票的概率，比卖出亏损股票高出 50% 以上！</strong>可悲的是，被他们早早卖掉的赢家股，在接下来一年平均跑赢了他们死守的输家股 <strong>3.4%</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：拔掉鲜花，浇灌杂草</h3>
+          <p>
+            彼得·林奇曾痛惜地说，大多数散户都在干同一件蠢事——<strong>“拔掉鲜花，浇灌杂草”</strong>：把基本面蒸蒸日上的好公司稍微涨 15% 就急着卖掉，留下一堆基本面不断恶化、深度套牢的烂公司死扛十年。这背后正是禀赋效应 + 心理账户 + 损失厌恶联手导演的悲剧。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “人们太害怕‘关掉一个亏损的心理账户’，以至于宁愿继续忍受长期的资金低效和更大亏损，也不愿亲手承认自己当初买错了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把全仓合并为一个“总资产账户”</strong>：不要给单只股票单独记恩怨，只关注家庭总净资产的健康度与未来预期回报；该砍掉的烂资产果断换仓到更优质的标的，别为面子买单。</li>
+            <li><strong>警惕“彩票型股票”的陷阱</strong>：那些估值上百倍、基本面一塌糊涂、只靠“万一成了下一个十倍股”讲故事的标的，本质是利用了你对极小概率的高估，长期数学期望极差。</li>
+            <li><strong>摆脱禀赋效应的换位测试</strong>：定期审视自己重仓持有多年、很有感情的某只股票或房产：“如果它不是我原本持有的，今天有人让我花同样市价去买它，我会买吗？”</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 14 章 -->
+      <article class="chapter-card" id="book-19-ch14" data-id="book-19-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-19-ch14" />
+          <label class="chapter-title" for="check-book-19-ch14">第 14 章：经验自我 vs 记忆自我（峰终定律）与聚焦错觉</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇核心：住在你体内的“两个自我”与幸福的真相</h3>
+          <p>
+            在全书第五部分，卡尼曼提出了一个极具哲学深度的区分——人体内住着两个自我：<strong>经验自我（Experiencing Self）</strong>负责感受此时此刻的每一分钟（“现在痛不痛？开心吗？”）；<strong>记忆自我（Remembering Self）</strong>负责给一段经历打分、编故事并替我们做未来决策（“那次经历整体怎么样？”）。但奇怪的是，<strong>记忆自我完全忽视持续时间</strong>，它只被两件事主导——<strong>“峰终定律（Peak-End Rule）”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经典实验与深度拆解</h3>
+          <ul>
+            <li><strong>结肠镜检查与“冰水手实验”（峰终定律与过程忽视）</strong>：
+              <ul>
+                <li>A 患者做了 8 分钟结肠镜，结束时正处于剧痛高峰；B 患者做了整整 24 分钟（承受了多得多的总痛苦），但最后几分钟医生刻意把器械轻轻留在体内，痛感大幅减轻。事后打分，<strong>B 患者竟然觉得整个检查比 A 轻松得多！</strong></li>
+                <li>冰水实验同样如此：右手泡 60 秒 14℃ 冰水；左手先泡 60 秒 14℃ 冰水，再多泡 30 秒略微升温到 15℃ 的冰水。事后 80% 的受试者竟然选择重复<strong>总时长更长、总痛苦更多</strong>的左手方案！因为记忆自我只记得<strong>最痛的峰值（Peak）</strong>和<strong>结束时的感受（End）</strong>，完全无视过程有多长。</li>
+              </ul>
+            </li>
+            <li><strong>聚焦错觉（Focusing Illusion）——“加州人真的更幸福吗？”</strong>：当问中西部居民“搬去阳光明媚的加州会不会让你更幸福？”大家普遍认为会！但真实调查显示，加州人和中西部人的日常幸福感<strong>毫无差别</strong>。卡尼曼总结了一句震耳欲聋的名言：<strong>“生活中没有任何一件事，像你正在思考它的时候显得那么重要。”</strong>当你盯着“加州阳光”时，大脑把所有权重都聚焦在了天气上，却忽略了房租、堵车、日常工作和人际关系才是占满你每一天的真正主角。</li>
+            <li><strong>收入与幸福感的真实关系</strong>：卡尼曼与迪顿的经典研究发现，金钱在达到满足基本舒适生活的门槛之前，能显著减少日常痛苦、提升情绪幸福感；但超过一定门槛后，单纯追求更高收入对<strong>日常体验幸福感（经验自我）</strong>的边际提升迅速递减，反而容易因为过度聚焦于“赚更多钱”而牺牲陪伴家人、睡眠与闲暇。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、投资场景映射：别让“一次暴跌结尾”毁掉十年的正确道路</h3>
+          <p>
+            理解“峰终定律”和“聚焦错觉”，能救你于投资心态崩盘之际：
+          </p>
+          <ul>
+            <li>很多定投了 3–5 年的投资者，前几年稳步盈利体验极佳，但偏偏在最后半年遇上一次暴跌回撤，记忆自我瞬间被“惨痛的结尾”劫持，觉得“买基金全都是骗局、这几年白干了”，一怒之下在最低点清仓离场，彻底告别资本市场。</li>
+            <li>而<strong>聚焦错觉</strong>则让很多人整天盯着账户里几千块的浮亏、或者盯盘错过生活，把“今日收益率”放大成了人生的全部，却忘了投资的终极目的，是服务于你<strong>经验自我每一天的安稳、自由与好心情</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “生活中没有任何一件事，像你正在专注思考它的时候显得那么重要。（Nothing in life is as important as you think it is, while you are thinking about it.）”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用理性数据覆盖“记忆自我”的偏见</strong>：复盘过去几年的投资时，不要只凭脑海里“最惨那次暴跌”的峰终记忆下结论，打开年化收益率曲线，客观评估整段周期的真实回报。</li>
+            <li><strong>把仓位控制在“经验自我每天能安睡”的区间</strong>：不要为了追求记忆自我炫耀的“某次翻倍战绩”，去承担让经验自我每天焦虑失眠、无心工作和陪伴家人的极端高波动。</li>
+            <li><strong>跳出盯盘的“聚焦错觉”</strong>：投资只是改善生活的工具，不是生活的全部；建立好简单省心的资产配置体系后，把更多时间还给健康、学习、事业和真正在乎的人。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书核心精髓已收录（全书五大部分，共 14 节） · 《思考，快与慢》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《股市真规则》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">帕特·多尔西（Pat Dorsey · 晨星公司证券研究部前主管） · The Five Rules for Successful Stock Investing</div>
+      <h1>《股市真规则》共读笔记</h1>
+      <p>全书核心：以晨星机构级基本面研究框架为蓝本，系统拆解“护城河 + 财务分析 + 排雷 + 估值 + 行业分析”五大支柱，帮助普通投资者建立可复制的选股与估值体系。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 14 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书核心共 14 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-14-ch1">第 1 章：成功投资的五项原则</a>
+        <a class="toc-link" href="#book-14-ch2">第 2 章：七个应当避免的错误</a>
+        <a class="toc-link" href="#book-14-ch3">第 3 章：经济护城河</a>
+        <a class="toc-link" href="#book-14-ch4">第 4 章：投资的语言</a>
+        <a class="toc-link" href="#book-14-ch5">第 5 章：财务报表深度分析</a>
+        <a class="toc-link" href="#book-14-ch6">第 6 章：管理层评估与治理</a>
+        <a class="toc-link" href="#book-14-ch7">第 7 章：避开财务造假与六大红旗</a>
+        <a class="toc-link" href="#book-14-ch8">第 8 章：估值基础与乘数陷阱</a>
+        <a class="toc-link" href="#book-14-ch9">第 9 章：内在价值与 DCF 实操</a>
+        <a class="toc-link" href="#book-14-ch10">第 10 章：10 分钟快速排雷测试</a>
+        <a class="toc-link" href="#book-14-ch11">第 11 章：医疗保健与消费品行业</a>
+        <a class="toc-link" href="#book-14-ch12">第 12 章：科技、软件与硬件行业</a>
+        <a class="toc-link" href="#book-14-ch13">第 13 章：银行、保险等金融行业</a>
+        <a class="toc-link" href="#book-14-ch14">第 14 章：能源、工业与周期行业</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="book-14-ch1" data-id="book-14-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch1" />
+          <label class="chapter-title" for="check-book-14-ch1">第 1 章：成功投资的五项原则（The Five Rules for Successful Stock Investing）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：为什么多数投资者在股市中赚不到钱？</h3>
+          <p>
+            帕特·多尔西开篇明义：股票投资并不存在神秘的“内幕公式”或稳赚不赔的技术图形。绝大多数人亏损的根源，是把股票当成不断跳动的筹码，而不是<strong>一家真实企业的部分所有权</strong>。真正可持续的盈利方式只有一个：用低于内在价值的价格买入拥有竞争优势的好公司，并给它足够的时间去兑现复利。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、晨星体系的“五项黄金原则”深度拆解</h3>
+          <ul>
+            <li><strong>原则 1：做好你的功课（Do Your Homework）</strong>：永远不要买自己搞不懂生意的公司。买入前必须花时间读财报（年报、季报）、理解商业模式、弄清上下游与竞争对手，而不是听信小道消息或股评推荐。</li>
+            <li><strong>原则 2：寻找具有强大竞争优势的公司（Find Economic Moats）</strong>：高利润一定会吸引竞争者蜂拥而至。只有拥有“经济护城河”的企业，才能抵御竞争侵蚀，在 5 年、10 年甚至更长时间里持续维持高资本回报率。</li>
+            <li><strong>原则 3：拥有安全边际（Have a Margin of Safety）</strong>：再伟大的公司，买贵了也是糟糕的投资。安全边际 = 估算的内在价值 − 买入价格。护城河越窄、业绩波动越大的公司，需要的安全边际折扣越大（例如 30%–40%）；护城河极宽且稳定的蓝筹可适当放宽（例如 15%–20%）。</li>
+            <li><strong>原则 4：长期持有（Hold for the Long Haul）</strong>：频繁交易不仅产生高昂的佣金与印花税/资本利得税，还会打断复利进程。投资应该像买下一处优质商铺收租，而不是每天盯着中介报价焦虑买卖。</li>
+            <li><strong>原则 5：知道何时卖出（Know When to Sell）</strong>：卖出绝对不是因为“涨了 30% 落袋为安”或“跌了 20% 止损”，真正合理的卖出理由只有四个：① 当初买入的逻辑被证伪（犯了错）；② 公司基本面发生永久性恶化（护城河被破坏）；③ 股价严重高估、远超内在价值；④ 发现了性价比明显更高的更好机会（或单一持仓权重过高需要再平衡）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典对照案例：好公司 ≠ 任意价格的好股票</h3>
+          <p>
+            2000 年互联网泡沫顶点时，<strong>思科（Cisco）</strong>和<strong>微软（Microsoft）</strong>都是毫无疑问的顶级好公司，此后十多年营收和利润依然大幅增长。但当时在 70–100 倍市盈率追高买入的投资者，整整套牢了十余年才勉强回本。这证明了“原则 2（好公司）”必须与“原则 3（安全边际）”成对使用，缺一不可。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “选出好公司只是成功的一半；以合理甚至低估的价格买入它们，才是另一半同样关键的功课。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>建立“买入前检查清单”</strong>：把这五项原则做成纸面清单，任何一笔个股买入前，强制写清“它靠什么赚钱、护城河在哪、我估的内在价值是多少、安全边际有多厚”。</li>
+            <li><strong>提前写下“卖出触发条件”</strong>：在建仓当天就记录好“什么基本面变化发生时我必须认错离场”，避免事后被股价涨跌牵着鼻子走。</li>
+            <li><strong>克制手痒，降低换手率</strong>：统计自己过去一年的交易次数与手续费，试着把年度换手率降到 30% 以下，把精力从“盯盘”转移到“读公司年报”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="book-14-ch2" data-id="book-14-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch2" />
+          <label class="chapter-title" for="check-book-14-ch2">第 2 章：七个应当避免的错误（Seven Mistakes to Avoid）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：投资中“不犯致命大错”比“抓住黑马”更重要</h3>
+          <p>
+            投资像一场网球业余赛：决定胜负的往往不是谁能打出惊艳的制胜球，而是<strong>谁的失误更少</strong>。本章总结了散户和专业基金经理最容易反复踩中的七个思维陷阱，避开它们就能让你跑赢绝大多数市场参与者。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、必须警惕的七大常见错误</h3>
+          <ul>
+            <li><strong>错误 1：虚妄的幻想（Swinging for the Fences）</strong>：总想买到“下一个微软”或“百倍小盘妖股”，沉迷于押注尚无盈利、概念宏大的题材股。实际上，大多数小微概念股最终归零，真正创造稳定财富的是扎实盈利、稳健复利的优质企业。</li>
+            <li><strong>错误 2：相信这次与以往不同（Believing That It's Different This Time）</strong>：每轮泡沫顶部（如 1999 年“眼球经济”“市梦率”取代盈利能力），市场都会发明新指标来为疯狂估值辩护。经济周期和估值回归地心引力的规律从未改变。</li>
+            <li><strong>错误 3：陷入对产品本身的爱恋（Falling in Love with Products）</strong>：好产品不等于好生意！<strong>Palm</strong> 曾做出风靡全球的掌上电脑，但因为缺乏专利和生态壁垒，竞争对手迅速仿制并打起价格战，股价暴跌 90% 以上。好产品必须能转化为高毛利和持续现金流，才是好投资。</li>
+            <li><strong>错误 4：在市场下跌时恐慌（Panicking When the Market Is Down）</strong>：把价格波动等同于本金亏损，在市场最便宜、打折力度最大时割肉离场，反而在牛市情绪最狂热、估值最贵时冲进去接盘。</li>
+            <li><strong>错误 5：试图选择市场时机（Trying to Time the Market）</strong>：试图精准“逃顶抄底”是徒劳的。历史数据显示，错过股市涨幅最大的那十几个交易日，长期年化收益就会被腰斩。</li>
+            <li><strong>错误 6：忽视估值（Ignoring Valuation）</strong>：盲目相信“只要公司足够好，什么价格都能买”。一旦增长稍有放缓，戴维斯双杀（业绩减速 + 估值腰斩）会带来灾难性回撤。</li>
+            <li><strong>错误 7：依赖盈利数据做分析，忽视现金流（Relying on Earnings for the Whole Story）</strong>：净利润可以通过会计准则、应收账款、折旧年限等人为“粉饰”，但<strong>自由现金流</strong>很难长期造假。只看 EPS（每股收益）而不看现金流，极易踩雷。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、典型警示案例：从“明星产品”到惨痛亏损</h3>
+          <p>
+            除了 Palm，航空业也是典型例子：波音飞机和航空出行彻底改变了人类文明，产品体验极佳，但航空公司因为高固定成本、同质化价格战、油价波动和工会影响，几十年来整体几乎没有为股东创造净回报。<strong>消费者喜欢的行业，未必是股东赚钱的行业。</strong>
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “投资史上最昂贵的四个字就是‘这次不同’（This time is different）。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>做“产品体验”与“商业模式”的隔离</strong>：看到自己很喜欢的消费品或 App，先克制下单冲动，去查它的毛利率、ROE 和竞争格局，确认它真的在为股东赚钱。</li>
+            <li><strong>用定投或分批建仓代替“猜顶抄底”</strong>：放弃预测大盘明天涨跌，当标的进入低估区间时分批买入，把恐慌期变成收集筹码的黄金期。</li>
+            <li><strong>建立“错题本”复盘机制</strong>：每次亏损超过 15%，对照这七大错误逐一打勾，找出自己反复犯的哪一条并设定硬性风控规则。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="book-14-ch3" data-id="book-14-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch3" />
+          <label class="chapter-title" for="check-book-14-ch3">第 3 章：经济护城河（Economic Moats）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：为什么护城河是价值投资的灵魂？</h3>
+          <p>
+            资本主义市场存在残酷的“均值回归”法则：只要某门生意能赚取超额资本回报（高 ROIC），竞争对手就会带着资本蜂拥而入，通过降价和模仿把行业利润拉回平庸水平。<strong>经济护城河</strong>就是一家公司能够长期抵御竞争、保护高资本回报率的结构性竞争优势。多尔西将巴菲特的护城河概念系统化，提炼出四大核心来源。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、经济护城河的四大结构性来源（附经典案例）</h3>
+          <ul>
+            <li><strong>1. 无形资产（Intangible Assets）</strong>：
+              <ul>
+                <li><strong>品牌溢价</strong>：真正的品牌护城河必须能让消费者愿意<strong>付更高的价格</strong>或<strong>显著提高复购率</strong>（如可口可乐、蒂芙尼、茅台）。仅仅“知名度高”不是护城河（如索尼电视、部分传统车企，家喻户晓却不得不打价格战）。</li>
+                <li><strong>专利与技术壁垒</strong>：如原研药企（辉瑞、礼来）在专利保护期内享受垄断定价权；但要注意单一专利到期后的“专利悬崖”，拥有持续研发管线的组合才算宽护城河。</li>
+                <li><strong>特许经营权与牌照</strong>：如评级机构（穆迪、标普）、垃圾填埋场许可、水电燃气特许经营，政府审批天然把新进入者挡在门外。</li>
+              </ul>
+            </li>
+            <li><strong>2. 客户转换成本（Switching Costs）</strong>：当客户从你的产品切换到竞争对手那里，需要付出高昂的<strong>时间成本、学习成本、数据迁移风险或停机风险</strong>时，你就拥有极强定价权。例如：<strong>Intuit（QuickBooks 财务软件）</strong>、<strong>甲骨文（Oracle）数据库</strong>、<strong>SAP 企业 ERP</strong>、银行对公核心账户以及工业精密医疗设备配套耗材。</li>
+            <li><strong>3. 网络效应（Network Effect）</strong>：随着使用人数增加，产品或平台对每一个用户的价值都呈指数级提升，形成“赢家通吃”格局。例如：<strong>eBay</strong>（买家越多卖家越多）、<strong>Visa / 万事达</strong>（刷卡商户越多持卡人越多）、<strong>微软 Windows/Office</strong>、以及现代的微信与交易所。网络效应在信息与交易型平台中最容易形成极宽护城河。</li>
+            <li><strong>4. 成本优势（Cost Advantages）</strong>：能够以低于所有竞争对手的成本提供同等商品或服务，主要来自四个子来源：① <strong>更优的流程</strong>（如戴尔早年的按单定制零库存模式、西南航空单一波音 737 机型与点对点短途运营）；② <strong>独特的地理位置</strong>（如靠近工地的采石场与水泥厂，因运费极高形成区域垄断）；③ <strong>独特资源</strong>（如低开采成本的优质矿山与油田）；④ <strong>庞大规模优势</strong>（如沃尔玛、UPS 的物流密度与采购议价权）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、警惕“伪护城河”</h3>
+          <p>
+            多尔西特别提醒，以下四件事<strong>绝不是真正的护城河</strong>：① <strong>热门产品</strong>（容易被复制）；② <strong>高市场份额</strong>（份额是结果而非原因，通用汽车、柯达曾份额第一照样衰落）；③ <strong>卓越的执行力</strong>（管理效率容易被同行学走）；④ <strong>明星 CEO</strong>（人会离开或退休，好生意应是“连傻瓜都能经营”的结构性优势）。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “护城河不是关于一家公司现在有多受欢迎，而是关于它能否在未来十年把竞争对手挡在城墙之外。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>用“提价测试”检验护城河</strong>：问自己一个尖锐问题：“如果这家公司明天把产品提价 5%–10%，客户会大批流失给对手吗？”如果不会，护城河大概率真实存在。</li>
+            <li><strong>用历史财务数据验证定性判断</strong>：不要只听管理层吹嘘护城河，去拉过去 5–10 年的 ROE、ROIC 和毛利率，真正有宽护城河的公司，这些指标必然长期高于行业平均且波动极小。</li>
+            <li><strong>盯紧护城河的“侵蚀信号”</strong>：技术颠覆（如胶片到数码）、监管放松或客户集中度过高，都会悄无声息地填平护城河，每年必须复查一次护城河是在变宽还是变窄。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="book-14-ch4" data-id="book-14-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch4" />
+          <label class="chapter-title" for="check-book-14-ch4">第 4 章：投资的语言（The Language of Investing）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：三大财务报表就像公司的“体检报告”</h3>
+          <p>
+            会计是商业的语言。如果看不懂资产负债表、利润表和现金流量表，买股票就像蒙着眼睛过马路。多尔西用极通俗的日常比喻拆解了三大报表之间的勾稽关系，强调投资人必须把<strong>三张表联合起来看</strong>，才能还原企业真实的经营全貌。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、三大财务报表核心骨架与勾稽关系</h3>
+          <ul>
+            <li><strong>1. 资产负债表（Balance Sheet）——某一个时间点的“静态快照”</strong>：
+              <ul>
+                <li>核心恒等式：<strong>资产 = 负债 + 所有者权益（股东净资产）</strong>。</li>
+                <li>流动资产重点看：现金及等价物、<strong>应收账款</strong>（客户欠公司的钱，若增速远超营收要警惕坏账）、<strong>存货</strong>（卖不出去的货可能贬值减值）。</li>
+                <li>非流动资产重点看：固定资产（厂房设备）与<strong>商誉（Goodwill）</strong>（溢价并购留下的资产，一旦被并购企业表现不佳就会暴雷减值）。</li>
+                <li>负债重点看：短期借款与长期借款（有息负债压力）、应付账款（占上下游便宜的无息负债反而是强势地位体现）。</li>
+              </ul>
+            </li>
+            <li><strong>2. 利润表（Income Statement）——一段时期内的“经营录像”</strong>：
+              <ul>
+                <li>从上到下层层剥笋：营业收入 → 减去营业成本 = <strong>毛利</strong> → 减去研发/销售/管理费用 = <strong>营业利润（EBIT）</strong> → 减去利息与所得税 = <strong>净利润</strong>。</li>
+                <li>核心陷阱：利润表采用<strong>权责发生制（Accrual Accounting）</strong>，只要签了合同发了货就能确认收入，哪怕客户一分钱现金还没打过来！</li>
+              </ul>
+            </li>
+            <li><strong>3. 现金流量表（Cash Flow Statement）——最诚实的“真金白银流水账”</strong>：
+              <ul>
+                <li><strong>经营活动现金流（CFO）</strong>：主营业务实打实收回的现金，是企业的造血心脏。</li>
+                <li><strong>投资活动现金流（CFI）</strong>：买厂房设备（资本支出 CapEx）或对外并购花掉的钱。</li>
+                <li><strong>筹资活动现金流（CFF）</strong>：借钱/还债、发股/回购股票、以及给股东分红。</li>
+                <li>核心公式：<strong>自由现金流（FCF）= 经营活动现金流（CFO）− 资本支出（CapEx）</strong>。这才是股东真正可以拿回家支配的“真利润”。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典实战对比：为什么利润表和现金流量表会“打架”？</h3>
+          <p>
+            假设一家设备商今年卖出了 1 亿元机器，利润表立刻记入 1 亿营收和 2,000 万净利润；但如果客户全部打白条（应收账款暴增 1 亿），现金流量表的经营现金流却是负数。相反，<strong>戴尔电脑</strong>和<strong>亚马逊</strong>因为先收消费者现金、几个月后再给供应商结账，经营现金流长期大幅高于净利润，形成了极其强悍的负营运资本优势。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “利润表告诉你公司‘看起来’赚了多少钱，而现金流量表告诉你公司银行账户里‘真正’流进了多少钱。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>养成“先看现金流，再看资产负债表，最后看利润表”的阅读顺序</strong>：反向读财报能第一时间过滤掉纸面富贵的公司。</li>
+            <li><strong>盯紧“经营现金流 / 净利润”比率</strong>：优质稳健的公司，长期来看经营现金流净额应当 ≥ 净利润（比率 ≥ 1）；若连续多年显著低于 0.8，必须深挖应收账款或存货去哪了。</li>
+            <li><strong>亲手抄录一家熟悉公司的三年简表</strong>：找一家你日常消费的公司（如茅台、苹果、伊利），花 30 分钟手抄它过去三年的核心财报数据，比看十本理论书更管用。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="book-14-ch5" data-id="book-14-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch5" />
+          <label class="chapter-title" for="check-book-14-ch5">第 5 章：财务报表深度分析（Financial Statements Explained）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：用四大维度给公司做“定量体检”</h3>
+          <p>
+            读懂基础报表后，下一步是用关键财务比率把“好公司”和“平庸公司”量化区分开来。多尔西在本章搭建了一套极其清晰的四维分析框架：<strong>成长性、盈利能力、财务健康度、空头视角（风险检查）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、财务分析的四大核心维度与硬核指标</h3>
+          <ul>
+            <li><strong>维度 1：成长性（Growth）——拆解增长的质量</strong>：
+              <ul>
+                <li>销售增长只有四个来源：<strong>销量增加、价格提升、推出新产品/新市场、收购其他公司</strong>。</li>
+                <li><strong>内生增长远胜于并购增长</strong>：靠频繁举债或增发股票“买”来的增长往往伴随整合失败与商誉暴雷；而靠提价和市场份额提升带来的内生增长质量最高。同时要警惕“利润增速长期远高于营收增速”——这往往靠削减成本或会计技巧支撑，不可持续。</li>
+              </ul>
+            </li>
+            <li><strong>维度 2：盈利能力（Profitability）——资本回报率三剑客</strong>：
+              <ul>
+                <li><strong>ROA（资产收益率 = 净利润 / 总资产）</strong>：衡量公司利用全部资产赚钱的效率。非金融企业一般高于 6%–7% 算不错，高于 10% 属优秀。</li>
+                <li><strong>ROE（净资产收益率 = 净利润 / 股东权益）</strong>：衡量股东每一分钱的回报率。多尔西给出经验标尺：非金融企业能连续多年维持 <strong>ROE ≥ 15%</strong>（金融企业 ≥ 12%），大概率具备护城河。但必须用杜邦分析拆解：<code>ROE = 净利率 × 资产周转率 × 权益乘数（财务杠杆）</code>，警惕靠疯狂借债（高杠杆）推高的虚假高 ROE！</li>
+                <li><strong>ROIC（投入资本回报率 = 税后净营业利润 / 投入总资本）</strong>：比 ROE 更纯粹，剔除了资本结构（借债多少）的干扰，是衡量护城河最核心的终极指标。</li>
+                <li><strong>自由现金流利润率（FCF / 营业收入）</strong>：每卖出 100 元商品能剩下多少真金白银。能长期超过 <strong>5%–10%</strong> 的公司都是顶级印钞机（如微软、可口可乐、制药巨头常超 15%–25%）。</li>
+              </ul>
+            </li>
+            <li><strong>维度 3：财务健康度（Financial Health）</strong>：
+              <ul>
+                <li><strong>资产负债率与长期负债/权益比</strong>：非公用事业/金融公司，负债过重在行业下行期会直接致命。</li>
+                <li><strong>利息保障倍数（EBIT / 利息费用）</strong>：衡量营业利润能覆盖几次利息支出，至少应高于 3–5 倍，越高越安全。</li>
+                <li><strong>流动比率与速动比率</strong>：流动比率一般大于 1.5、速动比率大于 1.0，确保短期债务不会引发流动性断裂。</li>
+              </ul>
+            </li>
+            <li><strong>维度 4：像空头一样思考（The Bear Case）</strong>：列出所有可能让这家公司失败的理由——如果核心大客户流失、原材料涨价、新技术颠覆或专利到期，公司的利润表和资产负债表扛得住吗？</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典实战对比：高杠杆 ROE vs 高质量 ROE</h3>
+          <p>
+            两家公司 ROE 都是 20%：A 公司（如消费龙头）几乎零有息负债，靠 25% 的净利率和稳健周转赚到 20% ROE；B 公司（如高负债制造或地产商）净利率只有 4%，却靠 5 倍杠杆撬动 20% ROE。一旦宏观利率上升或需求下滑 10%，A 公司只是利润微降，B 公司则可能直接陷入债务违约。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “一家公司哪怕账面利润再好看，如果它必须把赚来的每一分钱都重新投进厂房设备才能维持运转，那股东永远也拿不到真正的回报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>至少拉取连续 5–10 年的财务数据</strong>：单年高 ROE 可能是行业景气顶峰的假象，只有穿越一个完整经济周期依然保持高 ROIC 和高 FCF 的公司才真正可靠。</li>
+            <li><strong>用杜邦分析一眼看穿 ROE 成色</strong>：优先选择“高净利率（定价权）”或“高周转率（运营效率）”驱动的高 ROE，对“高财务杠杆”驱动的高 ROE 保持高度戒备。</li>
+            <li><strong>给每只重点研究的股票写 3 条“做空理由”</strong>：强迫自己站在反方立场挑刺，能极大消除确认偏误。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="book-14-ch6" data-id="book-14-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch6" />
+          <label class="chapter-title" for="check-book-14-ch6">第 6 章：公司分析——管理层评估与治理（Analyzing a Company: Management）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：管理层是替你打理财富的“管家”</h3>
+          <p>
+            作为中小股东，你把真金白银交给管理层支配，却无法每天坐在董事会里监督他们。如果管理层贪婪、短视或热衷于盲目扩张打造“个人商业帝国”，再好的生意也会被糟蹋。多尔西提出从<strong>薪酬激励、个人品格、公司运营</strong>三个维度，把管理层放在放大镜下审视。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、评估管理层的三大核心维度</h3>
+          <ul>
+            <li><strong>1. 薪酬体系（Compensation）——看他们和股东是否利益一致</strong>：
+              <ul>
+                <li><strong>奖金与长期业绩挂钩</strong>：优秀公司的高管薪酬往往以“较低固定底薪 + 挂钩 ROIC/长期利润的绩效奖金”为主，而不是旱涝保收的超高年薪。</li>
+                <li><strong>警惕泛滥的股票期权</strong>：如果管理层每年给自己派发天量期权，导致总股本每年被稀释 2%–3% 以上，或者在股价暴跌后重新下调期权行权价（Repricing），这是赤裸裸地薅股东羊毛。</li>
+                <li><strong>内部人持股与增减持</strong>：高管自己真金白银持有大量股票（且很少高位套现），说明他们与普通股东绑定在同一条船上。</li>
+              </ul>
+            </li>
+            <li><strong>2. 个人品格与诚信（Character）——听其言，更要观其行</strong>：
+              <ul>
+                <li><strong>是否敢于坦承错误</strong>：翻看过去 3–5 年的致股东信。优秀 CEO（如巴菲特、贝佐斯）在业绩不佳时会直接承认失误并解释改进方案；差劲的 CEO 永远把业绩差归咎于“天气、宏观经济、汇率或竞争对手恶意降价”。</li>
+                <li><strong>关联交易与在职消费</strong>：警惕公司向高管亲属控股的企业高价采购、提供无息贷款，或动用公司资金购买豪华私人飞机、巨额赞助等把公司当“私人提款机”的行为。</li>
+                <li><strong>对华尔街的独立性</strong>：优秀的管理层专注于长期内在价值，拒绝为了迎合华尔街下一季度多 1 美分的 EPS 预期而削减研发或透支渠道。</li>
+              </ul>
+            </li>
+            <li><strong>3. 资本配置与运营能力（Running the Business）</strong>：
+              <ul>
+                <li><strong>资本配置是 CEO 最重要的工作</strong>：赚到自由现金流后，管理层只有五个去处——再投资主业、并购、还债、分红、回购股票。顶尖管理层会在主业高 ROIC 时加码投入，在股价被低估时果断回购，在无好项目时大方分红，绝不为了做大规模而高溢价瞎并购。</li>
+                <li><strong>战略定力与人才留存</strong>：如果一家公司几年内频繁更换 CFO、审计师或核心事业部高管，往往意味着内部治理混乱或业绩藏雷。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例对照：资本配置的天壤之别</h3>
+          <p>
+            <strong>伯克希尔·哈撒韦</strong>和<strong>好市多（Costco）</strong>的管理层数十年如一日保持克制薪酬、诚实沟通和极高资本配置纪律；反观 2000 年代的<strong>泰科国际（Tyco）</strong>前 CEO 丹尼斯·科兹洛夫斯基，用公司公款给自己办奢华生日派对、买天价艺术品并疯狂举债并购，最终导致公司崩盘、本人锒铛入狱。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在年报里，如果管理层把顺风时的功劳全揽在自己身上，却把逆风时的责任全推给宏观环境，你最好离这家公司远一点。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>回读过去 3–5 年的“致股东信”</strong>：把三年前管理层立下的目标和今天实际兑现的结果放在一起对照，立刻就能看出他们是实干家还是画饼大师。</li>
+            <li><strong>检查公司“回购与分红”的诚意</strong>：看公司是在股价低估时回购注销，还是在股价暴涨时高位回购仅仅为了抵消高管期权稀释。</li>
+            <li><strong>关注“独立董事”与审计师变更</strong>：若董事会充斥着 CEO 的亲信或公司突然在年报前夕辞退审计机构，直接亮起红灯。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 7 章 -->
+      <article class="chapter-card" id="book-14-ch7" data-id="book-14-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch7" />
+          <label class="chapter-title" for="check-book-14-ch7">第 7 章：避开财务造假与六大危险信号（Avoiding Financial Fakery）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：财报造假从不是一夜之间发生的</h3>
+          <p>
+            无论是安然（Enron）、世通（WorldCom）还是朗讯（Lucent）、阳光电器（Sunbeam），在彻底暴雷之前，它们的财务报表里其实早已布满裂痕。激进的会计粉饰往往是从“提前确认一点点收入”或“把费用藏进资本支出”开始的。多尔西总结了最致命的<strong>六大危险信号（Six Red Flags）</strong>和七大附加预警，帮你提前排雷。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、必须牢记的六大财务危险信号（Red Flags）</h3>
+          <ul>
+            <li><strong>信号 1：衰退的现金流（Declining Cash Flow）</strong>：净利润连年稳步增长，但<strong>经营活动现金流净额（CFO）却停滞不前甚至持续下滑</strong>。这是最经典的造假前兆，说明账面利润大多是收不回来的“纸面富贵”。</li>
+            <li><strong>信号 2：连续的非经常性费用（Serial Chargers）</strong>：公司隔三差五就计提大额“一次性重组费用”或“资产减值”，同时在财报头条呼吁大家忽略这些“一次性项目”、只看“调整后净利润”。<strong>如果“一次性费用”每两年就来一次，它就是日常经营成本！</strong></li>
+            <li><strong>信号 3：连续收购（Serial Acquirers）</strong>：频繁并购让财务报表前后年度彻底失去可比性，管理层极易利用并购时的公允价值调整、计提巨额准备金（Cookie Jar Reserves）来在未来年份平滑甚至虚增利润。</li>
+            <li><strong>信号 4：首席财务官（CFO）或审计师突然离开</strong>：负责管账和查账的守门人无故辞职，尤其是发生在业绩发布前夕，背后极可能有无法调和的财务分歧。</li>
+            <li><strong>信号 5：没有收到货款的账单——应收账款增速远超营收</strong>：当应收账款增长速度大幅快于营业收入增长速度时，说明公司很可能在向经销商<strong>强行压货（Channel Stuffing）</strong>，或者放宽信用标准把货卖给了根本付不起钱的劣质客户。</li>
+            <li><strong>信号 6：变更赊销条款与应收账款计提</strong>：突然把客户账期从 30 天拉长到 90 天，或者把坏账准备金计提比例调低，以此人为做高当期营收和利润。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、不可忽视的其他常见财务陷阱</h3>
+          <ul>
+            <li><strong>费用资本化（世通案核心手法）</strong>：把本该计入当期成本的日常运营费用，包装成“长期固定资产投资”，瞬间虚增利润和经营现金流。</li>
+            <li><strong>养老金假设注水 &amp; 存货积压</strong>：人为调高养老金投资回报假设以减少当期费用；或存货增速远超营收增速，预示产品滞销即将大幅跌价减值。</li>
+            <li><strong>“藏在附注里的魔鬼”</strong>：把巨额表外负债、担保或激进的收入确认变更藏在年报密密麻麻的会计附注里。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “厨房里绝不会只有一只蟑螂。当你在一份财报里发现一处明显的会计粉饰时，别帮管理层找借口，直接把这家公司移出你的自选股。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>画一张“净利润 vs 经营现金流”五年折线图</strong>：两条线长期同步向上才安心；若净利润昂首向上而现金流掉头向下形成剪刀差，立即一票否决。</li>
+            <li><strong>养成核对“营收增速 vs 应收账款/存货增速”的习惯</strong>：只要后两者的增速连续两季显著跑赢营收增速，必须深查原因。</li>
+            <li><strong>遇到看不懂的复杂财报直接绕道</strong>：股市有几千家公司，完全不需要在账目晦涩、关联交易满天飞的公司身上逞强。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 章 -->
+      <article class="chapter-card" id="book-14-ch8" data-id="book-14-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch8" />
+          <label class="chapter-title" for="check-book-14-ch8">第 8 章：估值基础（Valuation—The Basics）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：价格是你付出的，价值是你得到的</h3>
+          <p>
+            投资收益率由两部分组成：<strong>投资收益（公司盈利增长 + 股息）</strong>与<strong>投机收益（市盈率估值倍数的变化）</strong>。短期市场由情绪和估值波动主导，但长期回报必然回归公司本身的价值创造。本章系统拆解了最常用的四大相对估值乘数——<strong>PS、PB、PE、PEG</strong>的正确打开方式与致命盲区。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、四大常用估值乘数的精髓与陷阱</h3>
+          <ul>
+            <li><strong>1. 市销率（P/S = 市值 / 营业收入）</strong>：
+              <ul>
+                <li><strong>优势</strong>：营收比利润稳定得多，不易被短期会计操纵，特别适合分析<strong>周期性低谷期暂时亏损</strong>或<strong>尚未大规模盈利的早期成长股</strong>。</li>
+                <li><strong>陷阱</strong>：<strong>并不是每一块钱销售额都值同样的钱！</strong>一家净利率 20% 的软件公司和一家净利率 2% 的连锁超市，绝不能直接比 P/S。使用 P/S 必须结合毛利率与潜在净利率来看。</li>
+              </ul>
+            </li>
+            <li><strong>2. 市净率（P/B = 市值 / 净资产）</strong>：
+              <ul>
+                <li><strong>优势</strong>：适合衡量<strong>银行、保险、券商等金融企业</strong>（资产大多以公允价值计价）以及重资产行业。</li>
+                <li><strong>陷阱</strong>：对轻资产服务业、软件、消费品牌几乎失效（如微软、可口可乐的核心价值在代码和品牌，不在厂房账面净值）；同时要剔除巨额<strong>商誉</strong>，警惕高负债公司的“假低 PB”，且高 ROE 必然对应更高合理 PB。</li>
+              </ul>
+            </li>
+            <li><strong>3. 市盈率（P/E = 市值 / 净利润）</strong>：
+              <ul>
+                <li><strong>优势</strong>：最直观通用，便于在同行业可比公司或公司自身历史区间之间横向/纵向比较。</li>
+                <li><strong>四大陷阱</strong>：① <strong>周期股陷阱</strong>：在周期行业盈利最高峰时，周期股的 P/E 往往看起来极低（如 5 倍），这反而是最危险的卖出点；而在亏损或微利谷底时 P/E 极高，反而可能是买点。② <strong>会计失真</strong>：一次性卖地/投资收益会暂时拉低 P/E。③ <strong>增长与风险差异</strong>：高成长、高 ROIC、低风险的公司理应享受更高 P/E。④ <strong>忽视负债</strong>：两家公司 P/E 都是 15 倍，一家满手现金、一家债台高筑，真实估值天差地别（此时应辅助看 <code>EV/EBITDA</code>）。</li>
+              </ul>
+            </li>
+            <li><strong>4. 市盈率相对盈利增长比率（PEG = PE / 预期盈利增速）</strong>：
+              <ul>
+                <li><strong>优势</strong>：把成长性纳入了估值考量（传统经验认为 PEG ≤ 1 偏低估）。</li>
+                <li><strong>陷阱</strong>：<strong>忽略了资本回报率（ROIC）与风险</strong>！一家靠不断借债烧钱才换来 20% 增速的公司，和一家几乎不花资本支出就自然增长 20% 的轻资产龙头，同样 20 倍 PE（PEG = 1），后者价值远高于前者。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、进阶实用指标：盈利收益率（E/P）与现金收益率</h3>
+          <p>
+            把市盈率倒过来就是<strong>盈利收益率（E/P = 1 / PE）</strong>。例如 20 倍 PE 对应 5% 的初始收益率，可以直接拿来与 10 年期国债无风险利率对比。更进一步，用<strong>自由现金流收益率（FCF / 企业价值 EV）</strong>来对比无风险利率，可以一眼判断买入这家公司整体是否划算。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “仅仅因为一只股票的市盈率看起来很低就买入，和仅仅因为它涨幅很大就卖出一样危险——你必须弄清它为什么便宜。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>绝不孤立使用单一估值指标</strong>：至少把 PE、PB、FCF 收益率与公司过去 5–10 年历史分位数、以及同行业竞争对手放在一起交叉比对。</li>
+            <li><strong>牢记“周期股买在高 PE、卖在低 PE”</strong>：遇到钢铁、航运、化工、煤炭等强周期行业，优先看 P/B 和行业产能周期，千万别被顶峰期的个位数 P/E 诱惑接盘。</li>
+            <li><strong>把国债收益率当成“估值锚”</strong>：如果一家成长缓慢的成熟企业，自由现金流收益率还不如无风险国债高，那就完全没有冒股权风险的必要。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 章 -->
+      <article class="chapter-card" id="book-14-ch9" data-id="book-14-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch9" />
+          <label class="chapter-title" for="check-book-14-ch9">第 9 章：内在价值与现金流折现（DCF）实操（Valuation—Intrinsic Value）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：任何资产的内在价值，都是未来现金流的现值</h3>
+          <p>
+            相对估值法（PE/PB）只能告诉你“它相对于别人便不便宜”，如果整个市场都在泡沫里（比如 2000 年纳斯达克），比别人便宜依然会亏惨。要想锚定绝对价值，必须掌握<strong>现金流折现模型（DCF, Discounted Cash Flow）</strong>——一家企业的真实价值，等于它在剩余存续期内所能产生的全部<strong>自由现金流</strong>，按合理折现率折算到今天的总和。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、晨星十步简化 DCF 实操框架</h3>
+          <ul>
+            <li><strong>第一步：预测未来 10 年的自由现金流（FCF）</strong>：基于公司过去 5–10 年的营收增速与自由现金流利润率，结合护城河宽窄做<strong>保守预测</strong>（高增速不可能永远维持，后 5 年增速通常要逐步下调向 GDP 增速靠拢）。</li>
+            <li><strong>第二步：确定合理的折现率（Discount Rate）</strong>：折现率反映你要求的最低回报率，等于“无风险利率（如 10 年期国债）+ 股权风险溢价”。晨星实战经验：护城河极宽、业绩极其稳健的蓝筹巨头可用 <strong>9%–10%</strong>；普通中等风险企业用 <strong>10.5%–12%</strong>；小盘、周期或高杠杆风险企业则需提高到 <strong>13%–15%</strong> 以上。</li>
+            <li><strong>第三步：将未来 10 年的 FCF 逐年折现到今天</strong>：第 n 年现值 = <code>FCFₙ / (1 + r)ⁿ</code>。</li>
+            <li><strong>第四步：计算永续价值（Perpetuity Value / 终值）并折现</strong>：10 年之后假设公司进入稳定低速永续增长（永续增长率 g 通常保守取 <strong>2%–3%</strong>，绝不能高于长期名义 GDP 增速）。公式为：<code>第 10 年末永续价值 = FCF₁₀ × (1 + g) / (r − g)</code>，再除以 <code>(1 + r)¹⁰</code> 折现到今天。</li>
+            <li><strong>第五步：加总并计算每股内在价值</strong>：<code>企业内在总价值 = 10 年 FCF 现值之和 + 永续价值现值</code>（严格版还需加上账面多余现金、减去有息负债），最后除以总稀释股本，即得<strong>每股内在价值</strong>。</li>
+            <li><strong>第六步：套用安全边际确定买点</strong>：不要在“股价 = 内在价值”时就急着买，必须乘以安全边际折扣（例如打 7 折或 8 折）作为目标买入价。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、DCF 的精髓：追求“模糊的正确”，而非“精确的错误”</h3>
+          <p>
+            新手最容易把 DCF 当成精密物理实验，把折现率精确到小数点后两位。多尔西反复强调：<strong>DCF 的输出对输入假设极度敏感</strong>（折现率差 1%、永续增长率差 1%，算出的估值就可能差 20%–30%）。因此，DCF 的真正威力不是算出一个唯一神圣的数字，而是帮你<strong>做情景分析（悲观/中性/乐观区间）</strong>和<strong>反向推导</strong>——看看当前市场股价隐含了多么疯狂（或多么悲观）的未来增长预期！
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “与其追求精确的错误，不如追求模糊的正确。一个不需要动用 Excel 就能一眼看出来的便宜，才是最可靠的安全边际。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>善用“反向 DCF”拆解市场预期</strong>：把当前市值代入模型，反推“市场到底假设这家公司未来 10 年每年要增长多少才能值这个价？”如果隐含增速高达 25% 而行业天花板已近，果断放弃。</li>
+            <li><strong>坚持做“悲观 / 中性 / 乐观”三套估值</strong>：只有当当前股价接近甚至低于你的<strong>悲观情景估值</strong>时，才值得重仓出击。</li>
+            <li><strong>把安全边际与护城河宽度挂钩</strong>：宽护城河消费/医药龙头打 8 折（20% 安全边际）即可考虑；窄护城河或强周期股至少要求打 6–7 折（30%–40% 安全边际）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 10 章 -->
+      <article class="chapter-card" id="book-14-ch10" data-id="book-14-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch10" />
+          <label class="chapter-title" for="check-book-14-ch10">第 10 章：10 分钟快速排雷测试（The 10-Minute Test）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：把宝贵时间留给真正值得深度研究的公司</h3>
+          <p>
+            全球股市有成千上万家上市公司，普通投资者精力有限。深度研读一家公司可能需要一周，但<strong>淘汰一家不值得投资的烂公司，其实只需要 10 分钟</strong>。多尔西在本章给出了一套高度可执行的“10 分钟快速筛选漏斗”，帮你迅速刷掉 80% 的平庸或高危标的。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、10 分钟快速测试的 9 道核心关卡</h3>
+          <ul>
+            <li><strong>关卡 1：公司是否通过了最低质量门槛？</strong>直接剔除市值过小缺乏流动性的微型股、刚刚上市缺乏历史财务数据的 IPO 新股，以及长期亏损的概念股。</li>
+            <li><strong>关卡 2：公司是否持续实现营业利润？</strong>如果过去多年连主营营业利润都忽正忽负、全靠政府补贴或卖资产保壳，直接跳过。</li>
+            <li><strong>关卡 3：公司是否从经营活动中持续产生正现金流？</strong>如果一家公司常年入不敷出，靠不断发债增发续命，直接淘汰。</li>
+            <li><strong>关卡 4：ROE 是否稳定在 10%–15% 以上且杠杆合理？</strong>用最少 5 年的数据看 ROE；若长期低于 10%（说明缺乏护城河）或高 ROE 全靠超高负债撑起，直接刷掉。</li>
+            <li><strong>关卡 5：盈利增长是否稳定一致，还是大起大落？</strong>业绩像过山车一样难以预测的公司，估值难度极大，普通投资者应优先选择盈利曲线平滑向上的企业。</li>
+            <li><strong>关卡 6：资产负债表是否干净健康？</strong>检查有息负债与净资产比例、利息保障倍数，避开财务杠杆绷紧到极致的公司。</li>
+            <li><strong>关卡 7：公司是否能产生充沛的自由现金流（FCF）？</strong>经营现金流减去资本支出后，是否年年有真金白银结余？（处于高速扩张开店期的优质零售企业可做个别例外观察，但必须验证单店模型盈利极佳）。</li>
+            <li><strong>关卡 8：过去几年是否有频繁的“一次性非经常性费用”？</strong>频繁重组、减值、资产核销说明管理层要么决策屡屡失误，要么在玩会计魔术。</li>
+            <li><strong>关卡 9：总股本过去几年是大幅膨胀还是稳步减少？</strong>如果股本因天量期权或频频增发每年膨胀 2%–5% 以上，股东权益正在被持续稀释；相反，股本逐年减少（回购注销）通常是极其友好的信号。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、10 分钟之后的正确姿势</h3>
+          <p>
+            通过这 9 道关卡的股票，<strong>并不意味着可以立刻买入</strong>，而是意味着它“拿到了进入深度研究名单的入场券”。接下来你才需要投入数小时去读年报、分析行业格局、拆解护城河、评估管理层并做 DCF 估值。<strong>快速说“不”，是投资大师最高效的技能。</strong>
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在股市里，你不需要打中每一个飞过来的球；最值钱的本事，是花 10 分钟识别出坏球并果断放过它。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>把 9 道关卡做成一页纸打分表</strong>：以后每当朋友推荐或网上刷到某只“热门牛股”，先花 10 分钟过一遍这 9 条，80% 的冲动交易会在这一步自动终止。</li>
+            <li><strong>设定自己的“一票否决项”</strong>：比如“近 5 年有 2 年以上经营现金流为负”或“商誉占净资产超 40%”直接拉黑，节省大量纠结时间。</li>
+            <li><strong>建立并维护一份 20–30 只优质公司的“观察池”</strong>：平时用 10 分钟测试不断筛选好公司放进池子追踪，耐心等待市场大跌给出好价格。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 11 章 -->
+      <article class="chapter-card" id="book-14-ch11" data-id="book-14-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch11" />
+          <label class="chapter-title" for="check-book-14-ch11">第 11 章：医疗保健与消费品行业分析要点（Health Care &amp; Consumer Goods）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：孕育最多“长牛宽护城河”的两大黄金赛道</h3>
+          <p>
+            从本书第 11 章起进入“分行业实战手册”。医疗保健与日常消费品行业有一个共同的迷人特质：<strong>需求极其刚性、抗经济衰退能力极强、且极易诞生超高 ROIC 与宽护城河的超级复利机器</strong>（历史上标普 500 涨幅最大的长牛股中，这两大板块占据半壁江山）。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、医疗保健行业（Health Care）拆解与核心看点</h3>
+          <ul>
+            <li><strong>细分领域与护城河来源</strong>：
+              <ul>
+                <li><strong>大型原研药企（如辉瑞、默沙东、强生）</strong>：核心护城河是<strong>高昂研发壁垒 + 20 年专利垄断 + 庞大销售渠道</strong>。毛利率常年高达 70%–85%，现金流极度充沛。</li>
+                <li><strong>医疗器械（如美敦力、史赛克、强生器械）</strong>：兼具<strong>专利壁垒 + 极高医生转换成本</strong>（外科医生习惯了某套起搏器或人工关节手术器械后，极不愿冒医疗事故风险换品牌），且产品迭代周期往往比新药风险更可控。</li>
+                <li><strong>生物科技（Biotech）</strong>：高风险高回报，成败高度押注于少数在研管线能否通过 FDA 三期临床审批，适合分散配置或只投已有重磅上市品种的龙头。</li>
+              </ul>
+            </li>
+            <li><strong>核心风险与关注指标</strong>：① <strong>专利悬崖</strong>：重磅单品专利到期后，仿制药入局可能导致该品种销量 1 年内暴跌 80%，必须检查未来 3–5 年专利到期清单与<strong>研发管线（Pipeline）厚度</strong>；② <strong>医保控费与监管降价风险</strong>；③ <strong>产品安全与诉讼风险</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、日常消费品行业（Consumer Goods）拆解与核心看点</h3>
+          <ul>
+            <li><strong>护城河四大支柱</strong>：<strong>强大品牌认知</strong>（如可口可乐、吉列、宝洁、茅台）、<strong>规模经济与分销渠道控制力</strong>（占领超市黄金货架，新品牌极难挤入）、<strong>庞大的广告预算门槛</strong>以及<strong>高频刚需复购</strong>。</li>
+            <li><strong>成功消费股的四大特征</strong>：① 占据细分品类市场份额前两名；② 拥有持续的<strong>小幅提价权</strong>（能轻松把原材料通胀转嫁给消费者）；③ 极高的自由现金流转化率与稳定的分红/回购；④ 能够通过海外新兴市场扩张或品类延伸保持稳健增长。</li>
+            <li><strong>核心风险</strong>：渠道商（如沃尔玛、大型电商平台）议价权增强及自有品牌（Private Label）冲击；大宗原材料涨价短期挤压毛利；以及本土市场饱和后盲目跨界并购。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “医疗保健和消费品行业或许听起来不够性感，但高转换成本、专利壁垒和深入人心的品牌，让它们成为长期复利最丰沃的土壤。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>看药企先看“重磅单品占比”与“研发管线”</strong>：避免买入超过 50% 利润依赖单一即将到期专利药的公司，重点评估其三期临床在研产品的接力能力。</li>
+            <li><strong>看消费股重点盯“毛利率稳定性”和“货架统治力”</strong>：逛超市或电商时留心哪些品牌多年占据黄金位且很少靠打折促销清库存，那往往是定价权的直接体现。</li>
+            <li><strong>利用行业恐慌买进消费/医药龙头</strong>：这两大行业平时估值较贵，往往只有在“短期政策恐慌、原材料涨价或单季业绩微降”引发错杀时，才会给出难得的安全边际。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 12 章 -->
+      <article class="chapter-card" id="book-14-ch12" data-id="book-14-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch12" />
+          <label class="chapter-title" for="check-book-14-ch12">第 12 章：科技、软件与硬件行业分析要点（Technology: Software &amp; Hardware）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：高速变化是护城河的天敌，但软件例外</h3>
+          <p>
+            科技行业迭代极快、产品生命周期极短，今天如日中天的霸主几年后就可能被新技术淘汰（如诺基亚、黑莓、王安电脑）。因此投资科技股必须极度挑剔——<strong>只有建立起极高客户转换成本或强大网络效应的科技公司，才具备真正的宽护城河</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、软件行业（Software）：科技板块的皇冠明珠</h3>
+          <ul>
+            <li><strong>为什么软件是顶级商业模式？</strong>软件一旦开发完成，<strong>边际复制成本几乎为零</strong>，毛利率普遍高达 75%–90%；而且不需要大规模建厂买设备（低 CapEx），自由现金流极其充沛。</li>
+            <li><strong>最硬核的护城河——极高转换成本与网络效应</strong>：如<strong>微软 Windows/Office</strong>、<strong>甲骨文（Oracle）数据库</strong>、<strong>Adobe 创意套件</strong>、<strong>Intuit 财税软件</strong>。企业一旦把核心流程、数据和员工培训绑定在某套软件生态上，更换供应商的停机风险与迁移成本高到难以承受。</li>
+            <li><strong>重点关注指标</strong>：<strong>经常性收入占比</strong>（维护费、订阅费越高，抗周期能力越强）、<strong>递延收入（Deferred Revenue）</strong>增速（提前收到的预付款，是未来营收的先行指标）以及大客户续费率。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、硬件与半导体行业（Hardware &amp; Semiconductors）：残酷的红海与周期</h3>
+          <ul>
+            <li><strong>硬件的天然劣势</strong>：摩尔定律导致硬件性能飞速提升、价格不断下跌，产品极易迅速同质化（商品化），消费者几乎没有转换成本（买戴尔还是惠普电脑主要看性价比）。除了少数拥有<strong>软硬一体生态</strong>或<strong>极致供应链/规模成本优势</strong>的巨头，纯硬件制造商极难维持长期高毛利。</li>
+            <li><strong>半导体行业的强周期性</strong>：晶圆制造需要动辄数十亿至上百亿美元的巨额固定资产投入（极高 CapEx），一旦行业景气下行、产能过剩，折旧压力会让利润瞬间暴跌。只有掌握核心架构标准（如当年 Intel x86、或现代核心 GPU/EDA/光刻机垄断龙头）或极致规模制造优势的企业才能穿越周期。</li>
+            <li><strong>科技股避坑要点</strong>：警惕“高管期权激励泛滥”（大量股权激励稀释利润，必须把股票薪酬当成真实费用扣除）；警惕靠不断并购掩盖核心产品老化的老牌科技巨头。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在科技领域，硬件往往是一场永无止境的降价竞赛，而嵌入客户日常工作流的软件，却能建立起堪比收费公路的护城河。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>优先在“软件生态”与“高频刚需服务”中寻找长期科技股</strong>：重点评估客户离开它有多痛苦（转换成本），而不是它当前发布的参数有多炫酷。</li>
+            <li><strong>把“股权激励费用（SBC）”从自由现金流里扣掉再估值</strong>：很多科技公司账面自由现金流很好看，但如果剔除发给员工的天量股票期权，真实股东回报会大打折扣。</li>
+            <li><strong>给科技股留出更厚的安全边际</strong>：因为技术颠覆风险天然高于消费和医药，不要在泡沫狂热期用 50–100 倍市盈率为遥远的“星辰大海”买单。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 13 章 -->
+      <article class="chapter-card" id="book-14-ch13" data-id="book-14-ch13">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch13" />
+          <label class="chapter-title" for="check-book-14-ch13">第 13 章：银行、保险等金融行业分析要点（Banks &amp; Financial Services）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：金融业的本质是“经营风险与杠杆”</h3>
+          <p>
+            银行和保险公司的财务报表与普通工商业完全不同——对实业公司来说负债是负担，但对银行来说，<strong>吸收存款（负债）再放贷（资产）就是它的原材料与核心生意</strong>。因此，传统流动比率、自由现金流公式对金融股完全失效，分析金融股必须紧盯<strong>风险控制能力、资金成本优势和资本充足率</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、银行业（Banks）核心分析框架</h3>
+          <ul>
+            <li><strong>银行赚钱的两大来源</strong>：① <strong>净利息收入（吃息差）</strong>：低息揽储、高息放贷，核心看<strong>净息差（NIM）</strong>；② <strong>非利息手续费收入</strong>：财富管理、信用卡、结算托管等，手续费占比高且不耗资本的银行更抗利率周期。</li>
+            <li><strong>好银行的四大硬核标准（以富国银行 Wells Fargo 等标杆为例）</strong>：
+              <ul>
+                <li><strong>1. 极低的负债成本（核心存款优势）</strong>：拥有大量低息活期储蓄存款的零售大行，就像拥有低价矿山的矿企，天然立于不败之地。</li>
+                <li><strong>2. 卓越的资产质量与风控</strong>：紧盯<strong>不良贷款率（NPL）</strong>和<strong>拨备覆盖率</strong>。绝不要买在经济繁荣期为了冲贷款规模而大举放松风控的激进银行——坏账总是在几年后的衰退期集中引爆！</li>
+                <li><strong>3. 稳健的盈利效率与资本底座</strong>：看 <strong>ROE（优秀银行通常 12%–15%+）</strong>、<strong>ROA（优秀银行通常 1%–1.5%+）</strong>、<strong>成本收入比（Efficiency Ratio，越低越好，优秀银行常低于 55%）</strong>以及<strong>核心一级资本充足率</strong>。</li>
+                <li><strong>4. 估值首选市净率（P/B）与股息率</strong>：银行资产以金融资产为主，P/B 与 ROE 的匹配度（PB-ROE 模型）是衡量银行估值最有效的工具。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、保险业（Insurance）核心分析框架</h3>
+          <ul>
+            <li><strong>保险公司的两台赚钱引擎</strong>：① <strong>承保利润</strong>（收的保费减去理赔和运营费用）；② <strong>投资收益</strong>（把收到保费与未来理赔之间的时间差资金——即巴菲特最爱的<strong>浮存金 Float</strong>——拿去投资赚取回报）。</li>
+            <li><strong>最关键的单一指标——综合成本率（Combined Ratio）</strong>：<code>综合成本率 = (理赔支出 + 运营费用) / 保费收入</code>。如果长期 <strong>&lt; 100%</strong>，说明公司不仅免费拿到浮存金，承保本身还在赚钱（如伯克希尔旗下的 <strong>GEICO</strong>）；如果常年 &gt; 100%，说明承保在亏钱，一旦遇上股市债市熊市极易陷入危机。</li>
+            <li><strong>财产险 vs 人寿险</strong>：财险（车险、房险）周期短、容易重新定价，但面临巨灾赔付风险；寿险期限长达几十年，对长期利率走势、精算假设和投资资产久期匹配极其敏感。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “任何一家银行都能在三年内把贷款规模翻倍——只要它愿意把钱借给那些其他银行都不敢借的人。银行业真正的本事，是在衰退来临时依然活得体面。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>买银行股，宁要“保守的乌龟”，不要“激进的兔子”</strong>：避开贷款增速突然飙升、过度集中于单一高风险行业（如单一商业地产）的银行，优先选择零售存款基础雄厚、风控穿越多轮周期的稳健大行。</li>
+            <li><strong>看财险公司，第一眼先查 5 年平均“综合成本率”</strong>：长期稳定在 95% 以下且成本优势突出的保险公司，才具备真正的核武器级浮存金。</li>
+            <li><strong>用“P/B + ROE + 拨备厚薄”综合评估金融股估值</strong>：切忌只看表面低 PE 或低 PB，必须确认它的账面净资产里没有藏着未暴露的巨额潜在坏账。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 14 章 -->
+      <article class="chapter-card" id="book-14-ch14" data-id="book-14-ch14">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-14-ch14" />
+          <label class="chapter-title" for="check-book-14-ch14">第 14 章：能源、工业等周期与资本密集型行业分析要点（Energy, Industrials &amp; Cyclicals）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、核心理念：没有定价权的周期股，只能靠“极低成本”与“逆周期纪律”取胜</h3>
+          <p>
+            能源（石油、天然气）、基础材料（钢铁、有色、化工）以及重型工业制造业，有一个共同的残酷现实：<strong>它们卖的是高度同质化的大宗商品或资本品，公司本身几乎没有定价权</strong>，盈利高度受宏观经济周期和全球大宗商品价格摆布。同时，建油田、炼厂、钢厂需要巨额前期资本开支，导致全行业在繁荣期疯狂扩产、在衰退期惨烈杀价。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、能源行业（Energy）分析要点</h3>
+          <ul>
+            <li><strong>全产业链结构</strong>：上游（勘探与开采，对油气价格最敏感，弹性最大）、中游（管道与储运，类似收费公路，现金流最稳健，护城河最强）、下游（炼油与销售，赚取裂解价差，竞争激烈）。</li>
+            <li><strong>能源股的核心护城河——低开采成本与优质储量</strong>：例如<strong>埃克森美孚（ExxonMobil）</strong>等超级一体化巨头，凭借极低的单桶开采成本、极其审慎的资本开支纪律和强健的资产负债表，哪怕油价腰斩依然能盈利分红，还能在行业寒冬期低价抄底收购破产小油企的优质油田。</li>
+            <li><strong>关键指标</strong>：储量替代率（Reserve Replacement Ratio，确保新探明储量能覆盖开采消耗）、单桶开采完全成本、以及在低油价假设下的自由现金流盈亏平衡点。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、工业与周期制造行业（Industrials &amp; Materials）分析要点</h3>
+          <ul>
+            <li><strong>重资产周期股的生存法则</strong>：固定成本占比极高导致极强的“经营杠杆”——产能利用率从 70% 升到 90% 时利润暴涨，但跌回 60% 时就会巨亏。</li>
+            <li><strong>如何挑出工业里的“隐形冠军”？</strong>
+              <ul>
+                <li><strong>1. 高附加值售后与耗材收入（刀片与刀架模式）</strong>：如<strong>卡特彼勒（Caterpillar）</strong>的重型工程机械、航空发动机制造商（GE、罗罗），卖整机利润薄，但后续长达 10–20 年的原厂维修与高毛利零部件供应却能带来极度稳定的现金流和极高转换成本。</li>
+                <li><strong>2. 区域地理位置垄断</strong>：如骨料、水泥、工业气体（林德、空气化工）和铁路货运（联合太平洋、伯灵顿北方），因为运输成本极高或管网不可复制，在局部区域拥有极强定价权。</li>
+                <li><strong>3. 资产负债表绝对保守</strong>：周期股头号死因就是“在行业景气顶点借巨债扩产，结果新厂刚建成周期就见顶”。活下来并吞并对手的，永远是低负债、满手现金的成本之王。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在周期性行业里，低成本生产者是唯一能决定自己命运的人；高成本竞争者只能祈祷商品价格永远不要下跌。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地行动启发</h3>
+          <ul>
+            <li><strong>只买行业成本曲线最左端的“低成本龙头”</strong>：在能源和原材料行业，把同行的单吨/单桶生产成本排个队，只考虑成本最低的前 20% 玩家。</li>
+            <li><strong>牢记周期股的“逆向投资时钟”</strong>：在全行业普遍亏损、产能开始出清、市净率跌到历史极低位时左侧布局；在全行业赚得盆满钵满、人人都在大举借债扩产、市盈率低至个位数时果断离场。</li>
+            <li><strong>偏爱“设备 + 高频耗材/维保”和“管道/铁路收费站”模式</strong>：如果你希望在工业和能源领域获得更平滑的长期复利，优先挖掘这些具有强粘性、弱周期特质的细分环节。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书核心已收录（第 1–14 章，共 14 节） · 《股市真规则》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

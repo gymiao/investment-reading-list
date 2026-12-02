@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《巴菲特致股东的信》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">沃伦·巴菲特（Warren Buffett）著 · 劳伦斯·坎宁安（Lawrence A. Cunningham）编 · The Essays of Warren Buffett</div>
+      <h1>《巴菲特致股东的信》共读笔记</h1>
+      <p>全书核心：经由数十年致股东信的系统编排，完整呈现巴菲特与芒格关于公司治理、投资哲学、企业估值、会计真相与资本配置的商业圣经。勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 10 章</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书核心共 10 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-20-ch1">第 1 章：公司治理与所有者原则</a>
+        <a class="toc-link" href="#book-20-ch2">第 2 章：金融与投资哲学</a>
+        <a class="toc-link" href="#book-20-ch3">第 3 章：衍生品、垃圾债与杠杆警示</a>
+        <a class="toc-link" href="#book-20-ch4">第 4 章：普通股投资演进</a>
+        <a class="toc-link" href="#book-20-ch5">第 5 章：兼并与收购的成败教训</a>
+        <a class="toc-link" href="#book-20-ch6">第 6 章：透视盈余与所有者盈余</a>
+        <a class="toc-link" href="#book-20-ch7">第 7 章：经济商誉与通胀本质</a>
+        <a class="toc-link" href="#book-20-ch8">第 8 章：会计花招与期权费用</a>
+        <a class="toc-link" href="#book-20-ch9">第 9 章：资本配置黄金准则</a>
+        <a class="toc-link" href="#book-20-ch10">第 10 章：税收复利、文化与终极忠告</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-20-ch1" data-id="book-20-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch1" />
+          <label class="chapter-title" for="check-book-20-ch1">第 1 章：公司治理与所有者导向的商业原则（把股东当合伙人）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、开篇基石：伯克希尔的“所有者手册”</h3>
+          <p>
+            劳伦斯·坎宁安将《所有者相关业务原则》（Owner-Related Business Principles）放在全书最开篇，因为这是理解伯克希尔·哈撒韦一切决策的底层宪法。巴菲特明确宣告：尽管伯克希尔在法律形式上是一家上市公司，但<strong>他和查理·芒格始终以“合伙制”心态来经营它</strong>——他们把自己视为管理合伙人，而把每一位股东视为平等的商业合伙人，绝非随时可以收割或糊弄的“交易对手”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心原则：好公司治理的四大支柱</h3>
+          <ul>
+            <li><strong>利益深度绑定（吃自己做的饭）</strong>：巴菲特和芒格将个人净资产的 99% 以上长期锁定在伯克希尔股票中，不拿天价薪水、不发稀释股东的期权、也不通过内幕消息或关联交易谋利。他们与中小股东同坐一条船，盈亏完全同步。</li>
+            <li><strong>坦诚透明的沟通标准</strong>：巴菲特坚持“如果角色互换，我希望看到什么信息，我就向股东披露什么信息”。他在年报中从不粉饰太平，反而主动把犯下的重大错误（如收购德克斯特鞋业、误判纺织业务）放在最显眼的位置剖析。他认为：<strong>在公开场合欺骗他人的 CEO，很快就会在私下里欺骗自己。</strong></li>
+            <li><strong>反“机构强制力（Institutional Imperative）”</strong>：许多上市公司董事和高管并非缺乏智商，而是被一种盲从力量裹挟——习惯维持现状、热衷模仿同行做愚蠢扩张、把账上现金全部花掉以彰显权力。伯克希尔刻意挑选独立思考、自己真金白银买股票的董事，而不是拿高额津贴、只顾拍手叫好的“装饰性董事”。</li>
+            <li><strong>高管薪酬必须与真实业绩挂钩</strong>：巴菲特痛批华尔街流行的“靠大盘上涨就能躺赢的固定行权价期权”，以及“无论经营好坏都只升不降的棘轮式加薪”。合理的激励应当只奖励管理层<strong>可控范围内的真实价值创造</strong>，且必须考虑资本成本。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例：为什么巴菲特长期拒绝拆股？</h3>
+          <p>
+            当伯克希尔 A 股股价涨到几万美元甚至几十万美元时，华尔街不断游说巴菲特拆股以“提高流动性”。巴菲特坚决拒绝：<strong>你吸引什么样的股东，取决于你向市场传递什么信号。</strong>高股价和低换手率天然过滤掉了只想炒短线的投机客，留下了真正认同长期复利、把股票当企业所有权的合伙人型股东（直到后来为防止外部基金发行高费率仿制品，才推出 B 股并明确提醒“B 股并非买点信号”）。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “我们不会把公司当成自己的私人财产，而是把股东视为商业合伙人。在向股东汇报时，如果一家公司的 CEO 在公开场合误导别人，用不了多久他就会在私下里误导自己。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>先读管理层“怎么谈错误”</strong>：翻开一家上市公司的年报和致股东信，如果通篇都是报喜不报忧、把业绩下滑全甩锅给宏观环境，果断拉黑；敢于直面失误、数据透明的公司才值得托付。</li>
+            <li><strong>检查高管是否与股东同船</strong>：关注管理层持股比例、是否频繁在股价高位减持套现、以及股权激励的行权门槛是否过于宽松（“白送期权”往往意味着治理失灵）。</li>
+            <li><strong>用“买下整家公司”的视角买股票</strong>：即使你只买 100 股，也要把自己当成企业的小合伙人，而不是买一张明天要涨的彩票。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch2" data-id="book-20-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch2" />
+          <label class="chapter-title" for="check-book-20-ch2">第 2 章：金融与投资哲学（市场先生、能力圈、集中投资与打孔卡理论）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、本杰明·格雷厄姆的传世寓言：“市场先生（Mr. Market）”</h3>
+          <p>
+            巴菲特反复强调，整个投资界最有价值的思维模型就是导师格雷厄姆创造的“市场先生”：假设你与一位患有严重躁郁症的合伙人共同拥有一家企业。每天他都会热情地跑来给你报一个买断或卖出的价格——情绪亢奋时，他只看到光明未来，报出离谱的高价；情绪崩溃时，他觉得世界末日来临，报出贱到离谱的骨折价。
+          </p>
+          <p>
+            更妙的是，市场先生极其大度：你今天完全可以无视他，明天他照样会来报价。<strong>市场先生的存在是为你服务的，而不是来指导你的。</strong>如果你受他的情绪感染，在狂热时追高、在恐慌时割肉，你就彻底成了他的奴隶。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、痛批有效市场假说（EMH）与“波动率 = 风险”的谬论</h3>
+          <ul>
+            <li><strong>市场并非总是有效</strong>：学院派宣称价格永远精准反映价值、没人能持续跑赢市场。巴菲特幽默反讽：“我非常感激商学院教授们教这一套，他们越相信市场有效，价值投资者的机会就越多。”</li>
+            <li><strong>重新定义“风险”</strong>：现代金融学用股价波动率（Beta 值）衡量风险，在巴菲特看来荒谬至极。1973 年华盛顿邮报市值从 4 亿美元跌到 8000 万美元时，它的 Beta 值暴涨，学院派说它“风险变大了”；但巴菲特清楚这家公司的内在价值至少值 4 亿美元，<strong>以 2 折买下优质资产不仅没有变危险，反而变得无比安全</strong>。</li>
+            <li><strong>真正的风险是什么？</strong>是“在预期的持有期内，资本遭受永久性购买力损失的概率”，它取决于商业模式、负债率、买入价格以及你的认知深度，而不是股价上下跳动的幅度。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、能力圈、集中投资与“20 次打孔卡”</h3>
+          <ul>
+            <li><strong>能力圈（Circle of Competence）</strong>：能力圈的大小并不重要，<strong>清楚它的边界在哪里才生死攸关</strong>。巴菲特常说，投资不像跳高，跨越 7 英尺高的栏杆不会比跨越 1 英尺高的栏杆得到额外加分，他永远只寻找能轻松跨过去的“1 英尺栏杆”。</li>
+            <li><strong>等待“甜区”好球</strong>：棒球传奇击球手泰德·威廉姆斯会把好球区划分成 77 个格子，只挥打落入最擅长“甜区”的球。而投资比棒球更友好——<strong>在股市里没有“三振出局”</strong>，你可以站在本垒板前看着成百上千个看不懂的机会飞过去，直到出现极具把握的绝佳赔率再全力挥棒。</li>
+            <li><strong>集中投资 vs 过度分散</strong>：巴菲特直言“过度分散是对无知的保护”。如果你真正懂得评估企业，把资金集中在 5–10 家最优秀、最了解的企业上，远比买 50 只一知半解的股票更安全、收益更高。想象你一生只有一张<strong>只能打 20 个孔的投资卡片</strong>，每做一次决定就打掉一个孔，你自然会极度审慎，只在真正重大的机会上出手。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在别人贪婪时恐惧，在别人恐惧时贪婪。市场在短期内是一台投票机，但在长期内是一台称重机。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把股价大跌看成“超市打折”而非“风险变大”</strong>：前提是你买入的是质地优良的企业或宽基指数，而不是杠杆高企的垃圾资产。</li>
+            <li><strong>诚实画定自己的能力圈</strong>：看不懂商业模式、搞不清钱是怎么赚来的行业（哪怕涨得再火），一律放入“太难理解（Too Hard）”文件夹，绝不因为害怕踏空而硬买。</li>
+            <li><strong>用“打孔卡思维”克制手痒</strong>：强迫自己每年最多只做 1–2 次重大调仓或新增个股决策，把交易频率降下来，决策质量会直线上升。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch3" data-id="book-20-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch3" />
+          <label class="chapter-title" for="check-book-20-ch3">第 3 章：金融衍生品、垃圾债与杠杆警示</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典警世名言：衍生品是“大规模杀伤性金融武器”</h3>
+          <p>
+            早在 2002 年致股东信（2008 年次贷危机爆发前 6 年），巴菲特就以亲身踩雷的惨痛经历发出严厉警告：伯克希尔 1998 年收购通用再保险（General Re）时，接手了其旗下庞大而复杂的衍生品账簿。尽管账面看似盈利、有顶级精算师与模型保驾护航，但巴菲特花了整整 4 年、蒙受超过 4 亿美元巨亏才勉强清理完毕。他深刻意识到：<strong>衍生品就是潜伏在金融体系里的“定时炸弹”与“大规模杀伤性金融武器”。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、为什么衍生品、垃圾债与高杠杆极其致命？</h3>
+          <ul>
+            <li><strong>“按模型估值（Mark-to-Model）”演变成“按神话估值（Mark-to-Myth）”</strong>：许多长期复杂的衍生品没有公开市场报价，交易员可以自己写数学模型估算未来 20 年的利润，并当场计入当年财报、领走巨额奖金。至于 10 年后会不会爆雷，早已离职的交易员根本不在乎。</li>
+            <li><strong>连锁传染与“雏菊链（Daisy Chain）”风险</strong>：衍生品将各大金融机构高度捆绑在一起，彼此互为交易对手。平时风平浪静，一旦发生极端黑天鹅，一家违约立刻引发全市场流动性枯竭与多米诺骨牌式崩塌（2008 年雷曼兄弟与 AIG 的崩盘完美印证了巴菲特的预言）。</li>
+            <li><strong>垃圾债的“杂草理论”</strong>：1980 年代华尔街吹捧高收益垃圾债（Junk Bonds），辩称“分散买一篮子垃圾债就能对冲违约风险”。巴菲特辛辣回击：这就好比把一桶又一桶的杂草种子撒进院子，却指望长出玫瑰花。当经济衰退来临时，高息债务企业的违约是高度同向爆发的，分散根本救不了命。</li>
+            <li><strong>杠杆是聪明人破产的唯一捷径</strong>：巴菲特常说，如果一个聪明人破产了，通常只有三个原因——<strong>酒、女人和杠杆（Liquor, Ladies, and Leverage）</strong>。哪怕你的投资胜率高达 99%，只要在杠杆下遇到那 1% 的极端冲击，乘以零的结果永远是零。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、伯克希尔的铁律：永远保持堡垒般的资产负债表</h3>
+          <p>
+            伯克希尔账上常年保留数百亿美元现金及短期国债，极少使用财务杠杆。有人批评这“降低了资金使用效率”，但巴菲特宁可平时少赚一点蝇头小利，也要确保<strong>在任何百年一遇的金融海啸中，伯克希尔不仅绝不会倒下，还能作为“最后贷款人”以极优厚的条件抄底优质资产</strong>（如 2008 年危机期间注资高盛与通用电气）。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “衍生品是金融世界里的大规模杀伤性武器，它们潜伏着虽然目前尚未爆发、但终究极其致命的危险。记住：如果用你拥有且需要的东西，去冒险换取你没有也不需要的东西，这简直是疯了。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>坚决远离看不懂的复杂结构化产品</strong>：雪球产品、高杠杆期权、场外衍生品、不透明的高息私募债——凡是合同厚到普通人看不懂收益与风险来源的金融产品，一律不碰。</li>
+            <li><strong>永不加杠杆炒股</strong>：融资融券、配资、消费贷/经营贷入市，会瞬间把“时间的朋友”变成“时间的敌人”。没有杠杆，暴跌只是浮亏；有了杠杆，暴跌就是出局。</li>
+            <li><strong>为家庭资产保留“反脆弱现金垫”</strong>：平时看似吃灰的稳健现金和低风险国债，是你穿越熊市、不在底部被迫割肉的最大底气。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch4" data-id="book-20-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch4" />
+          <label class="chapter-title" for="check-book-20-ch4">第 4 章：普通股投资演进（从“烟蒂股”到“以合理价格买入伟大企业”——喜诗糖果与可口可乐）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、投资范式的伟大跃迁：查理·芒格如何重塑了巴菲特？</h3>
+          <p>
+            早年的巴菲特严格遵循格雷厄姆的<strong>“捡烟蒂（Cigar-Butt Investing）”策略</strong>：在街上捡起别人扔掉、湿漉漉的雪茄烟蒂，虽然恶心，但免费抽最后一口总是赚的——即以远低于清算价值的超低价买入平庸甚至垂死的公司（例如早年的伯克希尔纺织厂）。
+          </p>
+          <p>
+            但很快巴菲特付出了惨痛代价：纺织厂虽然买得极便宜，却像一个不断吞噬现金的无底洞，无论投入多少钱更新设备，都只能换来微薄利润。在查理·芒格的不断点醒下，巴菲特完成了人生最重要的一次认知升级：<strong>时间是优秀企业的朋友，却是平庸企业的敌人。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、两大里程碑案例：喜诗糖果与可口可乐</h3>
+          <ul>
+            <li><strong>喜诗糖果（See's Candies，1972 年）——觉醒之战</strong>：
+              <ul>
+                <li>当时喜诗糖果净有形资产仅 800 万美元，年税前利润约 400 万美元，卖家开价 2500 万美元（超过 3 倍市净率）。按传统“烟蒂”标准贵得离谱，巴菲特差点放弃，但在芒格力劝下咬牙买下。</li>
+                <li>结果惊为天人：喜诗糖果拥有极强的品牌护城河与提价权，且<strong>几乎不需要追加资本开支</strong>就能持续增长。在随后的几十年里，它仅追加了约 4000 万美元投入，却源源不断为伯克希尔贡献了超过 <strong>20 亿美元</strong>的税前现金利润！</li>
+              </ul>
+            </li>
+            <li><strong>可口可乐（Coca-Cola，1988 年）——封神之战</strong>：
+              <ul>
+                <li>1987 年股灾后，巴菲特重仓投入约 13 亿美元买下可口可乐约 7%–9% 的股份（当时市盈率约 15 倍，并不算“烟蒂价”）。</li>
+                <li>他看中的不是账面厂房，而是全球消费者心智中无可替代的品牌特许经营权（Economic Franchise）、极高的资本回报率（ROE）和全球化扩张空间。这笔投资几十年一股未卖，如今仅每年分红就高达 7 亿美元以上，市值增值超过 20 倍。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、什么是巴菲特眼中的“经济护城河（Economic Moat）”？</h3>
+          <ul>
+            <li><strong>护城河决定长期胜率</strong>：资本市场极其残酷，高回报的“城堡”必然招来无数竞争对手进攻。真正伟大的企业四周必须有一条又宽又深、且每年还在不断加宽的护城河。</li>
+            <li><strong>护城河的典型来源</strong>：极强的消费者心智与定价权（如喜诗糖果、可口可乐、苹果）、难以复制的成本优势（如 GEICO 直销车险、Costco）、网络效应与高转换成本。</li>
+            <li><strong>远离“好管理层遇上坏行业”的陷阱</strong>：巴菲特的经典名言——“当一个以精明著称的管理层遇到一个经济特性糟糕的行业（如航空业、纺织业），最终保持名声完好无损的往往是那个行业。”</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “以合理的价格买入一家伟大的企业，远胜于以便宜的价格买入一家平庸的企业。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>警惕“低市盈率/破净”的价值陷阱</strong>：有些股票看起来 PE 只有 5 倍、PB 跌破 0.5，不是市场错了，而是它的商业模式正在被时代淘汰。便宜本身不是买入理由，持续赚钱的能力才是。</li>
+            <li><strong>学会观察身边的“提价权”</strong>：一家公司如果稍微涨价 5%–10%，消费者依然愿意买单且不流失客户，往往意味着它拥有真正的品牌或产品护城河。</li>
+            <li><strong>买到真正的好公司，别因为赚了 30% 就急着卖掉</strong>：伟大企业靠时间复利释放价值，频繁做波段往往会让你丢掉最肥美的主升浪。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch5" data-id="book-20-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch5" />
+          <label class="chapter-title" for="check-book-20-ch5">第 5 章：兼并与收购的成败教训（避免盲目扩张与股权稀释）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、并购市场的残酷真相：“青蛙王子”综合征</h3>
+          <p>
+            华尔街极度热爱并购（M&amp;A），因为每完成一笔巨额并购，投行、律师和顾问都能赚取天价佣金。但巴菲特用童话揭穿了大多数并购失败的本质：许多充满自信的 CEO 觉得自己是童话里的公主，只要高价“亲吻”一家平庸的公司（癞蛤蟆），就能靠自己的管理魔法把它变成英俊的王子。
+          </p>
+          <p>
+            现实却是：<strong>无数高价亲吻过后，股东手里只剩下了一大堆癞蛤蟆。</strong>巴菲特和芒格的策略恰恰相反——他们绝不花高价去改造癞蛤蟆，而是耐心等待以合理价格直接买下本来就是王子的企业。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、并购毁灭股东价值的三大元凶</h3>
+          <ul>
+            <li><strong>盲目追求规模与虚荣心</strong>：CEO 扩大公司规模后，社会地位更高、薪酬对标组更高、媒体曝光度更高，哪怕这笔并购把原有股东的每股内在价值狠狠稀释了，管理层依然乐此不疲。</li>
+            <li><strong>迷信“协同效应（Synergy）”的画饼</strong>：投行 PPT 里永远写着“1 + 1 = 3”的成本节约与收入协同，但现实中跨文化整合阻力重重、核心人才流失，结果往往是“1 + 1 = 1.5”。</li>
+            <li><strong>用高估还是低估的股票去换股？——巴菲特一生最惨痛的教训（德克斯特鞋业）</strong>：
+              <ul>
+                <li>1993 年，巴菲特以 4.33 亿美元收购德克斯特鞋业（Dexter Shoe）。更致命的是，他没有付现金，而是<strong>增发了 25,203 股伯克希尔股票</strong>（占当时总股本的 1.6%）去换股。</li>
+                <li>不久后，海外廉价鞋冲击彻底摧毁了德克斯特的护城河，它的价值归零。巴菲特痛心疾首地算了一笔账：如果当年付的是现金，最多亏 4.33 亿美元；但因为交出了 1.6% 极其珍贵的伯克希尔股权，按后来市值计算，<strong>这笔并购让伯克希尔股东损失了超过 100 亿美元！</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、伯克希尔的并购清单：只买“自带优秀管理层的伟大生意”</h3>
+          <ul>
+            <li><strong>绝不搞敌意收购</strong>：只买卖家真心愿意把“毕生心血”托付给伯克希尔的企业，确保原创始人和管理层继续留任，保持原有企业文化与自主权。</li>
+            <li><strong>严苛的财务与护城河标准</strong>：持续盈利能力（不看未来预测，只看历史实绩）、极少或无负债条件下的高净资产收益率、简单易懂的商业模式、以及明确报价（不参与竞价拍卖）。</li>
+            <li><strong>绝不轻易交出自家优质股权</strong>：只有当你换回来的企业每股内在价值<strong>高于</strong>你交出的自家股票价值时，换股收购才合理——现实中这种情况少之又少。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在并购交易中，我从未见过哪位投资银行家向 CEO 建议‘别买，太贵了’。你永远不要问理发师你需不需要理发。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>警惕爱搞“跨界并购”的上市公司</strong>：一家主业增长乏力、动辄高溢价跨界收购热门概念（如当年扎堆买游戏、光伏、AI 壳公司）的企业，往往是商誉暴雷和业绩变脸的高危重灾区。</li>
+            <li><strong>看懂“增发换股”背后的稀释代价</strong>：不要只看公司收购后总营收和总利润涨了多少，要算清楚<strong>每股收益（EPS）和每股内在价值</strong>是被增厚了还是被稀释了。</li>
+            <li><strong>识别利益冲突，独立判断</strong>：面对券商研报、理财经理或网红博主的热情推荐，时刻记住“不要问理发师需不需要理发”，先搞清楚对方的佣金和利益来自哪里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch6" data-id="book-20-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch6" />
+          <label class="chapter-title" for="check-book-20-ch6">第 6 章：估值与会计（上）：透视盈余与所有者盈余（Owner Earnings）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、估值的终极定义：伊索寓言里的“一鸟在手，二鸟在林”</h3>
+          <p>
+            早在 2600 年前，伊索就写下了投资估值的唯一公式：“一鸟在手，胜过二鸟在林。”巴菲特指出，无论你评估农场、公寓、债券还是股票，<strong>任何金融资产的内在价值，都等于它从现在到生命终结所能产生的全部现金流，按合适利率折现到今天的现值</strong>。
+          </p>
+          <p>
+            你只需要回答三个问题：树林里到底有几只鸟（未来能赚多少现金）？什么时候能飞出来（现金流的时间分布）？无风险利率是多少（折现率）？看似简单，却直接戳穿了所有只看短期市盈率或炒作题材的虚妄。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心工具 1：所有者盈余（Owner Earnings）——揭穿“伪现金流”</h3>
+          <ul>
+            <li><strong>为什么传统会计净利润（GAAP Net Income）和 EBITDA 常常失真？</strong>华尔街极度热衷用 <code>EBITDA</code>（息税折旧摊销前利润）给公司估值，巴菲特对此极度不屑：“难道折旧是牙仙女（Tooth Fairy）替公司付的资本开支吗？”机器设备终会老化淘汰，必须不断掏真金白银更新换代。</li>
+            <li><strong>巴菲特独创的“所有者盈余”公式（1986 年致股东信）</strong>：
+              <ul>
+                <li><code>所有者盈余 = 报告净利润 + 折旧、折耗、摊销及其他非现金费用 − 企业为维持长期竞争地位和现有业务规模所需的年均资本开支（Maintenance CapEx） − 必要的营运资本增加额</code>。</li>
+              </ul>
+            </li>
+            <li><strong>深刻洞见</strong>：一家钢铁厂或航空公司账面利润看似不错，但为了不掉队，每年必须把赚来的几乎全部利润重新砸进买新设备、新飞机里，股东一分真金白银也拿不走——它的所有者盈余远低于会计净利润。相反，像喜诗糖果这类轻资产好生意，资本开支极低，所有者盈余几乎等于甚至高于净利润。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、核心工具 2：透视盈余（Look-Through Earnings）</h3>
+          <ul>
+            <li><strong>会计准则的盲区</strong>：当伯克希尔持有可口可乐、美国运通等公司不到 20% 的股权时，按照通用会计准则，伯克希尔利润表上<strong>只能计入收到的股息分红</strong>，而被投资企业留存下来用于再投资和回购的巨额未分配利润完全看不见！</li>
+            <li><strong>透视盈余的威力</strong>：巴菲特发明了“透视盈余”概念——<code>透视盈余 = 控股子公司营业利润 + 按持股比例享有的被投资公司全部净利润（无论是否分红） − 未来分配这些利润可能产生的递延税负</code>。</li>
+            <li><strong>价值重估</strong>：只要被投资企业（如可口可乐、苹果）能把留存利润以极高回报率再投资或回购注销股份，哪怕它一分钱股息不发，这笔看不见的留存利润照样在实实在在地为伯克希尔创造巨额价值。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “内在价值是一个极其重要的概念，它为评估投资和企业的相对吸引力提供了唯一的逻辑手段。宁要模糊的正确，也不要精确的错误。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看财报必查“自由现金流”</strong>：别只盯着利润表的净利润！对照现金流量表，看看 <code>经营活动现金流净额 − 购建固定资产/无形资产支付的现金</code>（即近似所有者盈余），如果一家公司连续多年净利润漂亮但自由现金流长期为负，高度警惕“纸面富贵”。</li>
+            <li><strong>警惕把 EBITDA 当核心指标的宣传</strong>：凡是刻意淡化折旧和巨额资本开支、只强调“息税折旧摊销前利润”的重资产公司，通常是在掩盖极低的真实资本回报。</li>
+            <li><strong>用“模糊的正确”留出安全边际</strong>：不要沉迷于把 Excel 折现模型精确到小数点后两位；真正的好机会不需要复杂计算器，一眼就能看出它的价格远低于内在价值。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch7" data-id="book-20-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch7" />
+          <label class="chapter-title" for="check-book-20-ch7">第 7 章：估值与会计（下）：经济商誉 vs 会计商誉与通胀下的商业本质</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典一课：经济商誉（Economic Goodwill） vs 会计商誉（Accounting Goodwill）</h3>
+          <p>
+            在 1983 年致股东信的著名附录中，巴菲特以喜诗糖果为例，彻底厘清了财务界最容易混淆的概念。当年伯克希尔花 2500 万美元买下净有形资产仅 800 万美元的喜诗糖果，多付的 1700 万美元在资产负债表上被记为<strong>“会计商誉”</strong>。
+          </p>
+          <p>
+            当时的会计准则要求在 40 年内把这 1700 万美元逐年摊销扣减利润，仿佛这份商誉正在像旧机器一样逐年贬值。但现实恰恰相反：喜诗糖果的品牌价值和盈利能力不仅没有贬值，反而随着通胀和口碑积累<strong>呈数十倍暴涨</strong>——这种能够让企业用极少有形资产赚取远超市场平均回报率的无形力量，才是真正的<strong>“经济商誉”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、通货膨胀的照妖镜：为什么通胀会摧毁重资产企业？</h3>
+          <ul>
+            <li><strong>残酷的对比实验</strong>：假设有两家同样年赚 200 万美元的企业——<strong>轻资产的喜诗糖果</strong>（需要 800 万净有形资产，ROTA 25%）和<strong>重资产的普通制造厂</strong>（需要 1800 万净有形资产，ROTA 11%）。</li>
+            <li><strong>当物价翻倍（100% 通胀）时，奇迹与灾难同时发生</strong>：
+              <ul>
+                <li>为了维持原来的销量，两家公司的名义利润和所需的营运/设备重置成本都会同步翻倍。</li>
+                <li><strong>重资产制造厂</strong>需要额外再掏出 <strong>1800 万美元</strong>真金白银去填补存货涨价和昂贵的新设备，账面名义利润翻倍其实全是“通胀幻觉”，股东不仅没变富，甚至可能被抽干现金流。</li>
+                <li><strong>喜诗糖果</strong>只需多投入 <strong>800 万美元</strong>，就能轻松把名义利润翻倍到 400 万美元，省下来的巨额现金可以继续分红或收购其他好生意。</li>
+              </ul>
+            </li>
+            <li><strong>通胀的本质是“隐形财富税”</strong>：在通胀环境下，<strong>越不需要持续追加有形资本、且拥有提价权的企业，经济商誉越值钱</strong>；而靠堆砌巨额厂房设备赚钱的重资产企业，往往沦为通胀的牺牲品。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、警惕“伪商誉”：高溢价并购留下的财务地雷</h3>
+          <p>
+            并非资产负债表上挂着“商誉”的公司都有经济商誉！恰恰相反，如果一家平庸公司靠借钱高溢价盲目并购，账上趴着几十亿会计商誉，但被收购标的根本没有超额盈利能力，一旦业绩不达标，就会爆发毁灭性的<strong>商誉大额减值（Goodwill Impairment）</strong>，瞬间吞噬公司多年利润。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在通货膨胀时期，拥有强大经济商誉（高资本回报率、低有形资产需求、具备提价权）的企业是一份不断升值的礼物；而需要大量有形资产维持运转的企业，则会在通胀中不断失血。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学会用“净有形资产回报率（ROTA）”筛好生意</strong>：优先寻找那些不需要不断借债建厂、不需要巨额存货堆积，却能持续产生高额自由现金流的轻资产优质企业。</li>
+            <li><strong>区分“真护城河”与“账面商誉雷”</strong>：看到资产负债表里“商誉占净资产比例过高（如超过 30%）”的公司，务必深挖并购标的的真实盈利能力，防止踩中商誉减值大雷。</li>
+            <li><strong>对抗长期通胀的最佳武器是优质股权</strong>：长期来看，现金和固定收益债券会被通胀慢慢侵蚀购买力，而具备定价权和轻资产特质的优秀企业股权，才是最可靠的抗通胀资产。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch8" data-id="book-20-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch8" />
+          <label class="chapter-title" for="check-book-20-ch8">第 8 章：会计花招、期权激励费用与识别不诚实财报</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、巴菲特与华尔街的经典论战：股票期权难道不是费用吗？</h3>
+          <p>
+            1990 年代末至 2000 年代初，美国科技界与华尔街大肆向高管发放巨额股票期权（Stock Options），却在利润表里<strong>完全不计入成本费用</strong>，制造出虚假繁荣的“高增长利润”。面对整个商界的利益游说，巴菲特拍案而起，抛出了震动金融史的灵魂三问：
+          </p>
+          <ul>
+            <li>1. <strong>如果股票期权不是薪酬，那它是什么？</strong></li>
+            <li>2. <strong>如果薪酬不是费用，那它又是什么？</strong></li>
+            <li>3. <strong>如果费用不应该计入利润表，那它究竟该放到哪里去？</strong></li>
+          </ul>
+          <p>
+            如今虽然会计准则已强制要求将股权激励计入费用，但许多科技公司依然在财报新闻稿里大推剔除了股权激励费用的 <code>Non-GAAP</code>（非通用会计准则）利润——巴菲特提醒我们，这种自欺欺人的把戏从未消失。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、上市公司最常见的四大财报修饰花招</h3>
+          <ul>
+            <li><strong>1. 滥用“一次性重组费用（Big Bath）”</strong>：把正常的经营亏损和资产减值打包成“一次性非经常性损益”，并呼吁投资者只看“调整后核心利润”。可笑的是，有些公司几乎每隔两年就来一次“一次性大洗澡”。</li>
+            <li><strong>2. 养老金与精算假设造假</strong>：在牛市顶峰故意把企业养老金投资的预期年化收益率设得极高（如 9%–10%），从而人为减少当期养老金计提费用、凭空变出巨额账面利润；等到熊市来临，留给股东一个巨大的资金黑洞。</li>
+            <li><strong>3. 迎合华尔街“季度盈利指引（Earnings Guidance）”</strong>：巴菲特坚决反对公司每个季度给出精确的 EPS 业绩预测。一旦 CEO 公开承诺“本季度每股赚 1.05 美元”，当实际只赚到 1.02 美元时，为了不让股价暴跌，管理层就会被逼着提前确认收入、推迟费用甚至造假——<strong>短期数字达标了，长期商业伦理却毁了。</strong></li>
+            <li><strong>4. “厨房里从来不止一只蟑螂”</strong>：一旦你发现一家公司在会计处理上存在故意打擦边球、隐藏负债或粉饰利润的行为，千万不要以为这只是偶发小错——在公司治理的世界里，发现一只蟑螂，墙缝里通常已经爬满了一窝。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “会计是商业世界的语言。如果管理层在公开的财务数字上都要动歪脑筋糊弄你，那你在看不到他们的地方，他们只会做得更过分。记住：厨房里从来不会只有一只蟑螂。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>对比 GAAP 与 Non-GAAP（扣非与归母）的巨大落差</strong>：如果一家公司长期存在巨额股权激励费用或频繁的“一次性减值”，请直接按真实扣减后的保守利润来估值，绝不轻信“剔除一切坏消息后的调整利润”。</li>
+            <li><strong>远离过分痴迷“精准达标”和“市值管理”的公司</strong>：真正伟大的企业利润会有自然波动；那些连续十几个季度净利润增速像尺子画出来一样精准踩线的公司，反而最容易暗藏财务调节。</li>
+            <li><strong>财报脚注比正文更藏真相</strong>：重点扫一眼审计意见（必须无保留意见）、关联交易、应收账款与存货异常飙升以及表外担保承诺，遇到看不懂且解释含糊的直接一票否决。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch9" data-id="book-20-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch9" />
+          <label class="chapter-title" for="check-book-20-ch9">第 9 章：资本配置艺术：留存收益、分红与股票回购的黄金准则</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、CEO 最重要却最被忽视的职责：资本配置（Capital Allocation）</h3>
+          <p>
+            巴菲特指出一个惊人的商业盲区：绝大多数公司 CEO 是靠做销售、做研发、做生产或搞财务一路晋升上来的，但当他们坐上最高位置后，<strong>面临的最核心任务却是完全陌生的“资本配置”</strong>——公司每年赚来的真金白银，到底应该留下来再投资、去并购、发股息，还是回购股票？
+          </p>
+          <p>
+            一家净资产收益率 10% 的公司，十年间留存的利润就会超过它原有的全部净资产。如果 CEO 不懂资本配置，哪怕产品做得再好，十年下来也能把股东辛辛苦苦赚来的钱挥霍一空。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心准则 1：留存收益的“一美元测试（One-Dollar Premise）”</h3>
+          <ul>
+            <li><strong>黄金标尺</strong>：企业到底该不该把利润留下来（不分红）？巴菲特提出极其清晰的标准——<strong>每留存 1 美元的未分配利润，在未来必须能为股东创造至少超过 1 美元的长期市场价值</strong>。</li>
+            <li><strong>背后的逻辑</strong>：如果一家企业拥有高回报的再投资渠道（每留存 1 美元能按 15%–20% 复利滚雪球，创造 2–3 美元市值），它就应该一分不发、全力留存（这正是伯克希尔 60 年几乎不分红却股价涨了几万倍的秘密）。</li>
+            <li><strong>反面情况</strong>：如果主业已经饱和、留存下来的钱只能投向回报率惨淡的烂项目或烂并购（每留存 1 美元只变成 0.6 美元市值），那管理层强行把钱留在账上就是在<strong>系统性摧毁股东财富</strong>，必须立刻把钱通过分红或合理回购还给股东。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、核心准则 2：股票回购（Share Repurchase）的双刃剑</h3>
+          <ul>
+            <li><strong>什么时候回购是“天赐良机”？</strong>当且仅当满足两个条件时：第一，公司账上已有充足现金满足正常运营与安全缓冲；第二，<strong>公司当前股价显著低于保守估算的内在价值</strong>。此时用 7 毛钱买回价值 1 块钱的自家股票并注销，相当于让留下来的老股东不花一分钱就扩大了在优秀企业里的持股比例。</li>
+            <li><strong>什么时候回购是“愚蠢的败家行为”？</strong>当公司股价严重高估时，管理层为了托举股价、或者为了对冲高管行权带来的股权稀释，盲目花 1.5 元去买价值 1 元的股票——这纯粹是在用老股东的钱补贴离场者！</li>
+            <li><strong>伯克希尔的示范</strong>：巴菲特不仅在伯克希尔自身低估时果断巨额回购，也极度赞赏苹果、华盛顿邮报、可口可乐等被投企业在股价低估时持续回购，让伯克希尔的持股比例在“躺着不动”的情况下连年攀升。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “以低于内在价值的价格回购自家股票，是提升持续持股股东价值最确定、最可靠的方式；而以高于内在价值的价格回购，则是对股东财富的直接毁灭。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>不要盲目迷信“高股息”或“从不分红”</strong>：成熟期缺乏高回报扩张机会的公司（如公用事业、部分消费龙头），高分红+合理回购是良心表现；成长期高 ROE 的优质企业，把钱留下来高效复利反而比早早分红缴税更划算。</li>
+            <li><strong>观察公司回购的“时机”与“用途”</strong>：真正对股东负责的公司是在熊市股价低迷时大方回购并<strong>注销股份</strong>；那些牛市高位追着回购、转手又拿去给高管发廉价股权激励的，属于伪回购。</li>
+            <li><strong>把“资本配置能力”纳入选股核心清单</strong>：回看公司过去 5–10 年赚来的钱去了哪里——是变成了持续增长的每股自由现金流与分红，还是变成了堆满仓库的存货、巨额商誉减值和低效扩张？历史记录不会说谎。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-20-ch10" data-id="book-20-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-20-ch10" />
+          <label class="chapter-title" for="check-book-20-ch10">第 10 章：税收复利效应、伯克希尔企业文化与给普通投资者的终极忠告（指数基金推荐）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、被严重低估的复利加速器：延迟纳税与低换手率</h3>
+          <p>
+            巴菲特用一道简单的数学题揭示了“长期持有”在税收上的巨大复利优势：假设你找到一个每年稳赚 20% 的投资机会，持续 20 年。如果每年买卖一次、每次盈利缴纳 34% 的资本利得税，20 年后你的 1 美元会变成约 <strong>13 美元</strong>；但如果你买下一家能以同样年化 20% 复利成长的伟大企业，<strong>20 年一股不卖</strong>，只在第 20 年末卖出一次性缴税，你的 1 美元最终会变成约 <strong>25.5 美元</strong>——几乎是前者的两倍！
+          </p>
+          <p>
+            这就是<strong>“延迟纳税的免息杠杆”</strong>：只要你不卖出，原本要交给税务局的钱就继续留在你的投资组合里替你钱生钱。再加上频繁交易产生的佣金、印花税和买卖价差，<strong>摩擦成本是普通投资者复利的最大隐形杀手</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、伯克希尔的终极护城河：信任、分权与长期主义文化</h3>
+          <ul>
+            <li><strong>极致的信任与去中心化</strong>：伯克希尔旗下拥有数十家庞大子公司、近 40 万名员工，但奥马哈总部却只有二十几个人。巴菲特从不对优秀子公司经理指手画脚，而是给予极度信任与放权——因为只有这样，真正热爱事业的顶级企业家才会愿意把公司卖给伯克希尔并继续拼命工作。</li>
+            <li><strong>声誉至上的底线</strong>：1991 年所罗门兄弟爆发国债竞标丑闻时，巴菲特临危受命出任临时董事长，对全体员工说出了那句载入商学院教材的铁律：“<strong>如果你们让公司赔钱，我会谅解；但如果你们让公司损失哪怕一丝一毫的声誉，我会毫不留情。</strong>”</li>
+            <li><strong>选对同行者</strong>：巴菲特和芒格晚年反复感叹，伯克希尔之所以能走过半个多世纪依然基业长青，本质上是因为他们只与自己喜欢、信任并钦佩的人合作。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、巴菲特给普通投资者的终极忠告与“十年百万美元赌约”</h3>
+          <ul>
+            <li><strong>遗嘱里的 90/10 配置方案（2013 年致股东信）</strong>：巴菲特公开了自己给妻子设立的信托遗嘱建议——<strong>把 90% 的资金投入极低费率的标普 500 指数基金（特别点名先锋领航 Vanguard），剩下 10% 投入短期美国国债</strong>。他断言，这套极其简单的方案，长期收益将轻松击败绝大多数收取高额管理费的专业对冲基金和基金经理。</li>
+            <li><strong>轰动华尔街的“十年赌约”（2008–2017）</strong>：巴菲特公开拿出 100 万美元（最终捐赠给慈善机构），向全华尔街下战书：任意挑选一组顶级对冲基金组合（FOF），看十年后能否跑赢一只朴实无华的标普 500 指数基金。结果 10 年期满，<strong>标普 500 指数基金累计回报高达 125.8%（年化约 8.5%），而对手精选的 5 只对冲基金母基金平均回报仅 36.3%（年化约 2.96%）</strong>——高昂的“2% 管理费 + 20% 业绩提成”彻底吃掉了投资者的复利。</li>
+            <li><strong>为什么“不懂行的人”反而能靠指数打败专家？</strong>巴菲特说：“通过定期定投低成本指数基金，一个什么都不懂的业余投资者，实际上能够战胜绝大多数专业投资专家。”</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “华尔街靠你频繁交易赚钱，而你靠保持不动赚钱。对于绝大多数非专业投资者而言，最好的方式就是定期买入低成本的宽基指数基金，不要试图挑时机，也不要听信高收费的‘帮手’。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“低费率宽基指数基金”作为核心压舱石</strong>：如果你没有每天花几小时深度研究财报和商业模式的能力与兴趣，直接执行巴菲特的“定投低成本宽基指数 + 短期国债/现金缓冲”策略，就已经赢过了 90% 的市场参与者。</li>
+            <li><strong>严控交易频率与费率成本</strong>：买基金先看管理费与托管费，买个股尽量拉长持有周期，减少无意义的追涨杀跌，把每一分本该流失的摩擦成本留给复利。</li>
+            <li><strong>投资是一场贯穿一生的品格修炼</strong>：读完《巴菲特致股东的信》你会发现，伟大的投资最终拼的不是智商和内幕，而是理性、诚实、耐心、独立思考，以及在众人癫狂时依然守住常识的定力。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书核心已收录（第 1–10 章，共 10 章） · 《巴菲特致股东的信》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 章`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

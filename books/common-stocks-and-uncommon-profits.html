@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《怎样选择成长股》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">菲利普·费雪（Philip A. Fisher） · Common Stocks and Uncommon Profits</div>
+      <h1>《怎样选择成长股》共读笔记</h1>
+      <p>成长股投资开山之作，沃伦·巴菲特自称“我是 85% 的格雷厄姆 + 15% 的费雪”。核心：通过“闲聊法”与 15 条定性标准找到少数真正卓越的成长型企业，在合理时机重仓买入并几乎永远持有。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 12 节</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书 11 章 + 保守投资者核心，共 12 节）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-13-ch1">第 1 章：过去留给我们的线索</a>
+        <a class="toc-link" href="#book-13-ch2">第 2 章：“闲聊法”的用处</a>
+        <a class="toc-link" href="#book-13-ch3">第 3 章：寻找优良普通股的 15 个要点（上）</a>
+        <a class="toc-link" href="#book-13-ch4">第 4 章：寻找优良普通股的 15 个要点（下）</a>
+        <a class="toc-link" href="#book-13-ch5">第 5 章：什么时候买</a>
+        <a class="toc-link" href="#book-13-ch6">第 6 章：什么时候卖（及不要卖）</a>
+        <a class="toc-link" href="#book-13-ch7">第 7 章：股利的喧嚣</a>
+        <a class="toc-link" href="#book-13-ch8">第 8 章：投资者的五个不要</a>
+        <a class="toc-link" href="#book-13-ch9">第 9 章：投资者的另外五个不要</a>
+        <a class="toc-link" href="#book-13-ch10">第 10 章：如何找到成长股</a>
+        <a class="toc-link" href="#book-13-ch11">第 11 章：总结与展望</a>
+        <a class="toc-link" href="#book-13-ch12">第 12 章：保守型投资者的四大维度</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <article class="chapter-card" id="book-13-ch1" data-id="book-13-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch1" />
+          <label class="chapter-title" for="check-book-13-ch1">第 1 章：过去留给我们的线索（Clues from the Past）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、时代背景：为什么旧式“周期投机法”正在失效？</h3>
+          <p>
+            在 1929 年大萧条之前，股市投资的主流做法是“抄底周期”：在经济萧条、股市崩盘时买入廉价股票，等到景气复苏、牛市来临后再卖出。
+            但费雪在 1958 年敏锐地指出，二战后的现代企业结构已经发生根本变化：<strong>现代企业不再只是依赖家族老板个人拍脑袋的小作坊，而是进化为拥有专业管理层、系统化研发实验室与全球营销网络的庞大组织。</strong>与此同时，各国政府也普遍倾向于通过财政与货币政策熨平极端萧条，同时带来长期温和的通货膨胀。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、两种致富路径的终极对比</h3>
+          <ul>
+            <li><strong>路径 A：赚景气循环的差价（低买高卖）</strong>：靠猜测宏观周期和大盘拐点，运气好每次赚 30%–50%，但容错率极低——只要猜错一次大周期，或者卖飞后踏空，长期复利就会大打折扣，而且还要反复缴纳资本利得税。</li>
+            <li><strong>路径 B：找到少数卓越成长股并长期持有</strong>：历史上真正创造几十倍、上百倍财富的人，绝不是靠频繁预测经济周期，而是<strong>在年轻时或早期阶段，识别出像杜邦（DuPont）、陶氏化学（Dow Chemical）、摩托罗拉（Motorola）这样具备持续创新与扩产能力的超级企业，然后稳稳持有十年甚至几十年</strong>。</li>
+            <li><strong>通胀的隐形惩罚</strong>：在长期通胀环境下，持有固定收益债券看似“稳健”，实际购买力却在悄悄缩水；只有能够随通胀提价、并靠技术与管理不断提升盈利能力的优秀普通股，才是普通人抵御通胀、实现财富跃升的最佳载体。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、费雪的底层哲学：从“看数字”走向“看生意本质”</h3>
+          <p>
+            与格雷厄姆侧重静态财务报表和“烟蒂股”清算价值不同，费雪强调：<strong>过去 5 年的财报只是后视镜，真正决定未来 10 年股价的，是企业持续创造新产品、拓展新市场与保持卓越管理的动态能力。</strong>企业越年轻、技术迭代越快，单纯看历史估值指标就越容易漏掉真正的大牛股。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在股市中赚取真正巨额财富的方法，从来不是靠猜测经济周期的起伏，而是找到那些年复一年持续成长、利润不断创新高的杰出公司，并长期持有它们。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>放弃频繁择时的执念</strong>：把原本花在猜测“下个月大盘涨跌、美联储何时降息”上的精力，转移到研究少数优秀企业的长期竞争力上。</li>
+            <li><strong>用 5–10 年的维度审视好公司</strong>：真正改变命运的收益来自“企业内在价值的复利增长”，而不是短期博弈出来的 20% 价差。</li>
+            <li><strong>正视长期通胀对现金与债券的侵蚀</strong>：在留足应急安全垫之后，家庭长期财富的核心配置应当锚定在具备持续盈利增长能力的优质股权资产上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch2" data-id="book-13-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch2" />
+          <label class="chapter-title" for="check-book-13-ch2">第 2 章：“闲聊法”的用处（What "Scuttlebutt" Can Do）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、什么是费雪独创的“闲聊法（Scuttlebutt）”？</h3>
+          <p>
+            单靠阅读上市公司年报、招股书和华尔街研报，你只能看到公司“想让你看到的一面”。费雪发现，商业世界里存在一张庞大的信息生态网——每一家公司的真实实力、产品口碑、管理漏洞与研发进度，在行业圈子里其实并不是秘密。
+            所谓<strong>“闲聊法”</strong>，就是通过向目标公司上下游与周边生态圈的不同利益相关者广泛请教、交叉印证，像拼图一样还原出一家企业最真实的竞争力全貌。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、应该找哪 5 类人“闲聊”？</h3>
+          <ul>
+            <li><strong>1. 竞争对手（最宝贵的信息源）</strong>：同行对竞争对手的优缺点最敏感。如果你拜访一家公司的 5 个竞争对手，他们虽然各有嫉妒和偏见，但如果<strong>所有竞争对手都无奈地承认某家公司在某个技术或渠道上“确实厉害、很难打败”</strong>，这就是极强的基本面信号。</li>
+            <li><strong>2. 供应商与下游客户</strong>：客户最清楚这家公司的产品质量稳不稳定、交货准不准时、售后服务好不好、提价时客户愿不愿意买单；供应商则清楚它的订单是否在真实增长、付款是否爽快诚信。</li>
+            <li><strong>3. 大学、政府及行业协会的研究专家</strong>：对于化工、电子、医药等研发驱动型行业，学术界和行业协会的专家能客观评价哪家公司的实验室真的在产出领先技术，哪家只是在吹牛。</li>
+            <li><strong>4. 前员工（需注意剔除情绪偏见）</strong>：离职员工往往敢讲真话，能揭露公司内部官僚主义、派系斗争或管理层短视等问题。但必须多方核实，避免被个别心怀怨恨的前员工误导。</li>
+            <li><strong>5. 最后才是拜访目标公司管理层</strong>：费雪强调，<strong>必须先做好外围“闲聊”功课，带着尖锐、具体的问题再去见管理层</strong>。如果你一无所知就去听管理层讲故事，很容易被漂亮的公关辞令牵着鼻子走。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么“闲聊法”在今天依然有效？</h3>
+          <p>
+            即便在信息高度发达的互联网时代，财报数据依然是滞后的，而且所有竞争者都能同时看到同样的财务指标。真正能形成认知差的，仍然是<strong>一线客户体验、渠道动销反馈、开发者社区评价、招聘与员工口碑（如 Glassdoor/脉脉等）以及供应链草根调研</strong>。普通投资者哪怕见不到 CEO，也完全可以通过“现代版闲聊法”验证一家公司。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “商业世界的‘闲聊网’效率高得惊人。只要你肯花时间向竞争对手、客户、供应商和行业专家多方请教，一家公司的真实强项与致命弱点几乎无所遁形。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>买股票前先做“消费者和同行调研”</strong>：研究一家消费、软件或硬件公司时，去翻真实用户的差评、问行业里工作的朋友、对比竞品体验，往往比盯着 K 线图有用十倍。</li>
+            <li><strong>坚持“交叉印证”原则</strong>：绝不轻信单一信源（无论是死忠粉还是黑粉），把客户、竞争对手、员工三方的说法拼在一起，寻找共同指向的事实。</li>
+            <li><strong>聚焦在你“聊得动”的能力圈内</strong>：如果你在某个行业工作，你天然拥有最好的“闲聊”人脉，优先从你和身边朋友最懂的行业入手研究。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch3" data-id="book-13-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch3" />
+          <label class="chapter-title" for="check-book-13-ch3">第 3 章：买什么——寻找优良普通股的 15 个要点（上：要点 1–7）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书皇冠：费雪 15 条选股标准的定性框架</h3>
+          <p>
+            费雪在书中提出了享誉全球的<strong>“寻找优良普通股的 15 个要点（The Fifteen Points）”</strong>。这 15 条几乎不涉及市盈率或市净率，而是彻底聚焦于企业的<strong>业务潜力、研发效率、销售能力、盈利质量与组织文化</strong>。前半部分（要点 1–7）主要考察“这门生意本身够不够好、能不能持续做大”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、要点 1–7 深度拆解</h3>
+          <ul>
+            <li><strong>要点 1：公司的产品或服务有没有充分的市场潜力，至少几年内销售额能大幅增长？</strong>
+              费雪将成长公司分为两类：“幸运且能干”（如早年的铝业巨头美铝 Alcoa、杜邦，搭上时代顺风车且管理出色）与“因能干而幸运”（如摩托罗拉从车载收音机一路切入双向通信、电视与半导体）。<strong>警惕只有“一次性暴增”的公司</strong>——比如靠单次风口卖完一批设备就没了下文，真正的成长股必须拥有多年延续的营收扩张跑道。</li>
+            <li><strong>要点 2：管理层是否有决心继续开发新产品或新工艺，以便在现有主力产品增长潜力耗尽时，进一步扩大销售？</strong>
+              任何单一产品都有生命周期。优秀公司不会躺在功劳簿上吃老本，而是提前围绕核心技术能力布局“第二、第三成长曲线”，并且新业务之间最好具备技术或渠道协同，而不是盲目跨界乱并购。</li>
+            <li><strong>要点 3：与公司规模相比，公司的研发努力有多大成效？</strong>
+              <strong>不能只看“研发费用占营收比例高不高”，更要看“研发投入产出比（ROI）”！</strong>费雪指出，很多公司花大钱养实验室却产出寥寥，关键在于研发部门是否与市场、销售、生产部门紧密协作，确保研究出来的东西既技术领先，又能低成本量产、卖得出去。</li>
+            <li><strong>要点 4：公司有没有高于平均水平的销售组织？</strong>
+              再伟大的产品，如果没有强大的商业化与销售网络，也无法变成利润。优秀销售组织的核心不是靠忽悠卖一次，而是<strong>持续教育客户、精准理解客户痛点并建立高复购率</strong>，同时在经济低迷期依然能抢占对手份额。</li>
+            <li><strong>要点 5：公司的利润率是否足够高？</strong>
+              高利润率是抵御经济衰退、通胀成本上升和价格战的最厚安全垫。在同行业中，利润率长期显著高于同行的公司，通常意味着更强的定价权、品牌壁垒或成本控制力。</li>
+            <li><strong>要点 6：公司做了什么来维持或提高利润率？</strong>
+              投资者不仅要看当下的高利润率，更要看<strong>未来能不能守住</strong>。靠不断涨价维持利润率极其危险（会吸引竞争者并激怒客户）；真正健康的公司是靠<strong>工艺革新、自动化升级、规模效应和精细化成本分析</strong>来持续压降成本、提升毛利与净利。</li>
+            <li><strong>要点 7：公司有没有出色的劳资关系与员工关系？</strong>
+              频发罢工、高离职率或士气低落的工厂，不仅会造成直接停工损失，更会摧毁产品质量与创新意愿。如果一家公司的员工真心觉得自己被公平对待、以在公司工作为荣、且愿意长期留任，这种软实力最终会转化为极强的生产效率与客户口碑。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “对一家真正想实现持续成长的公司而言，仅有高额的研发支出远远不够；真正值钱的，是将研发成果高效转化为畅销产品并持续守住高利润率的系统能力。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看财报时把“研发费用”和“新产品营收占比”对照着看</strong>：别被高研发投入的噱头迷惑，去查这家公司过去 3–5 年的研发到底转化出了哪些拳头产品。</li>
+            <li><strong>警惕“增收不增利”和“一次性风口股”</strong>：优先选择营收稳步扩张、且毛利率/净利率能长期维持在行业前列的企业。</li>
+            <li><strong>把“员工口碑”纳入基本面清单</strong>：一家连自己优秀员工都留不住、内部天天内耗的公司，很难在未来 10 年跑赢竞争对手。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch4" data-id="book-13-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch4" />
+          <label class="chapter-title" for="check-book-13-ch4">第 4 章：买什么——寻找优良普通股的 15 个要点（下：要点 8–15）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、后半部分聚焦：管理层深度、护城河与商业诚信</h3>
+          <p>
+            如果说要点 1–7 是在评估一家企业的“商业引擎”，那么要点 8–15 则是在严密体检它的<strong>“驾驶舱”与“底盘”</strong>——管理层是不是一言堂、成本核算准不准、护城河独不独特、会不会为了短期股价损害长期利益、以及对中小股东是否足够诚实可靠。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、要点 8–15 深度拆解</h3>
+          <ul>
+            <li><strong>要点 8：公司有没有出色的管理层关系（高管氛围）？</strong>
+              如果高管团队内斗严重、唯亲是用（家族裙带关系重于能力）、或者 CEO 刚愎自用听不进真话，优秀人才就会迅速流失。好公司的高管选拔基于能力而非资历或血缘，内部协同顺畅。</li>
+            <li><strong>要点 9：公司的管理层是否有足够深度（板凳深度）？</strong>
+              一家只靠一位天才创始人亲力亲为的公司，随着规模扩大终将撞上天花板；万一核心人物发生意外，公司就会陷入混乱。费雪极其看重<strong>充分授权与梯队培养</strong>——中高层能否独当一面、是否有合格接班人。</li>
+            <li><strong>要点 10：公司的成本分析和会计控制做得有多好？</strong>
+              如果连管理层自己都算不清“每条产品线、每个工序到底赚了多少钱、成本漏在了哪里”，就不可能做出正确的定价与扩产决策。精细化的内部财务与成本核算体系，是大型企业稳健扩张的神经系统。</li>
+            <li><strong>要点 11：在所处行业的独特领域里，公司是否具备显著优于竞争对手的特殊优势？</strong>
+              不同行业的核心胜负手完全不同：零售业看选址、供应链与存货周转；保险业看核保纪律与浮存金成本；科技制造业看专利壁垒与良率控制。用“闲聊法”找到该行业最关键的 1–2 个胜负手，检验目标公司是否处于领先地位。</li>
+            <li><strong>要点 12：公司对利润是着眼于短期，还是长期？</strong>
+              有些公司为了美化下一季度的财报数字，削减研发、压榨供应商、对客户斤斤计较；而真正伟大的公司愿意为了赢得长期客户信任、建立更稳固的渠道，主动放弃眼前的蝇头小利。<strong>长期投资者必须和长期主义的管理层站在一起。</strong></li>
+            <li><strong>要点 13：在可预见的未来，公司成长是否需要频繁增发股票，从而稀释现有股东的收益？</strong>
+              如果一家公司自身造血能力差（自由现金流弱）或借债空间已满，每次扩产都必须靠增发新股圈钱，那么即使公司总利润翻倍，分摊到你手里每股的收益也会被严重稀释。理想成长股应主要靠<strong>内生留存利润 + 适度低成本债务</strong>支撑扩张。</li>
+            <li><strong>要点 14：管理层是否只在顺境时滔滔不绝，遇到困难和挫折就三缄其口？</strong>
+              这是费雪最看重的试金石之一。再优秀的企业也难免遭遇研发延期、新工厂投产不顺或行业低谷。遇到坏消息时，<strong>敢于坦诚交代问题、分析原因并给出改进方案的管理层，才值得托付；一遇麻烦就遮遮掩掩、粉饰太平的公司，直接拉黑。</strong></li>
+            <li><strong>要点 15：公司管理层的诚信是否无可挑剔？</strong>
+              管理层掌握着公司的全部资源，如果他们品行不端——比如通过关联交易掏空公司、给自己发离谱的高薪或期权、利用内幕消息割股东韭菜——再好的商业模式最终也与小股东无关。<strong>诚信是一票否决项，哪怕前 14 条全满分，第 15 条不合格也绝对不能买！</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “无论一家公司在其他 14 个要点上得分有多高，只要管理层的诚信存在任何一丝污点，投资者就应该毫不犹豫地远离它。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>建立自己的“一票否决黑名单”</strong>：财务造假前科、频繁关联交易、大股东高位疯狂减持、遇到业绩下滑就甩锅外部环境的公司，直接排除，永不抱侥幸心理。</li>
+            <li><strong>把公司过去 5 年的年报“致股东信”连起来读</strong>：检验管理层当年许下的承诺有没有兑现，以及在业绩低谷年份他们是否足够坦诚。</li>
+            <li><strong>盯紧“总股本变化”与“自由现金流”</strong>：警惕那些年年喊高成长、却年年定向增发抽血、从不创造真实自由现金流的“伪成长股”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch5" data-id="book-13-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch5" />
+          <label class="chapter-title" for="check-book-13-ch5">第 5 章：什么时候买（When to Buy）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、颠覆常识：不要因为担心经济衰退就推迟买入好公司</h3>
+          <p>
+            很多投资者辛辛苦苦用 15 个要点挑出了一家伟大的成长股，却迟迟不敢下手，理由总是：“现在宏观经济看起来不太妙，等明年衰退来了、大盘再跌 20% 我再抄底！”
+            费雪直截了当地批评这种做法：<strong>精准预测宏观经济拐点几乎是不可能的。</strong>等你苦苦等待的衰退还没来，真正卓越的成长股可能已经翻倍，彻底错过上车机会；而你省下的那点所谓“抄底价差”，在未来十年的十倍涨幅面前微不足道。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、费雪眼中最黄金的买入时机：好公司遭遇“短期阵痛”</h3>
+          <ul>
+            <li><strong>新工厂投产或新产品量产前的“黎明前黑暗”</strong>：当一家优秀公司斥巨资建设新工厂、研发划时代新产品时，初期往往伴随着巨额研发费用、试产良率低、营销开支暴增，导致<strong>当期财报利润暂时难看甚至下滑</strong>。</li>
+            <li><strong>华尔街的短视创造了绝佳买点</strong>：只看季度 EPS（每股收益）的短线机构看到利润不及预期，会恐慌抛售，把股价砸出黄金坑。而通过“闲聊法”深度跟踪的投资者却知道：<strong>新产线一旦调试完成、良率爬坡结束，利润将在几个月后迎来爆发式增长！</strong></li>
+            <li><strong>经典案例（化工与电子巨头）</strong>：费雪多次以道氏化学、摩托罗拉等公司为例——它们在重大新技术商业化前夕，股价常常因短期费用拖累而低迷不振，正是懂得基本面节奏的投资者重仓布局的最佳窗口。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、买错时机也没那么可怕：分批建仓与长期视角</h3>
+          <ul>
+            <li>如果你已经确认目标公司符合 15 条标准、且估值没有离谱到透支未来多年增长，<strong>就应该果断开始买入</strong>，不必执着于买在最低点。</li>
+            <li>为了兼顾心理舒适度与防范突发黑天鹅，费雪建议对于大额资金可以采用<strong>分批买入（例如在 1–3 年内随基本面跟踪逐步建仓）</strong>，既不会踏空大牛股，又能在市场非理性下跌时拿到更便宜的筹码。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在挑选出一只真正杰出的普通股之后，最佳的买入时机往往不是经济萧条的底部，而是当这家公司因为新产品研发或新工厂投产的短期阵痛，遭到短视市场误杀的那一刻。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>学会区分“战略性亏损”与“基本面恶化”</strong>：当好公司因加大研发、扩建产能或拓展新市场导致短期利润承压时，先用基本面调研确认其长期竞争力是否完好，这往往是极佳的逆向买点。</li>
+            <li><strong>别为了等“宏观大底”错失伟大企业</strong>：把精力放在评估“公司未来 3–5 年的盈利能否上新台阶”，而不是预测下个月的宏观 CPI 或大盘点位。</li>
+            <li><strong>用分批建仓代替一把梭哈</strong>：看好一家公司后先建底仓开始深度跟踪，若后续基本面持续验证或遭遇情绪错杀，再从容加仓。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch6" data-id="book-13-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch6" />
+          <label class="chapter-title" for="check-book-13-ch6">第 6 章：什么时候卖——以及什么时候不要卖（When to Sell — And When Not To）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书最著名论断：如果买对了，卖出时机几乎是“永远不卖”</h3>
+          <p>
+            投资界有一句广为流传的名言出自本章：<strong>“如果当初买进普通股时，事情做得很正确，那么卖出的时机几乎是永远不会到来的。”</strong>
+            巴菲特深受这一思想影响，后来将其演变为伯克希尔的名言“我们最喜欢的持有期限是永远”。费雪强调，绝大多数投资者赚不到大钱，不是因为没买过牛股，而是<strong>在牛股刚涨了 50% 或 1 倍时，就自作聪明地“落袋为安”了</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、唯一合理的 3 条卖出标准</h3>
+          <ul>
+            <li><strong>标准 1：发现当初买入时的判断犯了根本性错误</strong>
+              经过进一步跟踪，你发现实际情况远不如当初调研时以为的那么好（例如产品竞争力不及预期、管理层并不诚信）。此时<strong>必须立刻认错卖出，绝不拖延，也绝不等“涨回成本价再卖”</strong>——把本金解救出来投入真正的好公司。</li>
+            <li><strong>标准 2：随着时间推移，公司不再符合 15 个要点</strong>
+              企业不是一成不变的。曾经伟大的公司可能因为管理层换届变得官僚腐化、研发停滞、护城河被新技术颠覆，或者行业彻底进入不可逆的衰退期。一旦基本面发生结构性恶化，果断清仓。</li>
+            <li><strong>标准 3：发现了极少数确定性更高、成长空间大得多的替代标的（慎用！）</strong>
+              只有在你手里没有多余现金，且经过极其严密的“闲聊”调研，确认另一只股票的长期回报潜力<strong>远远超过</strong>当前持仓时，才考虑换股。费雪特别警告：<strong>这条标准最容易被滥用</strong>，很多人卖掉熟悉的好公司去追一只陌生的“故事股”，结果两头挨打。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、3 个最常见、却最致命的“错误卖出理由”</h3>
+          <ul>
+            <li><strong>错误理由 1：“我觉得熊市要来了，先卖掉躲一躲，跌下来再买回来”</strong>——结果往往是卖飞后再也下不去手买回，错过后续十倍主升浪，还白交了一笔资本利得税。</li>
+            <li><strong>错误理由 2：“估值看起来太高了（市盈率贵了）”</strong>——真正超级成长股的盈利增长速度常常超出市场想象，今天看似 35 倍市盈率很贵，三年后回头看可能只是山脚。只要不是彻底疯魔的泡沫，绝不轻易因“看起来有点贵”而卖掉伟大企业。</li>
+            <li><strong>错误理由 3：“已经涨了好多倍，落袋为安吧”</strong>——股票不会因为涨了 100% 就自动失去成长动力。一只好股票涨到 10 倍之前，必然先经历涨 1 倍、2 倍、5 倍的过程。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果当初买进普通股时，你的研究工作做得足够扎实，那么卖出的时机几乎永远不会到来。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>卖出前先对照“三条卖出标准”写下书面理由</strong>：如果理由只是“涨多了怕回撤”或“看大盘不稳”，强制自己管住手，不卖。</li>
+            <li><strong>认错要快，拿牛股要慢</strong>：基本面证伪时绝不恋战、果断止损；基本面持续超预期时，忍住浮盈兑现的冲动，让利润奔跑。</li>
+            <li><strong>尽量减少无谓换仓</strong>：把每次换股都当成一次高门槛的重大决策，避免把熟悉的“老朋友”换成看似光鲜的“陌生人”。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch7" data-id="book-13-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch7" />
+          <label class="chapter-title" for="check-book-13-ch7">第 7 章：股利的喧嚣（The Hullabaloo About Dividends）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、破除迷思：高股息率并不等于好投资</h3>
+          <p>
+            华尔街和普通散户长期以来对“高分红（高股息）”有着近乎盲目的崇拜，认为分红越慷慨的公司越“良心”。费雪在本章彻底拆解了这个误区：<strong>对于真正处于高速成长期的杰出企业而言，把利润高比例分红给股东，往往不是福利，而是对股东财富的浪费！</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、资本配置的算术题：留存利润 vs 现金分红</h3>
+          <ul>
+            <li><strong>高回报再投资的复利威力</strong>：如果一家成长型公司把留存利润投入新产线、新研发，能够赚取 <strong>20%–30% 的高资本回报率（ROE/ROIC）</strong>；而你拿到现金分红后，不仅要先交一笔红利税，再想在市场上找到同样安全且年化 25% 的投资机会也难如登天。因此，<strong>只要公司能把留存利润用出高回报，不分红或少分红才最符合股东利益！</strong></li>
+            <li><strong>什么时候公司才应该高分红？</strong>相反，如果一家公司所处行业已经成熟饱和、管理层手握大把现金却找不到高回报投资项目，甚至拿钱去胡乱跨界并购、堆砌冗余资产（比如买豪华办公楼），那么把多余现金分给股东（或回购股票）才是正确选择。</li>
+            <li><strong>分红政策的“一致性”比“高低”更重要</strong>：费雪指出，每家公司就像不同风格的餐厅——有的主打高分红（吸引依赖现金流的退休人士），有的主打零分红高成长（吸引追求资本增值的投资者）。管理层最该做的是<strong>明确并长期坚持稳定的分红政策</strong>，不要朝令夕改，让认同这套政策的股东自然聚集。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、成长股的隐藏红利：未来分红的绝对额会碾压当下的高息股</h3>
+          <p>
+            费雪算了一笔极有说服力的长账：一只当下零分红或 1% 股息率的超级成长股，由于持续把利润再投入，10 年后公司利润增长了 8 倍，哪怕届时只拿出利润的 30% 分红，<strong>按你当初买入成本计算的实际股息率可能高达 15%–20%</strong>，远超当初那些看似高息、实则原地踏步的平庸公用事业股。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在决定买进一只股票时，最不值得优先考虑的因素就是当下的股息率；真正重要的是，管理层能否把留存下来的每一块钱利润，再投资出远高于市场平均水平的回报。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>评估分红前先看公司的 ROE 与再投资空间</strong>：高 ROE 且仍在高速扩张的成长股，不必苛求高分红；低成长、现金充裕的成熟企业，则必须要求高分红或高质量回购，防止管理层乱花钱。</li>
+            <li><strong>警惕“高股息陷阱”</strong>：有些股票股息率看起来高达 8%–10%，其实是因为股价腰斩且盈利正在不可逆地萎缩，赚了股息却亏掉大半本金。</li>
+            <li><strong>按自身现金流需求匹配标的</strong>：在财富积累期，优先追求总回报（资本增值 + 分红）最大化，而非片面追求当期分红现金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch8" data-id="book-13-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch8" />
+          <label class="chapter-title" for="check-book-13-ch8">第 8 章：投资者的五个不要（Five Don'ts for Investors）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、避坑指南（上）：普通投资者最容易踩的 5 个大坑</h3>
+          <p>
+            费雪在几十年的投资生涯中见过无数聪明人亏掉大钱，他把最常见、杀伤力最大的行为错误总结为“十个不要”，本章先剖析前五个极具迷惑性的陷阱。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、五个不要逐条深度拆解</h3>
+          <ul>
+            <li><strong>不要 1：不要买创业阶段（招股/初创型）公司的股票</strong>
+              初创企业听起来故事动人、想象空间无限，但绝大多数连基本的研发、生产、销售闭环都还没跑通，缺乏可验证的历史记录，甚至缺乏基本的管理深度。费雪强调：<strong>把初创风险留给专业风投，普通股票投资者应该把钱投向已经跨过生死线、证明过商业模式、且仍在高速成长期的成熟企业</strong>，一样能赚十几倍，风险却小得多。</li>
+            <li><strong>不要 2：不要因为一只好股票在“场外市场（OTC）”交易就忽略它</strong>
+              在费雪所处的年代，许多极优秀的年轻科技与制造企业（如早期的部分电子和化工龙头）尚未在纽交所主板上市，而是在流动性较差的场外市场交易。很多投资者迷信主板光环而错失良机。放到今天，就是<strong>不要因为某家优质公司市值偏小、媒体曝光少或不在热门大盘指数里，就戴着有色眼镜忽视它</strong>。</li>
+            <li><strong>不要 3：不要因为喜欢某家公司年报的“文笔和包装”就买它的股票</strong>
+              华丽的年报设计、充满激情和宏大叙事的董事长致辞，往往出自高薪聘请的公关公司之手，而非管理层真实水平。年报是用来查财务事实、业务结构和风险提示的，<strong>绝不要被漂亮的 PPT 和讲故事能力收买</strong>。</li>
+            <li><strong>不要 4：不要以为一只股票的市盈率高，就必然说明未来盈利增长已经被完全透支</strong>
+              如果一家真正伟大的公司拥有极宽的护城河，未来 5 年盈利能翻 3 倍，它当前 30 倍的市盈率可能比一家停滞不前的公司 10 倍市盈率还要便宜得多。<strong>高估值本身不是拒绝的理由，关键是看“未来几年的盈利增长能否轻松消化这个估值”。</strong></li>
+            <li><strong>不要 5：不要为了几毛钱的蝇头小利而斤斤计较（挂限价单错失大牛股）</strong>
+              费雪讲过一个经典故事：一位投资者深度研究了一家超级成长股，当时股价 35.5 美元，他非要挂 35 美元的限价单想省 5 毛钱。结果股价最低只跌到 35.25 美元就一路飙升到几百美元，为了省 5 毛钱，错失了数十万美元的利润！<strong>看准了真正的大牛股，直接按市价分批买入，别在几分几毛上耍小聪明。</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “如果一只股票真的值得买，为了省下几毛钱的差价而挂低价限价单，最终眼睁睁看着它绝尘而去，这是投资中最得不偿失的愚蠢行为。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>拒绝“纯概念、零利润、靠画饼”的初创题材股</strong>：等待企业跑出清晰的商业化拐点和可验证的财务数据再上车，胜率会成倍提高。</li>
+            <li><strong>读年报时“去滤镜”</strong>：跳过华丽的宣传语，重点看业务拆解、毛利率变化、现金流和风险因素章节。</li>
+            <li><strong>买大牛股时抓大放小</strong>：当深度研究确认了长期大空间，不要因为纠结 1%–2% 的日内价格波动而反复踏空。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch9" data-id="book-13-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch9" />
+          <label class="chapter-title" for="check-book-13-ch9">第 9 章：投资者的另外五个不要（Five More Don'ts for Investors）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、避坑指南（下）：组合管理与行为心理的 5 大铁律</h3>
+          <p>
+            相比上一章侧重选股操作，本章的“另外五个不要”直击投资组合构建、地缘危机应对、锚定效应以及从众心理，是成长股投资者修炼成熟心性的必修课。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、另外五个不要逐条深度拆解</h3>
+          <ul>
+            <li><strong>不要 6：不要过度分散投资（反击盲目分散的教条）</strong>
+              华尔街常说“不要把所有鸡蛋放在一个篮子里”，结果很多投资者买了 30–50 只股票，根本没精力深入了解任何一家公司。费雪针锋相对地指出：<strong>过度分散往往是因为无知；把鸡蛋放在太多你根本看不过来的篮子里，反而比放在少数几个你严密看护的优质篮子里更危险！</strong>
+              对于专业或深度研究者，费雪建议核心持仓集中在 <strong>5–10 家</strong>真正懂的卓越成长公司即可（同时确保行业不高度重叠）。</li>
+            <li><strong>不要 7：不要因为担心战争或重大地缘危机而恐慌抛售</strong>
+              历史上每逢战争阴云或重大地缘冲突，股市都会因恐慌暴跌，但费雪用两次世界大战和朝鲜战争的历史证明：<strong>战争往往伴随着政府巨额赤字支出与严重通货膨胀，现金购买力暴跌，而拥有真实生产力的优质企业股票在恐慌过后几乎都创出新高。</strong>在战争恐慌中卖股票换现金，往往是最糟糕的决定。</li>
+            <li><strong>不要 8：不要被无关紧要的历史股价锚定（别只盯着“曾经最高/最低价”）</strong>
+              很多人看到一只股票从 100 块跌到 50 块，就觉得“腰斩了真便宜”；看到另一只从 20 块涨到 60 块，就觉得“涨了三倍太贵了”。费雪指出，<strong>股票完全不记得自己过去卖过多少钱！</strong>今天的公司可能早已脱胎换骨（或彻底腐烂），唯一有意义的只有“今天的市值”与“公司未来的盈利能力”之间的比较。</li>
+            <li><strong>不要 9：买进真正优秀的成长股时，不要忘了考虑时间与价格的综合维度</strong>
+              买进时机不仅要看价格，更要看<strong>企业催化剂的时间点</strong>（比如新产品放量、新产能爬坡的节点）。在时间维度上保持耐心，把资金留给那些基本面即将迎来实质性跃升的阶段。</li>
+            <li><strong>不要 10：不要盲目随大流（独立思考，逆向审视市场共识）</strong>
+              股市像时尚界一样充满周期性流行病：某几年华尔街狂热追捧某一类行业，给平庸公司极高估值；另几年又把整个好行业打入冷宫。<strong>当你听到所有媒体、券商和路人都在异口同声地看好或看空某个板块时，恰恰是应该保持最高警惕、独立重估基本面的时候。</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投资人往往被灌输了太多关于分散风险的恐惧，结果把资金分散到了自己根本一无所知的公司里——买进自己不了解的股票，才是最大的风险。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>做个股投资要“适度集中”，没精力研究就直接买宽基指数</strong>：如果只研究得动 5–8 家好公司，就别硬凑 30 只股票；如果一家公司都不想深度研究，直接用宽基 ETF 代替分散选股。</li>
+            <li><strong>忘掉你的持仓成本价和历史 K 线最高价</strong>：每次复盘都问自己：“如果今天手里全是现金，按现在的价格和公司未来前景，我还愿意买它吗？”</li>
+            <li><strong>建立反共识检查机制</strong>：在市场极度狂热或极度恐慌时，刻意去读与主流声音相反的高质量研报，检验自己的判断是否被情绪裹挟。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch10" data-id="book-13-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch10" />
+          <label class="chapter-title" for="check-book-13-ch10">第 10 章：如何找到成长股（How I Go About Finding a Growth Stock）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、实战流程拆解：费雪自己到底是怎么一步步挖出十倍股的？</h3>
+          <p>
+            前面九章讲完了所有理论和标准，但很多读者会问：“全市场几千家上市公司，我总不能挨个去做‘闲聊法’吧？第一步到底该从哪下手？”在这一章，费雪毫无保留地公开了他的<strong>四步筛选漏斗</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、费雪的四步选股漏斗</h3>
+          <ul>
+            <li><strong>第一步：寻找优质线索（构建初选池）</strong>
+              费雪坦言，他绝大部分好点子并不是靠死翻股票软件筛选器翻出来的，而是<strong>约 1/5 来自自己信赖的优秀同行的交流启发，约 4/5 来自与各行业精明的企业家、科学家与投资界好友的日常交流</strong>。从高景气、技术驱动或商业模式持续演进的行业中锁定潜在候选名单。</li>
+            <li><strong>第二步：快速案头初筛（淘汰掉 80% 的平庸公司）</strong>
+              拿到候选公司后，先花很短时间浏览其财务报表、资产负债表、股权结构（看是否有大股东减持或频繁增发）、近几年营收利润趋势与主营业务拆解。<strong>这一步的目标不是决定买，而是快速排除明显不合格的标的</strong>，把宝贵时间留给最有希望的少数公司。</li>
+            <li><strong>第三步：深度外围“闲聊”（核心决胜步骤）</strong>
+              对通过初筛的极少数候选股，启动第 2 章的“闲聊法”——走访或请教其竞争对手、大客户、供应商、行业专家和前员工，对照 15 个要点逐条验证。费雪强调：<strong>千万不要在还没做外围调研前，就直接去拜访目标公司管理层</strong>，否则极易被管理层的魅力和说辞洗脑。</li>
+            <li><strong>第四步：带着尖锐问题拜访管理层，做最终决策</strong>
+              只有在前三步都给出高度正面信号后，才去与公司管理层深度沟通，重点验证此前“闲聊”中发现的疑点、评估管理层的长期战略视野、研发落地节奏以及最关键的<strong>坦诚度与诚信</strong>。费雪坦言，经过这四步严格漏斗，<strong>平均研究 250 家公司，最终真正值得重仓买入的可能只有 1–2 家！</strong></li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “真正伟大的成长股极其稀缺。与其草率地买进 20 只平庸的股票，不如耐心筛选 200 家公司，只为了把资金重仓投入那 1–2 家真正经得起全面检验的杰出企业。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、给投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>建立“观察池（Watchlist）”而非冲动下单</strong>：平时遇到好产品、好公司先放进观察池，按“财务初筛 → 行业与用户调研 → 持续跟踪 2–3 个季度”的流程慢慢过滤。</li>
+            <li><strong>学会享受“研究了很多家但一家也没买”的克制</strong>：研究一家公司后决定不买，不是白费功夫，而是帮你排掉了一个潜在大雷，同时积累了行业认知。</li>
+            <li><strong>打造自己的高质量投资交流圈</strong>：多和不同行业的实业从业者、理性投资者交流，真实商业世界的反馈永远比股吧里的噪音值钱一万倍。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch11" data-id="book-13-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch11" />
+          <label class="chapter-title" for="check-book-13-ch11">第 11 章：总结与展望（Summary and Conclusion）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、全书收官：为什么成长股投资既简单又极难？</h3>
+          <p>
+            在全书原著的最后一章，费雪回顾了整套成长股投资体系。他坦言，这套方法在逻辑上其实并不复杂：<strong>用“闲聊法”和 15 个要点，找到少数具备持续创新能力、卓越管理和宽阔护城河的公司，在合理或短期受挫的时机买入，然后以年甚至十年为单位坚定持有。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、为什么绝大多数人看了书还是做不到？</h3>
+          <ul>
+            <li><strong>稀缺品质 1：极大的耐心与自控力</strong>——市场每天都在剧烈波动、热点层出不穷，能忍住不追热点、不频繁交易、静静等待好公司和好买点的人凤毛麟角。</li>
+            <li><strong>稀缺品质 2：愿意下苦功夫做一手研究</strong>——绝大多数人只愿意花 10 分钟听一个代码推荐就下单，却不肯花 10 小时去读财报、问客户、对比竞争对手。</li>
+            <li><strong>稀缺品质 3：独立思考与对抗情绪的勇气</strong>——当所有人都在恐慌抛售时敢于坚守好公司，当所有人都在疯狂吹捧垃圾股时敢于说不，这需要极强的心理素质。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、对现代投资者的长期寄语</h3>
+          <p>
+            费雪满怀信心地指出：随着人类科学技术的不断突破与现代企业管理制度的持续进步，<strong>未来永远会不断涌现出新的超级成长股</strong>。只要投资者掌握正确的定性分析框架、坚守诚信与基本面底线、保持耐心与好奇心，就能持续分享人类商业文明进步带来的丰厚复利。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “在这个瞬息万变的时代，投资不需要你拥有预测未来的水晶球；它需要的是扎实的功课、独立判断的勇气，以及与伟大企业共同成长的非凡耐心。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给投资者的 2 条落地启发</h3>
+          <ul>
+            <li><strong>把费雪的“15 个要点”做成你的个股投资检查表（Checklist）</strong>：以后每次准备重仓一只个股前，强迫自己逐条打分，少于 12 条达标绝不轻易重仓。</li>
+            <li><strong>诚实评估自己适合哪条路</strong>：如果你愿意投入大量时间做行业深度研究，费雪的成长股路线能带来惊人超额收益；如果你没有时间精力，就把费雪的理念用来理解好公司的本质，投资执行上则回归宽基指数基金。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter-card" id="book-13-ch12" data-id="book-13-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-13-ch12" />
+          <label class="chapter-title" for="check-book-13-ch12">第 12 章：保守型投资者的四大维度（Conservative Investors Sleep Well）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、经典续篇核心：什么才是真正的“保守型投资”？</h3>
+          <p>
+            在《怎样选择成长股》畅销多年后，费雪在 1974 年写下了姊妹篇<strong>《保守型投资者高枕无忧》（常与本书合集出版）</strong>。他彻底颠覆了世人对“保守”的刻板印象：<strong>真正的保守，不是买一堆收益跑不赢通胀的债券，也不是买估值看似便宜、实则竞争力衰退的平庸股；真正的保守，是把钱投进在“四大维度”上都无懈可击的顶级企业，从而在风暴中也能安然入睡。</strong>
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、保守型投资的四大核心维度</h3>
+          <ul>
+            <li><strong>第一维度：生产、营销、研发与财务上的绝对优势（低成本生产与运营卓越）</strong>
+              <ul>
+                <li><strong>低成本生产商</strong>：在行业景气低谷和残酷价格战中，高成本对手纷纷亏损出局，而成本最低的龙头依然能盈利并趁机抢占市场份额，实现“危机中变强”。</li>
+                <li><strong>强大营销与高效研发</strong>：敏锐捕捉客户需求变化，并把技术优势持续转化为高毛利产品。</li>
+                <li><strong>敏锐的财务控制</strong>：精准的成本核算和稳健的资产负债表，确保公司绝不会因现金流断裂而倒下。</li>
+              </ul>
+            </li>
+            <li><strong>第二维度：人的因素（卓越且具延续性的管理文化）</strong>
+              <ul>
+                <li>顶级企业必须拥有<strong>从内部培养接班人</strong>的文化机制（而非动辄空降不熟悉企业文化的外部高管）。</li>
+                <li>所有层级的员工都深信公司善待员工、赏罚分明，能够把“让客户满意、持续改进效率”内化为整个组织的日常习惯，而不是靠某个老板天天盯着干活。</li>
+                <li>管理层能够坦然接受世界在不断变化，愿意为了长期未来主动革新自我、甚至自我颠覆。</li>
+              </ul>
+            </li>
+            <li><strong>第三维度：某些企业特有的商业特性（可持续的护城河）</strong>
+              <ul>
+                <li>高利润率本身就会像蜂蜜一样吸引全世界的竞争者涌入。因此，保守型投资者必须追问：<strong>“为什么竞争对手抢不走这家公司的利润？”</strong></li>
+                <li>真正的护城河来自：<strong>显著的规模经济优势、极高的客户转换成本、难以复制的品牌声誉与渠道网络、以及持续领先的专有技术生态</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>第四维度：合理估值——评估“金融界的评价（市盈率）”</strong>
+              <ul>
+                <li>股价不仅取决于企业真实的基本面，还取决于<strong>“华尔街（金融界）对这家公司当前的主流看法”</strong>。</li>
+                <li>费雪指出最危险的情况是：市场对某家公司极度狂热，给出了远超其基本面真实质量的超高市盈率——一旦市场情绪回归冷静，哪怕公司业绩还在增长，估值杀跌也会让你多年不赚钱。</li>
+                <li><strong>最理想、最“高枕无忧”的买点</strong>：公司在前三个维度都极其优秀，但因为短期误解或行业冷落，<strong>金融界对它的评价（估值）却显著低于它的真实价值</strong>。当未来市场重新认识它的伟大时，你将同时享受“盈利增长 + 估值修复”的戴维斯双击！</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “保守型投资的本质，是理解你所买进企业的全部风险与优势，只在那些拥有低成本优势、卓越团队文化、宽广护城河，且未被市场过度高估的顶级公司上投入资金——唯有如此，你才能真正高枕无忧。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>三、全书融会贯通的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“四大维度”做最终安全体检</strong>：第一维度看运营与低成本，第二维度看组织与人，第三维度看护城河，第四维度看市场预期与估值——四个维度同时过关，才是能让你睡安稳觉的底仓资产。</li>
+            <li><strong>警惕“好公司 + 极度乐观共识”的估值陷阱</strong>：好公司不等于任何价格都值得买；当全市场都在用最完美的假设给一家公司定价时，耐心等待预期回归合理。</li>
+            <li><strong>结合格雷厄姆与费雪，构建完整投资观</strong>：用格雷厄姆的“市场先生”和“安全边际”防范高买风险，用费雪的“闲聊法”“15 个要点”和“四大维度”筛选真正能陪你走过十年的伟大企业。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（原著 11 章 + 保守投资者四大维度，共 12 节） · 《怎样选择成长股》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 节`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《非理性繁荣》共读笔记</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .top-nav {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .book-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-card.done {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card.done .chapter-header {
+      border-bottom-color: #bbf7d0;
+    }
+
+    .chapter-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chapter-card.done .chapter-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .section-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
+    }
+
+    .section-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .chapter-card.done .quote {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="../index.html">← 返回投资学习书单</a>
+    </nav>
+
+    <header>
+      <div class="book-meta">罗伯特·席勒（Robert J. Shiller） · Irrational Exuberance</div>
+      <h1>《非理性繁荣》共读笔记</h1>
+      <p>全书核心：诺贝尔经济学奖得主跨越百年的市场泡沫解剖——股市、债市与房市的投机狂热从何而来？结构诱因、媒体叙事与群体心理如何合谋吹大泡沫，又该如何理性防范？勾选各章节即可本地保存阅读进度。</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">已读 0 / 12 章</div>
+      </div>
+    </header>
+
+    <section class="toc">
+      <div class="toc-title">已收录章节目录（全书共 12 章）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#book-17-ch1">第 1 章：股市狂热与席勒市盈率（CAPE）</a>
+        <a class="toc-link" href="#book-17-ch2">第 2 章：债券市场与利率周期</a>
+        <a class="toc-link" href="#book-17-ch3">第 3 章：房地产泡沫的历史真相</a>
+        <a class="toc-link" href="#book-17-ch4">第 4 章：诱发泡沫的结构性因素</a>
+        <a class="toc-link" href="#book-17-ch5">第 5 章：放大机制与自然庞氏过程</a>
+        <a class="toc-link" href="#book-17-ch6">第 6 章：新闻媒体如何制造共识</a>
+        <a class="toc-link" href="#book-17-ch7">第 7 章：“新时代”思维的魔力与幻觉</a>
+        <a class="toc-link" href="#book-17-ch8">第 8 章：全球泡沫的传染性与国际视角</a>
+        <a class="toc-link" href="#book-17-ch9">第 9 章：心理锚定与过度自信</a>
+        <a class="toc-link" href="#book-17-ch10">第 10 章：从众行为与信息瀑布传染</a>
+        <a class="toc-link" href="#book-17-ch11">第 11 章：有效市场假说的再审视</a>
+        <a class="toc-link" href="#book-17-ch12">第 12 章：泡沫时代的理性应对与防御</a>
+      </div>
+    </section>
+
+    <main class="chapter-list">
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="book-17-ch1" data-id="book-17-ch1">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch1" />
+          <label class="chapter-title" for="check-book-17-ch1">第 1 章：历史视角下的股市狂热与席勒市盈率（CAPE）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、什么是“非理性繁荣”？</h3>
+          <p>
+            1996 年 12 月，时任美联储主席艾伦·格林斯潘在一场演讲中抛出了震动华尔街的提问：“我们如何知道<strong>非理性繁荣（Irrational Exuberance）</strong>何时过度推高了资产价值？”随后全球股市应声大跌。罗伯特·席勒以此为书名，指出投机泡沫并非简单的数字失真，而是一种<strong>由心理预期驱动、在人群中像传染病一样蔓延的社会心理状态</strong>——当市场价格远远脱离长期基本面、且人们买入的唯一理由是“价格还会继续涨”时，泡沫便已成型。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、核心武器：席勒市盈率（CAPE / Cyclically Adjusted P/E）</h3>
+          <ul>
+            <li><strong>传统市盈率（PE）的缺陷</strong>：单一年度的企业盈利会随着经济周期剧烈波动。经济衰退时盈利骤降，PE 会虚高；经济过热时盈利虚胖，PE 反而看起来很便宜，极易误导投资者。</li>
+            <li><strong>CAPE 的计算方式</strong>：席勒与约翰·坎贝尔借鉴格雷厄姆和多德的思路，将<strong>标普 500 指数经通胀调整后的实际价格</strong>，除以<strong>过去 10 年经通胀调整后的实际每股平均盈利</strong>，平滑掉短期商业周期的噪音。</li>
+            <li><strong>跨越百年的历史标尺（1871 年至今）</strong>：
+              <ul>
+                <li>美股 CAPE 的百年历史均值大约在 <strong>15–17 倍</strong>之间；</li>
+                <li><strong>1901 年大顶</strong>：CAPE 升至约 <strong>25.2 倍</strong>，随后十年美股实际回报惨淡；</li>
+                <li><strong>1929 年大萧条前夕</strong>：CAPE 飙升至 <strong>32.6 倍</strong>，紧接着道指暴跌近 89%；</li>
+                <li><strong>1966 年“漂亮 50”前夜</strong>：CAPE 达 <strong>24.1 倍</strong>，随后市场经历了长达 16 年的滞胀与实际收益归零；</li>
+                <li><strong>2000 年互联网泡沫顶峰</strong>：CAPE 冲上史无前例的 <strong>44.2 倍</strong>，随后纳斯达克暴跌 78%，标普 500 经历“失落的十年”。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、CAPE 真正能预测什么，不能预测什么？</h3>
+          <ul>
+            <li><strong>不能预测“明天或明年崩盘”</strong>：1996 年底 CAPE 已达 28 倍，看起来贵得离谱，但市场依然狂涨了三年多直到 2000 年才见顶。估值高企从来不是精准择时的闹钟。</li>
+            <li><strong>但对“未来 10 年长期年化回报”有极强解释力</strong>：席勒的散点图清晰表明，<strong>买入时的 CAPE 越高，未来 10 年经通胀调整后的实际收益率越低（甚至为负）</strong>；反之，在 CAPE 低于 10–12 倍的极度悲观期买入，未来 10 年几乎稳获丰厚正回报。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “非理性繁荣是投机泡沫的心理基础。我将泡沫定义为这样一种状态：价格上涨的新闻刺激了投资者的热情，这种热情通过心理传染在人与人之间扩散，并不断放大那些似乎能为高价提供合理性的故事。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用 10 年周期视角看估值，不被单年业绩欺骗</strong>：评估大盘或强周期行业时，优先参考 CAPE 或 5–10 年平均盈利，避免在经济景气顶点的“低 PE 陷阱”里接盘。</li>
+            <li><strong>把 CAPE 当作“预期收益率温度计”，而非“择时水晶球”</strong>：当市场 CAPE 处于历史 90% 以上极端分位时，不必清仓做空，但必须主动调低未来 10 年收益预期、逐步降低权益仓位或停止追高。</li>
+            <li><strong>在市场极度冷清、CAPE 跌回历史低位时敢于定投</strong>：高收益从来不是在人声鼎沸时买出来的，而是在估值压缩到足够便宜时埋下的种子。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="book-17-ch2" data-id="book-17-ch2">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch2" />
+          <label class="chapter-title" for="check-book-17-ch2">第 2 章：历史视角下的债券市场与利率周期</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、被忽视的“安全资产”也会孕育超级泡沫</h3>
+          <p>
+            在《非理性繁荣》第三版中，席勒专门新增了对<strong>债券市场</strong>的深度剖析。大众普遍认为股票高风险、国债绝对安全，但席勒用长达百年的美国国债与通胀数据指出：<strong>债券价格与利率呈反向关系，在超低利率时代，长期国债同样可能成为史诗级的估值泡沫</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、百年利率大周期与“货币幻觉”的残酷教训</h3>
+          <ul>
+            <li><strong>1940s–1981 年：长达 35 年的债券超级熊市</strong>：二战后美国长期国债收益率低至约 2%–2.5%，之后随着通胀不断攀升，利率一路飙升至 <strong>1981 年的 15% 以上</strong>。在这 35 年里，长期持有美国国债的投资者，扣除通胀后的<strong>实际购买力缩水超过一半</strong>——被称为“被没收的财富”。</li>
+            <li><strong>1981–2012 年：长达 30 余年的债券超级牛市</strong>：随着保罗·沃尔克铁腕制服通胀，利率从 15% 一路下行至 2012 年后的 1%–2% 甚至欧洲/日本的负利率，债券投资者享受了长达一代人的资本利得狂欢。</li>
+            <li><strong>危险的心理惯性</strong>：就像股民在牛市末端以为股市只涨不跌一样，经历过 30 年债牛的投资者和机构，容易陷入<strong>“超低利率与低通胀将永恒持续”</strong>的线性外推幻觉，忽视了长期国债久期拉长后、利率哪怕微升 2% 就会造成本金暴跌 20%–30% 的巨大风险（2022 年欧美激进加息引发的百年债市暴跌，完美印证了席勒当年的预警）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、通胀预期、长期增长预期与“无风险”幻觉</h3>
+          <ul>
+            <li><strong>名义安全 ≠ 实际安全</strong>：国债只承诺到期按面值还你“纸币”，并不保证这些纸币到时的真实购买力。通胀是债券持有者最隐蔽的头号杀手。</li>
+            <li><strong>市场对未来通胀的集体盲区</strong>：席勒通过问卷调查发现，普通投资者甚至专业分析师对未来 10–30 年的通胀几乎没有稳定的理性预期，往往只是把<strong>最近几年的通胀水平直接投影到未来几十年</strong>。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “人们常常把政府债券视为绝对安全的避风港，却忘记了在长期视角下，通胀与利率的大周期波动同样能让所谓的‘无风险资产’变成吞噬真实财富的陷阱。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>看懂久期风险，不在历史极低利率时重仓超长期债券</strong>：利率越低、债券期限越长，未来利率回升时的价格杀伤力越大；低利率环境下应偏向中短久期债券以保留灵活性。</li>
+            <li><strong>永远区分“名义收益率”与“扣除通胀后的实际收益率”</strong>：如果长期国债收益率低于甚至仅略高于温和通胀，它提供的就不是复利增值，而是缓慢的购买力流失。</li>
+            <li><strong>适当了解并配置抗通胀工具</strong>：如通胀保值债券（TIPS）、优质现金流股权资产或多元资产组合，避免把全部家庭财富锁死在名义固定收益里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="book-17-ch3" data-id="book-17-ch3">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch3" />
+          <label class="chapter-title" for="check-book-17-ch3">第 3 章：历史视角下的房地产泡沫（房价真的永远只涨不跌吗？）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、颠覆常识的百年数据：房价长期跑赢通胀吗？</h3>
+          <p>
+            在 2005 年《非理性繁荣》第二版中，席勒顶着全美楼市狂热的巨大压力，精准预言了 2007–2008 年次贷危机的崩盘。他与卡尔·凯斯编制的<strong>凯斯-席勒房价指数（Case-Shiller Home Price Index）</strong>，以及他对 1890 年以来美国房价的百年回溯，彻底打破了“房地产永远大涨”的神话。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、两大震撼人心的历史证据</h3>
+          <ul>
+            <li><strong>美国 1890–1997 年的百年真相</strong>：扣除通货膨胀后，在长达一个多世纪的时间里，<strong>美国实际房价几乎原地踏步</strong>！1997 年的实际房价甚至略低于 1890 年（二战后虽然有一次婴儿潮推升，但随后几十年基本横向震荡）。直到 1998–2006 年，实际房价才在短短 8 年内离奇暴涨近 85%，完全脱离了建筑成本、人口增速和居民收入的基本面。</li>
+            <li><strong>阿姆斯特丹绅士运河（Herengracht）350 年房价史</strong>：席勒引用了皮特·艾克霍尔茨对荷兰阿姆斯特丹最顶级黄金地段（1628–1973 年，跨越 345 年）的房产交易数据。哪怕是世界最核心、土地极度稀缺的顶级豪宅区，在三个半世纪里<strong>扣除通胀后的实际房价年化涨幅竟然接近 0%（总涨幅仅约一倍）</strong>，中途却伴随着无数次腰斩与长达几十年的低迷期。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么人们如此深信“房价永远只涨不跌”？</h3>
+          <ul>
+            <li><strong>1. 货币幻觉与长期遗忘</strong>：房子通常持有 10–30 年才交易一次。如果 1980 年花 5 万美元买的房，2000 年卖了 15 万美元，房主会惊呼“赚了 3 倍”——却完全忽略了同期累计通胀可能已经超过 2 倍，更忽略了 20 年间投入的维修费、房产税、利息和折旧。</li>
+            <li><strong>2. 房产是非标品且缺乏每日报价</strong>：股票每天开盘跳动，大跌 30% 你立刻痛感十足；但楼市下行时往往先表现为“有价无市、成交量冰冻”，房东不愿降价挂牌，制造出“房价很抗跌”的假象。</li>
+            <li><strong>3. “土地稀缺、人口增长”的过度简化叙事</strong>：人们总说“上帝不再造土地”，却忽视了交通技术进步（地铁、高铁、远程办公）在不断扩大可居住半径，以及建筑工业化不断降低建造成本。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “认为房地产是通往致富的绝佳单行道，这种流行观念并没有得到长期历史数据的支持。房产首先是一种消费品（提供居住服务），而不是永动机式的暴利投资品。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把自住房当成“居住消费”，把投资房当成“现金流资产”</strong>：判断买房划不划算，核心看<strong>租售比（租金回报率）</strong>与<strong>房价收入比</strong>，而不是幻想“永远有下一个接盘侠出更高价”。</li>
+            <li><strong>警惕高杠杆买房的脆弱性</strong>：房产流动性极差且往往叠加 3–5 倍房贷杠杆，一旦房价回调 20%–30%，你的首付本金就可能直接归零甚至变成负资产。</li>
+            <li><strong>不要把全部家庭净资产锁死在单一城市的房产里</strong>：房产既受本地经济周期影响，又与你的工作收入高度正相关，应逐步配置跨区域、高流动性的金融资产来对冲风险。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="book-17-ch4" data-id="book-17-ch4">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch4" />
+          <label class="chapter-title" for="check-book-17-ch4">第 4 章：诱发泡沫的结构性因素（新技术革命/婴儿潮/退休金入市/交易便利化）</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、泡沫不是凭空产生的：12 大“催化剂”的共振</h3>
+          <p>
+            为什么 1982–2000 年的美股能走出史诗级大牛市并最终演变为超级泡沫？席勒指出，单靠某一个事件不可能吹起那么大的泡沫，而是<strong>一系列真实存在的结构性、制度性和技术性变化同时叠加共振</strong>，为非理性繁荣提供了绝佳的温床和“合理化外衣”。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、席勒拆解的核心结构性诱因</h3>
+          <ul>
+            <li><strong>1. 新技术革命的想象空间（互联网与信息时代）</strong>：互联网的普及与商业化让所有人亲眼见证了生活巨变，但它本身并不能决定科技股该值 20 倍还是 200 倍市盈率——真正的作用是<strong>提供了一个无人能证伪的宏大故事</strong>。</li>
+            <li><strong>2. 婴儿潮一代（Baby Boomers）的财富生命周期</strong>：二战后出生的庞大人口在 1990 年代正好步入 40–55 岁的收入巅峰与退休储蓄高峰，源源不断的储蓄资金涌入股市和楼市，推高了资产估值。</li>
+            <li><strong>3. 退休金制度变革（401(k) 计划与共同基金爆发）</strong>：美国养老金从“企业兜底的固定收益型（DB）”全面转向“个人自负盈亏的固定缴款型（DC / 401(k)）”。数千万原本不懂股票的普通上班族被迫成为股市参与者，而共同基金营销顺势将“买股票养老”塑造成全民共识。</li>
+            <li><strong>4. 交易成本骤降与互联网券商便利化</strong>：佣金自由化、在线交易平台、免佣金交易软件以及日内交易（Day Trading）的兴起，把投资变成了像打电子游戏一样低门槛、高爽感的日常娱乐。</li>
+            <li><strong>5. 分析师的乐观偏见与利益冲突</strong>：卖方分析师所在的投行需要承销企业 IPO 和增发业务，导致研报中“买入”评级泛滥、“卖出”评级极度稀缺，单向放大利好声音。</li>
+            <li><strong>6. 低通胀环境与商业媒体扩张</strong>：通胀回落带来了货币幻觉下的盈利高增，24 小时财经频道（如 CNBC）的普及让全民时刻沉浸在跳动的行情与财富神话中。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、深刻洞察：真实利好如何演变为泡沫？</h3>
+          <p>
+            席勒一针见血地指出：<strong>历史上所有大泡沫的起点，几乎都包含着真实的进步和合理的逻辑</strong>（1920s 的电力与汽车、1990s 的互联网、2020s 的 AI 与新能源）。如果全是骗局，聪明人根本不会上钩；恰恰因为“底层趋势是真的”，人们才会不断放宽估值纪律，把未来 30 年的增长一次性透支到今天的价格里。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “投机泡沫很少源于纯粹的凭空捏造，它们几乎总是建立在真实的技术进步或制度变革之上——只是公众对这些变化的狂热想象，远远跑在了现实盈利的前面。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“好故事/好赛道”与“好价格”彻底分开</strong>：一项技术真的会改变世界，并不等于以 100 倍市盈率买入相关股票就能赚钱（例如 2000 年买思科、微软，即便公司后来大获成功，高位接盘者也套牢了十几年）。</li>
+            <li><strong>警惕“资金驱动型”的估值扩张</strong>：当某个市场因为制度改革、新资金涌入或交易工具便利化而暴涨时，要清醒意识到这是“买盘推动的估值水涨船高”，而非企业内在赚钱能力突然翻倍。</li>
+            <li><strong>对卖方研报和机构营销保持“逆向过滤”</strong>：记住基金公司、券商和财经博主的商业模式靠的是成交量和规模，永远不要把利益相关方的乐观预测当成客观真理。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="book-17-ch5" data-id="book-17-ch5">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch5" />
+          <label class="chapter-title" for="check-book-17-ch5">第 5 章：放大机制——自然形成的庞氏过程与反馈循环</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、如果只有诱因，价格只会涨一次；为什么泡沫会越滚越大？</h3>
+          <p>
+            在经济学中，如果一个利好消息出现，理性市场应该瞬间一步到位定价，之后恢复平静。但现实中的泡沫往往持续数年、越涨越疯。席勒提出核心机制：<strong>价格—价格反馈循环（Price-to-Price Feedback Loop）</strong>，也就是他著名的<strong>“自然形成的庞氏过程（Naturally Occurring Ponzi Process）”</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、什么是“自然形成的庞氏过程”？</h3>
+          <ul>
+            <li><strong>传统庞氏骗局</strong>：由查尔斯·庞兹这类骗子精心操纵，用后来者的本金给早期投资者派发高额回报，制造暴富假象吸引更多人入局，直到新资金枯竭瞬间崩盘。</li>
+            <li><strong>市场中的“自然庞氏过程”</strong>：<strong>根本不需要幕后黑手或庄家策划！</strong>
+              <ol style="margin: 6px 0 0; padding-left: 20px;">
+                <li>初始利好推动资产价格上涨，早期买入者大赚一笔；</li>
+                <li>暴富故事在朋友圈、媒体和饭局上口耳相传，激发旁观者的羡慕、嫉妒与踏空焦虑（FOMO）；</li>
+                <li>新一批资金蜂拥入场，进一步推高价格，让第二批人也赚到钱，从而“验证”了这个暴富故事的正确性；</li>
+                <li>自我强化的正反馈不断运转，越来越多原本谨慎的人交出储蓄甚至加杠杆冲进来，直到再也没有足够多的新资金接盘，反馈循环瞬间反转。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、席勒的经典实证：投资者信心问卷的诡异规律</h3>
+          <ul>
+            <li>席勒从 1989 年开始长期向美国个人与机构投资者发放问卷，追踪他们对市场“是否高估”和“未来是否会上涨”的预期。</li>
+            <li><strong>惊人发现</strong>：在泡沫顶峰时期，<strong>绝大多数投资者其实心里隐约知道市场“太贵了、有泡沫”</strong>！但他们依然选择买入甚至加仓——因为他们相信<strong>“崩盘不会在明天发生，我还能在音乐停止前赚完最后一笔然后顺利逃跑”</strong>（即典型的“博傻理论”与短期动量反馈）。</li>
+            <li><strong>反向反馈同样致命</strong>：一旦泡沫破裂，下跌引发恐慌抛售，抛售导致价格进一步暴跌、媒体连篇累牍报道亏损故事，信心崩溃引发新一轮踩踏，把价格砸到远低于基本面的深渊。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在自然形成的庞氏过程中，并不需要一个邪恶的操纵者。价格上涨本身就是最强的推销员，它会不断制造出令人眼红的真实致富案例，把最理智的旁观者拖入狂热的漩涡。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>用“身边人暴富指数”反向预警</strong>：当平时从不关心财经的亲戚朋友开始热聊某只股票、某类基金或某地房产，并晒出惊人收益率时，说明自然庞氏过程大概率已进入中后期。</li>
+            <li><strong>彻底戒掉“赚完最后一波就跑”的侥幸心理</strong>：庞氏过程崩盘时没有任何预告，所有人都想在音乐停止前最后一秒抢椅子，结果往往是踩踏在一起谁也跑不掉。</li>
+            <li><strong>在下跌反馈循环中守住定力</strong>：理解负反馈同样会制造“非理性恐慌”，当市场因为踩踏跌出极低估值时，不要顺着恐慌情绪割在地板上。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="book-17-ch6" data-id="book-17-ch6">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch6" />
+          <label class="chapter-title" for="check-book-17-ch6">第 6 章：文化因素 1：新闻媒体如何推波助澜制造共识</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、媒体不是中立的“记录者”，而是市场波动的“扩音器”</h3>
+          <p>
+            传统金融学假设新闻媒体只是客观传递公司财报和宏观数据的管道。但席勒指出，媒体是一个高度竞争的商业行业，它的核心KPI不是“提供客观枯燥的真相”，而是<strong>争夺公众注意力</strong>。因此，媒体天生偏好<strong>戏剧化冲突、极端故事、暴富神话和末日恐慌</strong>，无形中成为泡沫膨胀与崩盘踩踏的核心推手。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、新闻媒体制造市场共振的 3 大机制</h3>
+          <ul>
+            <li><strong>1. 强行给随机波动“编造理由”</strong>：每天收盘后，记者必须交稿解释“今天为什么涨/跌”。哪怕市场只是正常的随机波动，媒体也会强行挂钩一条消息（如某官员的一句话或某项无关紧要的数据），久而久之强化了公众“市场每一步都有深刻逻辑”的错觉。</li>
+            <li><strong>2. “公共知识”与群体同步（Synchronization）</strong>：1929 年 10 月大崩盘和 1987 年“黑色星期一”（道指单日暴跌 22.6%）发生当天，<strong>其实没有任何足以解释暴跌的重大基本面坏消息</strong>！席勒研究发现，真正引爆踩踏的是<strong>媒体铺天盖地的恐慌报道本身</strong>——每个投资者不仅看到了报道，而且知道“全世界所有其他投资者此刻也看到了同一条报道”，于是大家在极短时间内同步夺门而出。</li>
+            <li><strong>3. 顺周期的议程设置</strong>：牛市顶峰时，财经媒体连篇累牍报道年轻程序员靠期权买游艇、某明星基金经理封神、以及“为什么道指将涨到 36000 点”；熊市底部时，封面则清一色变成“股票已死”、“大萧条重演”。媒体永远在强化当下的主流情绪，而非逆向提醒风险。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、经典案例：1987 年“黑色星期一”的席勒问卷</h3>
+          <p>
+            1987 年 10 月 19 日美股创纪录暴跌后，席勒立刻向数百名个人和机构投资者寄出问卷：“你当天卖出（或恐慌）的最主要原因是什么？”绝大多数受访者给出的答案不是经济衰退或企业盈利恶化，而是<strong>“看到新闻报道说股市正在暴跌，且联想到 1929 年大崩盘的报道”</strong>——价格下跌本身成了最大的新闻，新闻又反过来制造了更大的下跌。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “新闻媒体在投机市场中扮演着至关重要的角色：它们不仅是市场事件的报道者，更是将零散的个人情绪同步为大规模集体行动的催化剂。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>给自己的信息流“降噪”</strong>：取消订阅 24 小时实时行情推送和标题党财经自媒体，把看新闻的频率从“每小时”降到“每周一次”甚至“每月一次”。</li>
+            <li><strong>警惕“所有媒体都在一致唱多或唱空”的时刻</strong>：当非财经类大众媒体（娱乐版、社会新闻、热搜榜）都在狂热讨论某个投资品时，往往意味着情绪已经极度拥挤。</li>
+            <li><strong>区分“一手事实”与“二手情绪”</strong>：做决策前看财报、估值分位、利率数据等一手客观指标，而不是被评论员充满煽动性的形容词牵着鼻子走。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 7 章 -->
+      <article class="chapter-card" id="book-17-ch7" data-id="book-17-ch7">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch7" />
+          <label class="chapter-title" for="check-book-17-ch7">第 7 章：文化因素 2：“新时代”经济思维的魔力与幻觉</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、金融史上最昂贵的四个字：“这次不一样”</h3>
+          <p>
+            每一次大泡沫到达顶峰，估值指标都早已突破天际。为了说服自己和别人“现在买依然不贵”，市场总会孕育出一套听起来极具说服力、宏大且振奋人心的<strong>“新时代（New Era）”经济理论</strong>——宣称旧的估值规律已经过时，人类已经进入永续繁荣的新纪元。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、百年“新时代”狂热回放（历史惊人地押韵）</h3>
+          <ul>
+            <li><strong>1901 年的“新时代”</strong>：跨大西洋电报、铁路网竣工、大型托拉斯公司（如美国钢铁）诞生，媒体欢呼“大规模工业化彻底消除了恶性竞争与经济危机”，随后美股陷入长期停滞。</li>
+            <li><strong>1929 年的“新时代”</strong>：收音机、汽车、电气化普及，连耶鲁大学大经济学家欧文·费雪（Irving Fisher）都在崩盘前夕公开宣称“股价已经达到了看起来<strong>永久性的高平台（permanently high plateau）</strong>”，结果几周后大萧条爆发，费雪本人也几乎破产。</li>
+            <li><strong>1960 年代中期的“新时代”</strong>：彩色电视、喷气式客机、凯恩斯主义财政微调工具让人们相信“政府已经彻底驯服了商业周期，衰退将成为历史”，随后迎来 1970 年代惨烈的滞胀。</li>
+            <li><strong>1999–2000 年的“互联网新时代”</strong>：华尔街发明了“市梦率”、“眼球点击量估值法”，宣称传统盈利指标已死，甚至出版了《道指 36000 点》等畅销书，结果互联网泡沫迅速灰飞烟灭。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、“新时代”思维为何如此难以抗拒？</h3>
+          <ul>
+            <li><strong>事后合理化（Post-hoc Rationalization）</strong>：席勒敏锐地指出，<strong>并不是“新时代理论”先出现才推高了股价，而是股价先大幅上涨了，市场迫切需要一个配得上这种涨幅的宏大理论来安抚良心</strong>。</li>
+            <li><strong>科技进步 ≠ 股东永续暴利</strong>：新技术确实会极大造福消费者、提升社会总效率，但在激烈竞争下，<strong>技术红利往往大部分流向了消费者而非股东</strong>（例如 20 世纪改变世界的航空业和汽车业，绝大多数早期公司最终都破产了）。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “每当市场飙升至历史高位时，总会涌现出大量‘新时代’理论来证明旧的估值准则已经失效。讽刺的是，这些理论本身往往就是泡沫即将见顶的最可靠信号。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>听到“传统估值方法已经过时”时，立刻拉响最高警报</strong>：无论时代怎么变，资产的长期内在价值永远取决于未来能给股东创造的真实自由现金流。</li>
+            <li><strong>分清“改变世界的技术”与“垄断盈利的商业模式”</strong>：不要因为某项新技术令人震撼就闭眼买单，先问清楚：谁能留下利润？壁垒在哪里？估值透支了多少年？</li>
+            <li><strong>多读金融史，给大脑接种“新时代疫苗”</strong>：当你读过 1929 年和 1999 年的报纸，再看今天的各种颠覆性暴富叙事，你就能一眼识破新瓶装旧酒的套路。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 章 -->
+      <article class="chapter-card" id="book-17-ch8" data-id="book-17-ch8">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch8" />
+          <label class="chapter-title" for="check-book-17-ch8">第 8 章：全球泡沫的传染性与国际视角</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、非理性繁荣不是美国的专利，而是全人类的共同宿命</h3>
+          <p>
+            有人曾质疑席勒：“你是不是只盯着美股看，把偶然当成了规律？”席勒在书中横向考察了全球几十个国家和地区过去几十年的股市与楼市数据，证明<strong>暴涨暴跌的投机泡沫在全球范围内反复上演，且具有极强的跨国传染性</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、触目惊心的全球大泡沫案例</h3>
+          <ul>
+            <li><strong>1989 年日本股市与楼市超级泡沫</strong>：1980 年代后期，东京皇居的地价号称超过整个美国加利福尼亚州，日经 225 指数市盈率冲上 <strong>60–80 倍</strong>，1989 年底触及 38,915 点。随后泡沫破裂，日本股市经历了长达 <strong>34 年</strong>才重新回到当年的名义高点，成为全球最著名的“过度透支未来”警示碑。</li>
+            <li><strong>1990 年代末全球股市同步狂热</strong>：不仅是美国纳斯达克，当时欧洲、亚洲、拉美多国股市在 1995–2000 年间都出现了翻倍甚至数倍的同步暴涨，随后又在 2000–2002 年同步腰斩。</li>
+            <li><strong>2000 年代全球房地产泡沫联动</strong>：2008 年危机前，不仅美国房价暴涨，英国、西班牙、爱尔兰、澳大利亚等国同样上演了脱离租金和收入的楼市狂潮，最终在次贷危机爆发后引发全球金融海啸。</li>
+            <li><strong>新兴市场的剧烈波动</strong>：印度、中国台湾（1990 年台股冲上 12682 点后暴跌 80%）、俄罗斯、巴西等市场在特定阶段都曾出现过短短一两年暴涨数倍、随后暴跌 70%–80% 的极端行情。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么不同制度和文化的国家会“同时发烧”？</h3>
+          <ul>
+            <li><strong>跨国心理传染与文化示范效应</strong>：当某一个标杆市场（尤其是美国华尔街或硅谷）爆发造富神话时，全球媒体和资本会立刻把这套叙事复制到本国市场，寻找“中国的亚马逊”、“欧洲的纳斯达克”。</li>
+            <li><strong>全球资本流动与风险偏好共振</strong>：跨国机构投资者在风险偏好高涨时同时加仓全球风险资产，在恐慌时又同时撤资回流现金，导致危机时刻各国资产的相关性急剧飙升。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “全球各国股市与房市的剧烈波动绝非孤立事件，它们反映出人类投机心理的普遍性，以及乐观与恐慌情绪跨越国界迅速传染的惊人力量。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>戒掉“本土偏见（Home Bias）”</strong>：不要把 100% 的资产都押注在单一国家或单一货币上。当本国市场陷入狂热泡沫或长达十年的停滞时（如 1990 年后的日本），全球分散配置就是最好的救生艇。</li>
+            <li><strong>用全球视野做估值横向对比</strong>：不要只盯着一个市场看贵不贵，对比美股、欧股、日股、新兴市场的 CAPE 和股息率，更容易发现真正的估值洼地与泡沫高地。</li>
+            <li><strong>警惕“映射炒作”</strong>：当海外某个科技概念暴涨、国内迅速涌现出一批基本面薄弱的“概念影子股”时，记住这往往是跨国情绪传染的典型泡沫特征。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 章 -->
+      <article class="chapter-card" id="book-17-ch9" data-id="book-17-ch9">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch9" />
+          <label class="chapter-title" for="check-book-17-ch9">第 9 章：心理因素 1：市场的心理锚定与过度自信</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么市场在极度高估时依然能“稳住”？——心理锚定（Anchoring）</h3>
+          <p>
+            很多人疑惑：既然没有绝对客观的“真实股价公式”，投资者每天是怎么判断某只股票“便宜还是贵”的？席勒引入行为心理学家卡尼曼和特沃斯基的经典发现——<strong>锚定效应</strong>，并将其在金融市场中拆解为两种极具破坏力的锚：<strong>数量锚（Quantitative Anchors）</strong>和<strong>道德锚（Moral Anchors）</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、困住投资者的两类心理锚</h3>
+          <ul>
+            <li><strong>1. 数量锚（Quantitative Anchors）</strong>：
+              <ul>
+                <li>投资者在面对模糊的价值判断时，会本能地死死盯住<strong>最近的价格、历史最高点、整数关口（如道指 10000 点、上证 3000 点）或自己的买入成本价</strong>。</li>
+                <li>这就是为什么一只垃圾股从 100 元跌到 50 元时，大家觉得“打对折好便宜”而冲进去抄底，却不问它真实价值是不是只值 10 元；也是为什么市场往往在历史高位横盘震荡很久——因为“昨天的价格”成了大家判断“今天价格合理”的心理锚。</li>
+              </ul>
+            </li>
+            <li><strong>2. 道德锚（Moral Anchors）</strong>：
+              <ul>
+                <li>人们买不买股票，不只是算数学期望，更是用<strong>头脑中那个让人信服的“故事”</strong>来对抗“卖掉变现去消费”的冲动。</li>
+                <li>只要大众心里那个关于“长期持有必胜 / 科技改变世界 / 买房最稳妥”的信念故事（道德锚）没有崩塌，哪怕账面浮盈丰厚，大家也不会轻易卖出；但一旦故事出现裂痕，道德锚瓦解，市场就会瞬间失去支撑。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、过度自信（Overconfidence）与一厢情愿（Wishful Thinking）</h3>
+          <ul>
+            <li><strong>过度自信的直觉判断</strong>：心理学实验证明，绝大多数人都会高估自己判断的准确率（比如在有 90% 把握的题目上，实际错误率高达 30%–40%）。投资者一旦在牛市里蒙对几次，就会把市场大涨的运气归功于自己的“股神眼光”，从而加大仓位、频繁交易。</li>
+            <li><strong>一厢情愿的偏见</strong>：席勒发现，人们倾向于高估自己<strong>希望发生的事情</strong>的概率。手里满仓股票的人，会下意识过滤掉所有看空证据，拼命搜集支持上涨的利好，直到危机砸到脸上才如梦初醒。</li>
+            <li><strong>赌徒谬误与代表性启发</strong>：人们总喜欢从纯随机的 K 线走势中“看出规律”，以为连涨三天就会继续涨（或连跌五天必然反弹），在毫无意义的噪音中盲目下注。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “在缺乏清晰客观标尺的情况下，金融市场的价格往往被脆弱的心理锚定在空中——昨天记住的数字，成了今天继续买入的理由。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>彻底忘掉你的“买入成本价”和“历史最高价”</strong>：市场根本不知道你多少钱买的。评估任何持仓的唯一标准是“如果今天我手里全是现金，按现在的价格和基本面，我还会买它吗？”</li>
+            <li><strong>建立“反向尽调”习惯，对抗一厢情愿</strong>：每次极度看好一笔投资准备重仓前，强迫自己写下 3 条“这笔投资可能让我亏掉一半本金的最强理由”。</li>
+            <li><strong>用客观纪律替代直觉自信</strong>：承认自己在短期择时和选股上没有超能力，通过预设的资产配置比例和定期再平衡，把过度自信关进制度的笼子里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 10 章 -->
+      <article class="chapter-card" id="book-17-ch10" data-id="book-17-ch10">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch10" />
+          <label class="chapter-title" for="check-book-17-ch10">第 10 章：心理因素 2：从众行为与信息瀑布传染</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、为什么独立思考的高智商人群，聚在一起也会集体犯傻？</h3>
+          <p>
+            我们常以为从众只是因为“笨”或“盲从”，但席勒借助社会心理学与信息经济学的经典研究指出：<strong>从众往往是人类在面对高度不确定性时，一种根深蒂固的进化本能，甚至在个体视角下看起来是“理性”的选择</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、三大揭示群体盲从本质的经典理论与实验</h3>
+          <ul>
+            <li><strong>1. 所罗门·阿希（Solomon Asch）的从众实验</strong>：实验让受试者判断几条线段哪条一样长（肉眼显而易见）。当周围 7 个托儿故意一致选错答案时，超过 1/3 的受试者竟然违背自己的眼睛跟着选错！事后他们坦言：<strong>“我以为他们看到了我没看到的东西，那么多人不可能都错。”</strong></li>
+            <li><strong>2. 信息瀑布（Information Cascades）</strong>：由比克坎达尼、赫什莱弗和韦尔奇提出。假设街上有两家空餐厅，第一个人随机进了 A 店，第二个人看到 A 店有人也进了 A 店，第三个人看到 A 店人更多，哪怕他原本听说 B 店更好吃，也会怀疑自己的信息有误而跟进 A 店——最终所有人都挤在 A 店，<strong>个人的独立判断被群体行为彻底淹没</strong>。金融市场中，买盘本身会不断制造“别人一定掌握了内幕”的错觉，形成巨大的资金瀑布。</li>
+            <li><strong>3. 流行病传染模型与口耳相传的力量</strong>：席勒将金融观念的传播类比为<strong>传染病模型（SIR 模型）</strong>。相比枯燥的专业研报，<strong>面对面的聊天、朋友的亲身赚钱经历、社交媒体的情绪帖</strong>具有高出几十倍的“传染率”。当“感染率”大于“遗忘率”时，一个投资叙事就会呈指数级引爆全社会，直到几乎所有易感人群都进场接盘，泡沫便因“缺乏新的易感者”而自然见顶。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、人类大脑的“注意力窄通道”</h3>
+          <p>
+            人类的注意力极其有限，我们不可能同时深入研究几千家公司。因此，<strong>社会聊天和热门话题帮我们完成了“注意力筛选”</strong>——大家都在讨论什么，我们的资金就涌向什么。这种注意力的高度同步，正是市场频繁出现局部狂热（赛道拥挤）与局部极度冷落（无人问津）的根源。
+          </p>
+        </div>
+
+        <blockquote class="quote">
+          “即使是非常聪明的人，在面对周围所有人一致的行动时，也很难相信自己独立的判断。信息瀑布让理性的个体汇聚成了非理性的乌合之众。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>把“社交热度”当成风险提示，而非买入信号</strong>：当一个投资标的成为酒桌、微信群和短视频的绝对主角时，信息瀑布往往已经推到了尾声，安全边际所剩无几。</li>
+            <li><strong>在做出投资决策前，先独立写下判断再看别人观点</strong>：避免一上来就被大 V 或群友的观点带偏，保护自己宝贵的独立思考样本。</li>
+            <li><strong>刻意避开“拥挤交易”，去人群散去的地方找机会</strong>：真正的高赔率机会，往往藏在媒体不报道、朋友没人提、甚至大家一提就皱眉头的冷门优质资产里。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 11 章 -->
+      <article class="chapter-card" id="book-17-ch11" data-id="book-17-ch11">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch11" />
+          <label class="chapter-title" for="check-book-17-ch11">第 11 章：有效市场假说与随机游走的再审视</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、挑战金融学圣殿：市场价格真的总是“对的”吗？</h3>
+          <p>
+            过去半个世纪，<strong>有效市场假说（EMH）</strong>主导了主流金融学界——它认为市场汇集了所有公开信息，资产价格永远精准反映其内在价值，且短期涨跌服从不可预测的“随机游走”。然而，席勒凭借 1981 年那篇奠定他诺贝尔奖地位的里程碑论文，用冷酷的百年数据对有效市场假说发起了致命一击。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、席勒的诺奖核心发现：过度波动之谜（Excess Volatility Puzzle）</h3>
+          <ul>
+            <li><strong>理论推演</strong>：根据有效市场假说，股票的真实内在价值等于它未来所有股息（现金流）的贴现总和。而整个美国经济体和标普 500 成分股的长期股息增长其实是非常平滑、稳健的。</li>
+            <li><strong>震撼的对比图</strong>：席勒把 1871 年以来标普 500 的<strong>实际股价曲线</strong>与<strong>事后根据真实股息算出的完美内在价值曲线</strong>画在同一张图上——结果令人目瞪口呆：<strong>真实内在价值曲线平滑得像一条缓缓上升的直线，而实际股价曲线却像过山车一样围绕它剧烈上下狂甩，波动幅度高出基本面合理波动的 5 到 13 倍！</strong></li>
+            <li><strong>结论</strong>：股市的剧烈暴涨暴跌，绝大部分根本不是因为“基本面突然变了”，而是因为<strong>投资者情绪、时尚潮流与非理性预期的剧烈摆动</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、为什么“聪明钱”套利者没能消灭泡沫？</h3>
+          <ul>
+            <li>有效市场信徒常说：“就算散户疯了，理性的华尔街对冲基金会做空把价格打回原形。”</li>
+            <li><strong>席勒与行为金融学家的反击（套利限制，Limits to Arbitrage）</strong>：
+              <ul>
+                <li><strong>做空成本高且风险无限</strong>：市场保持非理性的时间，可能比你保持偿付能力的时间更长（凯恩斯名言）。1998–1999 年大批看空互联网泡沫的顶级价值基金（如老虎基金），在泡沫破裂前夕就被客户赎回或爆仓淘汰了。</li>
+                <li><strong>“顺势骑泡沫”比“逆势戳泡沫”更赚钱</strong>：很多聪明机构明明知道有泡沫，却选择加入买方阵营推波助澜，企图在崩盘前收割散户，反而加剧了市场失灵。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “股票市场的波动幅度远远超过了未来股息基本面所能解释的范围。有效市场假说在短期内或许很难被轻易击败，但将市场价格等同于真实内在价值，是金融史上最危险的半真半假命题。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、给普通投资者的 3 条落地启发</h3>
+          <ul>
+            <li><strong>正确理解“半有效市场”</strong>：不要以为市场无效就意味着你能轻松靠短线炒股暴富（短期噪音依然极难预测）；真正的机会在于<strong>中长期（5–10 年）利用市场情绪的极端摆动</strong>。</li>
+            <li><strong>绝不轻易做空泡沫</strong>：哪怕你 100% 确定眼前是泡沫，也不要加杠杆做空，因为你无法控制它还会继续疯涨多久。最好的做法是<strong>远离泡沫、保住现金、耐心等待</strong>。</li>
+            <li><strong>把“过度波动”变成朋友而不是敌人</strong>：正是因为市场价格经常远远偏离平稳的内在价值，长期投资者才有机会在恐慌打折时买到便宜筹码，在狂热溢价时从容兑现。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 12 章 -->
+      <article class="chapter-card" id="book-17-ch12" data-id="book-17-ch12">
+        <div class="chapter-header">
+          <input type="checkbox" class="chapter-check" id="check-book-17-ch12" />
+          <label class="chapter-title" for="check-book-17-ch12">第 12 章：在投机泡沫时代如何理性应对与保护资产</label>
+        </div>
+
+        <div class="section-block">
+          <h3>一、既然泡沫无法被彻底消灭，个人与社会该如何自处？</h3>
+          <p>
+            在全书收官之章，席勒从宏观政策与个人投资者两个维度给出了务实建议。他清醒地指出：<strong>只要人性不变，投机泡沫就永远不会从人类历史中消失</strong>。我们既不能指望央行靠加息精准戳破每一个泡沫，也不能坐等灾难降临，而必须建立一套<strong>能够穿越泡沫与崩盘的制度和个人防御体系</strong>。
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3>二、给个人投资者的 5 大核心防御原则</h3>
+          <ul>
+            <li><strong>1. 彻底的多元化配置（跨资产 + 跨国界）</strong>：不要把身家赌在单一资产（例如全仓股市或全仓本城房产）。结合全球宽基股票、不同久期债券、抗通胀债券（TIPS）和现金，当某类资产泡沫破裂时，其他资产能提供缓冲与再平衡弹药。</li>
+            <li><strong>2. 警惕“人力资本与投资组合高度重叠”的隐形炸弹</strong>：如果你在互联网科技公司上班，又把全部积蓄买成自家公司或同行业科技股，一旦行业泡沫破裂，你将同时遭遇<strong>失业 + 资产腰斩</strong>的双重打击（安然公司员工破产就是血淋淋的教训）。</li>
+            <li><strong>3. 避免在泡沫高点制定盲目乐观的消费与退休计划</strong>：牛市顶峰时账面暴涨的“纸面财富”极易让人产生财富效应，从而提前辞职、买豪车、背高额房贷。永远按<strong>历史平均估值下的保守预期</strong>来规划家庭现金流和储蓄率。</li>
+            <li><strong>4. 用估值纪律做动态再平衡（CAPE 意识）</strong>：不必做激进的清仓逃顶，但可以通过“股债再平衡”机制——当某类资产暴涨、CAPE 极度高估导致占比超标时，机械卖出超出部分、转入低估或稳健资产；大跌时反向补仓。</li>
+            <li><strong>5. 提高储蓄率，拒绝高杠杆投机</strong>：在高估值、低预期回报时代，唯一确定可控的财富引擎就是<strong>多存钱、控消费、去杠杆</strong>，确保任何市场崩盘都无法把你清出场外。</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>三、席勒对金融创新与公共政策的远见</h3>
+          <ul>
+            <li><strong>金融民主化与风险管理工具</strong>：席勒呼吁开发更多服务于普通人的风险对冲工具（如通胀指数化债券 TIPS、房价指数衍生品、收入挂钩型贷款等），帮助家庭转移系统性风险，而不是把金融创新只用来制造高杠杆赌场。</li>
+            <li><strong>审慎的监管与养老金设计</strong>：强化金融消费者教育、限制金融机构误导性营销、在养老金（如 401(k)）默认选项中嵌入多元化和生命周期自动降风险机制，防止普通民众在泡沫顶峰盲目梭哈。</li>
+          </ul>
+        </div>
+
+        <blockquote class="quote">
+          “投机泡沫是我们经济生活中反复出现的自然现象。真正的智慧不在于幻想自己能精准预测每一次崩盘的日期，而在于构建一套足够多元、稳健、留有安全垫的财务结构，让你无论面对狂热还是萧条都能安然无恙。”
+        </blockquote>
+
+        <div class="section-block">
+          <h3>四、全书读完后的 3 条落地行动清单</h3>
+          <ul>
+            <li><strong>做一次“泡沫压力测试”</strong>：打开你的家庭资产负债表，假设明天股市腰斩、房价回调 30%、且你的主力收入暂时中断半年，你的家庭现金流能否撑住？如果撑不住，立刻降杠杆、补足应急金。</li>
+            <li><strong>把 CAPE 估值温度计纳入你的年度复盘</strong>：每年做一次跨资产与跨市场再平衡，在市场极度狂热时主动收拢风险敞口，在市场极度悲观时分批捡便宜。</li>
+            <li><strong>把《非理性繁荣》与行为金融书单联动巩固</strong>：读完席勒对宏观泡沫和群体心理的解剖后，可以结合《金钱心理学》打牢日常理财心态，配合《思考，快与慢》深入理解人类认知偏误，构建完整的反脆弱投资体系。</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>全书已收录（第 1–12 章，共 12 章） · 《非理性繁荣》共读笔记</footer>
+  </div>
+
+  <script>
+    const CHAPTER_STORAGE_KEY = "investment_chapter_progress_v1";
+    const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAPTER_STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(CHAPTER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const doneCount = chapters.filter((c) => c.querySelector(".chapter-check").checked).length;
+      const total = chapters.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `已读 ${doneCount} / ${total} 章`;
+    }
+
+    const state = loadState();
+    chapters.forEach((card) => {
+      const id = card.dataset.id;
+      const checkbox = card.querySelector(".chapter-check");
+      if (state[id]) {
+        checkbox.checked = true;
+        card.classList.add("done");
+      }
+      checkbox.addEventListener("change", () => {
+        card.classList.toggle("done", checkbox.checked);
+        state[id] = checkbox.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
